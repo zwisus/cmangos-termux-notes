@@ -22,6 +22,7 @@
 | 符号 | `nm -C` 找到 `ModAoeLoot::OnLootCorpseOpened(Player*, Loot*)` 和 `Loot::AutoLootAll(Player*)`；`HasPendingRoll()` 为内联函数 |
 | 新二进制版本输出 | `CMaNGOS/0.18 (...) for Linux_AArch64 (little-endian)`，可运行 |
 | 原有运行中服务 | 未停止、未替换、未重启 |
+| 公开安装脚本回放 | 在 Termux 拉取 GitHub 上的 notes `7ee06f3`，对一份全新源码副本执行 `scripts/install-aoe-mod.sh`：三个补丁检查/应用成功，模块复制成功，diff 为 +73/-0 |
 
 核心补丁统计（不含已有 gSOAP 平台补丁）：
 

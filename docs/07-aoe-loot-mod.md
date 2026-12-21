@@ -128,5 +128,6 @@ git rebase core-hooks
 4. `nm -C` 看到 `T ModAoeLoot::OnLootCorpseOpened(Player*, Loot*)`、`T Loot::AutoLootAll(Player*)`；`HasPendingRoll()` 为头文件内联函数无独立符号。新 `mangosd --version` 正常输出版本；这是链接冒烟，不是游戏玩法测试。
 5. 运行中的原服务进程未被替换/重启。构建/安装日志在 [`verification/aoe-loot/`](../verification/aoe-loot/)。
 6. 另用 `-DBUILD_MOD_AOE_LOOT=OFF` 配置独立目录成功，输出 `Module mod-aoe-loot: disabled`；未再完整编译该禁用版二进制。
+7. 从 GitHub 公开 notes 仓库克隆后，用其中的 `scripts/install-aoe-mod.sh` 对另一份全新源码副本回放：三个补丁全部检查并应用成功，模块目录复制成功，`git diff --stat` 为 4 文件、73 行新增、0 删除。
 
 因此本轮可确认的是**可应用、可构建、可链接、模块发现与开关接入正常**。物品是否入包、金币分配、背包满、组队/roll、客户端星标消失等游戏内行为仍需用户按模块 README 的语义手动确认。
