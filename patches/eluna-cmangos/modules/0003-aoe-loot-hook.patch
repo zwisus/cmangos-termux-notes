@@ -1,0 +1,28 @@
+--- a/src/game/Loot/LootHandler.cpp
++++ b/src/game/Loot/LootHandler.cpp
+@@ -28,6 +28,10 @@
+ #include "Groups/Group.h"
+ #include "Entities/GameObject.h"
+ 
++#ifdef CMANGOS_MOD_AOE_LOOT
++#include "mod-aoe-loot.h"
++#endif
++
+ void WorldSession::HandleAutostoreLootItemOpcode(WorldPacket& recv_data)
+ {
+     uint8 itemSlot;
+@@ -145,6 +149,14 @@
+         // remove stealth aura
+         _player->DoLoot();
+ 
++#ifdef CMANGOS_MOD_AOE_LOOT
++        // Extension point: a module may collect other eligible corpses before
++        // the clicked corpse is shown. The main corpse must still receive
++        // ShowContentTo() below because the client is waiting for its response.
++        if (lguid.IsUnit())
++            ModAoeLoot::OnLootCorpseOpened(_player, loot);
++#endif
++
+         loot->ShowContentTo(_player);
+     }
+ 

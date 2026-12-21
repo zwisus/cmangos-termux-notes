@@ -1,0 +1,930 @@
+ninja: Entering directory `/data/data/com.termux/files/home/eluna-mod-work/build-aoe-mod'
+[0/2] Re-checking globbed directories...
+[1/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/compress.c.o
+[2/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/adler32.c.o
+[3/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/crc32.c.o
+[4/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/gzclose.c.o
+[5/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/gzlib.c.o
+[6/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/deflate.c.o
+[7/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/gzread.c.o
+[8/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/gzwrite.c.o
+[9/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/inftrees.c.o
+[10/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/infback.c.o
+[11/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/inflate.c.o
+[12/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/inffast.c.o
+[13/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/uncompr.c.o
+[14/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/trees.c.o
+[15/582] Building C object _deps/zlib-build/CMakeFiles/zlibstatic.dir/zutil.c.o
+[16/582] Building CXX object dep/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourAlloc.cpp.o
+[17/582] Building CXX object dep/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourAssert.cpp.o
+[18/582] Building CXX object dep/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourCommon.cpp.o
+[19/582] Building CXX object dep/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMeshBuilder.cpp.o
+[20/582] Building CXX object dep/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMesh.cpp.o
+[21/582] Linking C static library _deps/zlib-build/libz.a
+[22/582] Building CXX object dep/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNode.cpp.o
+[23/582] Building CXX object dep/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMeshQuery.cpp.o
+[24/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lauxlib.c.o
+[25/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lapi.c.o
+[26/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lbaselib.c.o
+[27/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lbitlib.c.o
+[28/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lcode.c.o
+[29/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lcorolib.c.o
+[30/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lctype.c.o
+[31/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/ldblib.c.o
+[32/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/ldebug.c.o
+[33/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/ldo.c.o
+[34/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/ldump.c.o
+[35/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lfunc.c.o
+[36/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/linit.c.o
+[37/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lgc.c.o
+[38/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/liolib.c.o
+[39/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/llex.c.o
+[40/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lmem.c.o
+[41/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lmathlib.c.o
+[42/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/loadlib.c.o
+[43/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lopcodes.c.o
+[44/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lobject.c.o
+[45/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/loslib.c.o
+[46/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lstate.c.o
+[47/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lparser.c.o
+[48/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lstring.c.o
+[49/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/ltablib.c.o
+[50/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/ltable.c.o
+[51/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lstrlib.c.o
+[52/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/ltm.c.o
+[53/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lundump.c.o
+[54/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lzio.c.o
+[55/582] Building C object dep/lualib/lua/CMakeFiles/lualib.dir/__/__/__/_deps/lua52-src/src/lvm.c.o
+[56/582] Building CXX object src/shared/CMakeFiles/shared.dir/cmake_pch.hxx.pch
+[57/582] Building CXX object src/shared/CMakeFiles/shared.dir/Auth/BigNumber.cpp.o
+[58/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/BinaryFormat.cpp.o
+[59/582] Building CXX object src/shared/CMakeFiles/shared.dir/Auth/SARC4.cpp.o
+[60/582] Building CXX object src/shared/CMakeFiles/shared.dir/Auth/HMACSHA1.cpp.o
+[61/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/AABox.cpp.o
+[62/582] Building CXX object src/shared/CMakeFiles/shared.dir/Auth/base32.cpp.o
+[63/582] Building CXX object src/shared/CMakeFiles/shared.dir/Auth/SRP6.cpp.o
+[64/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Any.cpp.o
+[65/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/DatabaseMysql.cpp.o
+[66/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/DatabasePostgre.cpp.o
+[67/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/DatabaseSqlite.cpp.o
+[68/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/Field.cpp.o
+[69/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/Database.cpp.o
+[70/582] Building CXX object src/shared/CMakeFiles/shared.dir/Config/Config.cpp.o
+[71/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/QueryResultMysql.cpp.o
+[72/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/QueryResultPostgre.cpp.o
+[73/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/QueryResultSqlite.cpp.o
+[74/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/SqlDelayThread.cpp.o
+[75/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/SqlOperations.cpp.o
+[76/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/DBCFileLoader.cpp.o
+[77/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/SqlPreparedStatement.cpp.o
+[78/582] Building CXX object src/shared/CMakeFiles/shared.dir/Database/SQLStorage.cpp.o
+[79/582] Building CXX object src/shared/CMakeFiles/shared.dir/Multithreading/Messager.cpp.o
+[80/582] Building CXX object src/shared/CMakeFiles/shared.dir/Multithreading/Threading.cpp.o
+[81/582] Building CXX object src/shared/CMakeFiles/shared.dir/Util/ByteBuffer.cpp.o
+[82/582] Building CXX object src/shared/CMakeFiles/shared.dir/Platform/PosixDaemon.cpp.o
+[83/582] Building CXX object src/shared/CMakeFiles/shared.dir/Util/ProgressBar.cpp.o
+[84/582] Building CXX object src/shared/CMakeFiles/shared.dir/Common.cpp.o
+[85/582] Building CXX object src/shared/CMakeFiles/shared.dir/Log/Log.cpp.o
+[86/582] Building CXX object src/shared/CMakeFiles/shared.dir/Util/Util.cpp.o
+[87/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Box.cpp.o
+[88/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/BinaryOutput.cpp.o
+[89/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/BinaryInput.cpp.o
+[90/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Capsule.cpp.o
+[91/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Crypto.cpp.o
+[92/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/CollisionDetection.cpp.o
+[93/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Cylinder.cpp.o
+[94/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/CoordinateFrame.cpp.o
+[95/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Log.cpp.o
+[96/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/FileSystem.cpp.o
+[97/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Line.cpp.o
+[98/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/LineSegment.cpp.o
+[99/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/MemoryManager.cpp.o
+[100/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Matrix3.cpp.o
+[101/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Matrix4.cpp.o
+[102/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/PhysicsFrame.cpp.o
+[103/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Plane.cpp.o
+[104/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Random.cpp.o
+[105/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/RegistryUtil.cpp.o
+[106/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Quat.cpp.o
+[107/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/ReferenceCount.cpp.o
+[108/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Ray.cpp.o
+[109/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Sphere.cpp.o
+[110/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/System.cpp.o
+[111/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/TextOutput.cpp.o
+[112/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/TextInput.cpp.o
+[113/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Triangle.cpp.o
+[114/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/UprightFrame.cpp.o
+[115/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Vector2.cpp.o
+[116/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Vector3.cpp.o
+[117/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/debugAssert.cpp.o
+[118/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/g3dfnmatch.cpp.o
+[119/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/Vector4.cpp.o
+[120/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/format.cpp.o
+[121/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/g3dmath.cpp.o
+[122/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/prompt.cpp.o
+[123/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/fileutils.cpp.o
+[124/582] Building CXX object src/framework/CMakeFiles/framework.dir/Policies/ObjectLifeTime.cpp.o
+[125/582] Linking CXX static library src/shared/libshared.a
+[126/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/uint128.cpp.o
+[127/582] Linking CXX static library dep/recastnavigation/Detour/libDetour.a
+[128/582] Building CXX object dep/g3dlite/CMakeFiles/g3dlite.dir/stringutils.cpp.o
+[129/582] Linking C shared library dep/lualib/lua/liblua52.so
+[130/582] Building CXX object src/framework/CMakeFiles/framework.dir/Utilities/EventProcessor.cpp.o
+[131/582] Linking CXX static library dep/g3dlite/libg3dlite.a
+[132/582] Linking CXX static library src/framework/libframework.a
+[133/582] Building CXX object dep/src/gsoap/CMakeFiles/gsoap.dir/stdsoap2.cpp.o
+[134/582] Linking CXX static library dep/src/gsoap/libgsoap.a
+[135/582] Building CXX object src/mangosd/CMakeFiles/mangosd.dir/MaNGOSsoap.cpp.o
+[136/582] Building CXX object src/game/CMakeFiles/game.dir/cmake_pch.hxx.pch
+[137/582] Building CXX object src/mangosd/CMakeFiles/mangosd.dir/CliRunnable.cpp.o
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/mangosd/CliRunnable.cpp:27:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Globals/ObjectMgr.h:25:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:40:
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Chat.h:84:66: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+   84 |         static char* LineFromMessage(char*& pos) { char* start = strtok(pos, "\n"); pos = nullptr; return start; }
+      |                                                                  ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/mangosd/CliRunnable.cpp:27:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Globals/ObjectMgr.h:25:
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1874:126: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1874 |         void ApplyStatBuffMod(Stats stat, float val, bool apply) { ApplyModSignedFloatValue((val > 0 ? PLAYER_FIELD_POSSTAT0 + stat : PLAYER_FIELD_NEGSTAT0 + stat), val, apply); }
+      |                                                                                                        ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1874:157: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1874 |         void ApplyStatBuffMod(Stats stat, float val, bool apply) { ApplyModSignedFloatValue((val > 0 ? PLAYER_FIELD_POSSTAT0 + stat : PLAYER_FIELD_NEGSTAT0 + stat), val, apply); }
+      |                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1877:61: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1877 |             ApplyPercentModFloatValue(PLAYER_FIELD_POSSTAT0 + stat, val, apply);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1878:61: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1878 |             ApplyPercentModFloatValue(PLAYER_FIELD_NEGSTAT0 + stat, val, apply);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1880:89: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1880 |         float GetPosStat(Stats stat) const { return GetFloatValue(PLAYER_FIELD_POSSTAT0 + stat); }
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1881:89: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1881 |         float GetNegStat(Stats stat) const { return GetFloatValue(PLAYER_FIELD_NEGSTAT0 + stat); }
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1882:153: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1882 |         float GetResistanceBuffMods(SpellSchools school, bool positive) const { return GetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school); }
+      |                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1882:204: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1882 |         float GetResistanceBuffMods(SpellSchools school, bool positive) const { return GetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school); }
+      |                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1883:150: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1883 |         void SetResistanceBuffMods(SpellSchools school, bool positive, float val) { SetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val); }
+      |                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1883:201: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1883 |         void SetResistanceBuffMods(SpellSchools school, bool positive, float val) { SetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val); }
+      |                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1884:178: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1884 |         void ApplyResistanceBuffModsMod(SpellSchools school, bool positive, float val, bool apply) { ApplyModSignedFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1884:229: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1884 |         void ApplyResistanceBuffModsMod(SpellSchools school, bool positive, float val, bool apply) { ApplyModSignedFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1885:186: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1885 |         void ApplyResistanceBuffModsPercentMod(SpellSchools school, bool positive, float val, bool apply) { ApplyPercentModFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1885:237: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1885 |         void ApplyResistanceBuffModsPercentMod(SpellSchools school, bool positive, float val, bool apply) { ApplyPercentModFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+15 warnings generated.
+[138/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/GameObjectAI.cpp.o
+[139/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/CreatureAI.cpp.o
+[140/582] Building CXX object src/mangosd/CMakeFiles/mangosd.dir/Main.cpp.o
+[141/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/GuardAI.cpp.o
+[142/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/NullCreatureAI.cpp.o
+[143/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/GuardianAI.cpp.o
+[144/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/PossessedAI.cpp.o
+[145/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/PetAI.cpp.o
+[146/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/TotemAI.cpp.o
+[147/582] Building CXX object src/game/CMakeFiles/game.dir/AI/CreatureAISelector.cpp.o
+[148/582] Building CXX object src/game/CMakeFiles/game.dir/AI/CreatureAIRegistry.cpp.o
+[149/582] Building CXX object src/mangosd/CMakeFiles/mangosd.dir/Master.cpp.o
+[150/582] Building CXX object src/game/CMakeFiles/game.dir/AI/BaseAI/UnitAI.cpp.o
+[151/582] Building CXX object src/game/CMakeFiles/game.dir/AI/PlayerAI/CharmAI.cpp.o
+[152/582] Building CXX object src/game/CMakeFiles/game.dir/AI/EventAI/CreatureEventAI.cpp.o
+[153/582] Building CXX object src/game/CMakeFiles/game.dir/AI/EventAI/CreatureEventAIMgr.cpp.o
+[154/582] Building CXX object src/game/CMakeFiles/game.dir/AI/PlayerAI/PlayerAI.cpp.o
+[155/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/base/CombatAI.cpp.o
+[156/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/ScriptDevAIMgr.cpp.o
+[157/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/base/BossAI.cpp.o
+[158/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/base/TimerAI.cpp.o
+[159/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/base/follower_ai.cpp.o
+[160/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/base/escort_ai.cpp.o
+[161/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/base/guard_ai.cpp.o
+[162/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/base/pet_ai.cpp.o
+[163/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/include/sc_instance.cpp.o
+[164/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/battlegrounds/battlegrounds.cpp.o
+[165/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/include/sc_creature.cpp.o
+[166/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/alterac_mountains.cpp.o
+[167/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/include/sc_grid_searchers.cpp.o
+[168/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/arathi_highlands.cpp.o
+[169/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_depths/boss_ambassador_flamelash.cpp.o
+[170/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_depths/boss_general_angerforge.cpp.o
+[171/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_depths/boss_emperor_dagran_thaurissan.cpp.o
+[172/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_depths/blackrock_depths.cpp.o
+[173/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_depths/boss_high_interrogator_gerstahn.cpp.o
+[174/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_spire/boss_overlord_wyrmthalak.cpp.o
+[175/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_spire/boss_gyth.cpp.o
+[176/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_spire/boss_pyroguard_emberseer.cpp.o
+[177/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_depths/instance_blackrock_depths.cpp.o
+[178/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_broodlord_lashlayer.cpp.o
+[179/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/blackwing_lair.cpp.o
+[180/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_spire/instance_blackrock_spire.cpp.o
+[181/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_chromaggus.cpp.o
+[182/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_ebonroc.cpp.o
+[183/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_firemaw.cpp.o
+[184/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_flamegor.cpp.o
+[185/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_nefarian.cpp.o
+[186/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_razorgore.cpp.o
+[187/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_victor_nefarius.cpp.o
+[188/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blackwing_lair/boss_vaelastrasz.cpp.o
+[189/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/blasted_lands.cpp.o
+[190/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/boss_kazzak.cpp.o
+[191/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/deadmines/boss_mr_smite.cpp.o
+[192/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/deadmines/deadmines.cpp.o
+[193/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/burning_steppes.cpp.o
+[194/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/dun_morogh.cpp.o
+[195/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/elwynn_forest.cpp.o
+[196/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/eastern_plaguelands.cpp.o
+[197/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/deadmines/instance_deadmines.cpp.o
+[198/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/gnomeregan/boss_thermaplugg.cpp.o
+[199/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/gnomeregan/gnomeregan.cpp.o
+[200/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/hinterlands.cpp.o
+[201/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/ironforge.cpp.o
+[202/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/gnomeregan/instance_gnomeregan.cpp.o
+[203/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/loch_modan.cpp.o
+[204/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_baron_geddon.cpp.o
+[205/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_garr.cpp.o
+[206/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_gehennas.cpp.o
+[207/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_golemagg.cpp.o
+[208/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_lucifron.cpp.o
+[209/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_magmadar.cpp.o
+[210/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_majordomo_executus.cpp.o
+[211/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_shazzrah.cpp.o
+[212/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_sulfuron_harbinger.cpp.o
+[213/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/boss_ragnaros.cpp.o
+[214/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/molten_coreScripts.cpp.o
+[215/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/molten_core/molten_core.cpp.o
+[216/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_anubrekhan.cpp.o
+[217/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_faerlina.cpp.o
+[218/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_gluth.cpp.o
+[219/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_four_horsemen.cpp.o
+[220/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_grobbulus.cpp.o
+[221/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_gothik.cpp.o
+[222/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_heigan.cpp.o
+[223/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_loatheb.cpp.o
+[224/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_kelthuzad.cpp.o
+[225/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_maexxna.cpp.o
+[226/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_patchwerk.cpp.o
+[227/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_noth.cpp.o
+[228/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_razuvious.cpp.o
+[229/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_sapphiron.cpp.o
+[230/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/redridge_mountains.cpp.o
+[231/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/boss_thaddius.cpp.o
+[232/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/scarlet_monastery/boss_arcanist_doan.cpp.o
+[233/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/naxxramas/naxxramas.cpp.o
+[234/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/scarlet_monastery/boss_herod.cpp.o
+[235/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/scarlet_monastery/boss_mograine_and_whitemane.cpp.o
+[236/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/boss_jandice_barov.cpp.o
+[237/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/boss_darkmaster_gandling.cpp.o
+[238/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/scarlet_monastery/instance_scarlet_monastery.cpp.o
+[239/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/scholomance.cpp.o
+[240/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/searing_gorge.cpp.o
+[241/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/shadowfang_keep/instance_shadowfang_keep.cpp.o
+[242/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/silverpine_forest.cpp.o
+[243/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/instance_scholomance.cpp.o
+[244/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/shadowfang_keep/shadowfang_keep.cpp.o
+[245/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/stranglethorn_vale.cpp.o
+[246/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/stormwind_city.cpp.o
+[247/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/boss_baroness_anastari.cpp.o
+[248/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/boss_cannon_master_willey.cpp.o
+[249/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/boss_dathrohan_balnazzar.cpp.o
+[250/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/boss_maleki_the_pallid.cpp.o
+[251/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholmeScripts.cpp.o
+[252/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/sunken_temple/sunken_templeScripts.cpp.o
+[253/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/swamp_of_sorrows.cpp.o
+[254/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/sunken_temple/sunken_temple.cpp.o
+[255/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholme.cpp.o
+[256/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/tirisfal_glades.cpp.o
+[257/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/uldaman/boss_archaedas.cpp.o
+[258/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/uldaman/uldaman.cpp.o
+[259/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/undercity.cpp.o
+[260/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/uldaman/instance_uldaman.cpp.o
+[261/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/western_plaguelands.cpp.o
+[262/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/wetlands.cpp.o
+[263/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/westfall.cpp.o
+[264/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/boss_hakkar.cpp.o
+[265/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/boss_jeklik.cpp.o
+[266/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/world_eastern_kingdoms.cpp.o
+[267/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/boss_arlokk.cpp.o
+[268/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/boss_marli.cpp.o
+[269/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/boss_mandokir.cpp.o
+[270/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/boss_thekal.cpp.o
+[271/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/boss_renataki.cpp.o
+[272/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/boss_venoxis.cpp.o
+[273/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/zulgurubScripts.cpp.o
+[274/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/examples/example_creature.cpp.o
+[275/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/eastern_kingdoms/zulgurub/zulgurub.cpp.o
+[276/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/examples/example_escort.cpp.o
+[277/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/examples/example_gossip_codebox.cpp.o
+[278/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/examples/example_misc.cpp.o
+[279/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ashenvale.cpp.o
+[280/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/azshara.cpp.o
+[281/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/boss_azuregos.cpp.o
+[282/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/blackfathom_deeps/instance_blackfathom_deeps.cpp.o
+[283/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/desolace.cpp.o
+[284/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/dire_maul/dire_maul.cpp.o
+[285/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/darkshore.cpp.o
+[286/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/durotar.cpp.o
+[287/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/dire_maul/instance_dire_maul.cpp.o
+[288/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/felwood.cpp.o
+[289/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/maraudon/boss_noxxion.cpp.o
+[290/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/feralas.cpp.o
+[291/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/maraudon/instance_maraudon.cpp.o
+[292/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/mulgore.cpp.o
+[293/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/dustwallow_marsh.cpp.o
+[294/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/moonglade.cpp.o
+[295/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/orgrimmar.cpp.o
+[296/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/onyxias_lair/boss_onyxia.cpp.o
+[297/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/onyxias_lair/instance_onyxias_lair.cpp.o
+[298/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/razorfen_downs/razorfen_downs.cpp.o
+[299/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/razorfen_downs/instance_razorfen_downs.cpp.o
+[300/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/razorfen_kraul/instance_razorfen_kraul.cpp.o
+[301/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/razorfen_kraul/razorfen_kraul.cpp.o
+[302/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ruins_of_ahnqiraj/boss_buru.cpp.o
+[303/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ruins_of_ahnqiraj/boss_ayamiss.cpp.o
+[304/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ruins_of_ahnqiraj/boss_kurinnaxx.cpp.o
+[305/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ruins_of_ahnqiraj/boss_moam.cpp.o
+[306/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ruins_of_ahnqiraj/boss_rajaxx.cpp.o
+[307/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ruins_of_ahnqiraj/boss_ossirian.cpp.o
+[308/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ruins_of_ahnqiraj/ruins_of_ahnqirajScripts.cpp.o
+[309/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/silithus.cpp.o
+[310/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ruins_of_ahnqiraj/ruins_of_ahnqiraj.cpp.o
+[311/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/tanaris.cpp.o
+[312/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/stonetalon_mountains.cpp.o
+[313/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/teldrassil.cpp.o
+[314/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_bug_trio.cpp.o
+[315/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_huhuran.cpp.o
+[316/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_cthun.cpp.o
+[317/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_fankriss.cpp.o
+[318/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_ouro.cpp.o
+[319/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_sartura.cpp.o
+[320/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_twinemperors.cpp.o
+[321/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_skeram.cpp.o
+[322/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/boss_viscidus.cpp.o
+[323/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/mob_anubisath_sentinel.cpp.o
+[324/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/thousand_needles.cpp.o
+[325/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/temple_of_ahnqiraj/temple_of_ahnqiraj.cpp.o
+[326/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/thunder_bluff.cpp.o
+[327/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/the_barrens.cpp.o
+[328/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/ungoro_crater.cpp.o
+[329/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/wailing_caverns/wailing_cavernsScripts.cpp.o
+[330/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/wailing_caverns/wailing_caverns.cpp.o
+[331/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/winterspring.cpp.o
+[332/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/zulfarrak/boss_zumrah.cpp.o
+[333/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/zulfarrak/zulfarrak.cpp.o
+[334/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/zulfarrak/instance_zulfarrak.cpp.o
+[335/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/kalimdor/world_kalimdor.cpp.o
+[336/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/areatrigger_scripts.cpp.o
+[337/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/bosses_emerald_dragons.cpp.o
+[338/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/item_scripts.cpp.o
+[339/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/guards.cpp.o
+[340/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/go_scripts.cpp.o
+[341/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/lunar_festival.cpp.o
+[342/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/mob_generic_creature.cpp.o
+[343/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/npc_professions.cpp.o
+[344/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/war_effort.cpp.o
+[345/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/npcs_special.cpp.o
+[346/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/spell_scripts.cpp.o
+[347/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/system/ScriptLoader.cpp.o
+[348/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/world_map_scripts.cpp.o
+[349/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/system/system.cpp.o
+[350/582] Building CXX object src/game/CMakeFiles/game.dir/Addons/AddonHandler.cpp.o
+[351/582] Building CXX object src/game/CMakeFiles/game.dir/Accounts/AccountMgr.cpp.o
+[352/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/AddonHandler.cpp.o
+[353/582] Building CXX object src/game/CMakeFiles/game.dir/AI/ScriptDevAI/scripts/world/scourge_invasion.cpp.o
+[354/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Antispam/antispam.cpp.o
+[355/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Warden/warden.cpp.o
+[356/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Movement/movement.cpp.o
+[357/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Warden/wardenmac.cpp.o
+[358/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Warden/wardenmodule.cpp.o
+[359/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Warden/wardenmodulemgr.cpp.o
+[360/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Warden/wardenscan.cpp.o
+[361/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Antispam/antispammgr.cpp.o
+[362/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Warden/wardenscanmgr.cpp.o
+[363/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/config.cpp.o
+[364/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/anticheatchatcommandsfunctions.cpp.o
+[365/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/libanticheat.cpp.o
+[366/582] Building CXX object src/game/CMakeFiles/game.dir/Anticheat/module/Warden/wardenwin.cpp.o
+[367/582] Building CXX object src/game/CMakeFiles/game.dir/AuctionHouse/AuctionHouseHandler.cpp.o
+[368/582] Building CXX object src/game/CMakeFiles/game.dir/AuctionHouse/AuctionHouseMgr.cpp.o
+[369/582] Building CXX object src/game/CMakeFiles/game.dir/BattleGround/BattleGroundAB.cpp.o
+[370/582] Building CXX object src/game/CMakeFiles/game.dir/AuctionHouseBot/AuctionHouseBot.cpp.o
+[371/582] Building CXX object src/game/CMakeFiles/game.dir/BattleGround/BattleGroundAV.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/BattleGround/BattleGroundAV.cpp:810:62: warning: arithmetic between different enumeration types ('const PvpTeamIndex' and 'AVGenericVariables') is deprecated [-Wdeprecated-enum-enum-conversion]
+  810 |     m_activeEvents[node] = avNodeDefaults[node].initialOwner * BG_AV_MAX_STATES + m_nodes[node].state;
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/BattleGround/BattleGroundAV.cpp:814:29: warning: arithmetic between different enumeration types ('AVNodeIds' and 'AVGenericVariables') is deprecated [-Wdeprecated-enum-enum-conversion]
+  814 |         m_activeEvents[node + BG_AV_MAX_NODES] = static_cast<uint8>(avNodeDefaults[node].initialOwner) * static_cast<uint8>(BG_AV_MAX_GRAVETYPES);
+      |                        ~~~~ ^ ~~~~~~~~~~~~~~~
+2 warnings generated.
+[372/582] Building CXX object src/game/CMakeFiles/game.dir/BattleGround/BattleGround.cpp.o
+[373/582] Building CXX object src/game/CMakeFiles/game.dir/BattleGround/BattleGroundHandler.cpp.o
+[374/582] Building CXX object src/game/CMakeFiles/game.dir/BattleGround/BattleGroundMgr.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/BattleGround/BattleGroundMgr.cpp:202:13: warning: 5 enumeration values not handled in switch: 'BG_GROUP_JOIN_STATUS_TEAM_LEFT_QUEUE', 'BG_GROUP_JOIN_STATUS_QUEUED_FOR_RATED', 'BG_GROUP_JOIN_STATUS_CANNOT_QUEUE_FOR_RATED'... [-Wswitch]
+  202 |     switch (status)
+      |             ^~~~~~
+1 warning generated.
+[375/582] Building CXX object src/game/CMakeFiles/game.dir/BattleGround/BattleGroundWS.cpp.o
+[376/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/ChannelHandler.cpp.o
+[377/582] Building CXX object src/game/CMakeFiles/game.dir/BattleGround/BattleGroundQueue.cpp.o
+[378/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/Channel.cpp.o
+[379/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/ChannelMgr.cpp.o
+[380/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/Level0.cpp.o
+[381/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/ChatHandler.cpp.o
+[382/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/Chat.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Chat.cpp:2431:18: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 2431 |     char* name = strtok(head, " ");
+      |                  ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Chat.cpp:2433:18: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 2433 |     char* tail = strtok(nullptr, "");
+      |                  ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+2 warnings generated.
+[383/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/Level1.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level1.cpp:1803:16: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 1803 |     char* px = strtok((char*)argsStr.c_str(), " ");
+      |                ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level1.cpp:1804:16: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 1804 |     char* py = strtok(nullptr, " ");
+      |                ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level1.cpp:1805:16: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 1805 |     char* pz = strtok(nullptr, " ");
+      |                ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level1.cpp:1806:20: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 1806 |     char* pmapid = strtok(nullptr, " ");
+      |                    ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level1.cpp:1924:18: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 1924 |     char* arg1 = strtok((char*)args, " ");
+      |                  ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level1.cpp:1925:18: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 1925 |     char* arg2 = strtok(NULL, " ");
+      |                  ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+6 warnings generated.
+[384/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/NpcCommands.cpp.o
+[385/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/PetCommands.cpp.o
+[386/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/TicketCommands.cpp.o
+[387/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/Level2.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level2.cpp:2689:21: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 2689 |     char* pParam1 = strtok(args, " ");
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level2.cpp:2693:21: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 2693 |     char* pParam2 = strtok(nullptr, " ");
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level2.cpp:4959:18: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 4959 |     char* para = strtok(args, " ");
+      |                  ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Level2.cpp:4969:20: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 4969 |             para = strtok(nullptr, " ");
+      |                    ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+4 warnings generated.
+[388/582] Building CXX object src/game/CMakeFiles/game.dir/Cinematics/CinematicMgr.cpp.o
+[389/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/debugcmds.cpp.o
+[390/582] Building CXX object src/game/CMakeFiles/game.dir/Combat/CombatHandler.cpp.o
+[391/582] Building CXX object src/game/CMakeFiles/game.dir/Cinematics/M2Stores.cpp.o
+[392/582] Building CXX object src/game/CMakeFiles/game.dir/Combat/DuelHandler.cpp.o
+[393/582] Building CXX object src/game/CMakeFiles/game.dir/Combat/CombatManager.cpp.o
+[394/582] Building CXX object src/game/CMakeFiles/game.dir/Chat/Level3.cpp.o
+[395/582] Building CXX object src/game/CMakeFiles/game.dir/Combat/HostileRefManager.cpp.o
+[396/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Bag.cpp.o
+[397/582] Building CXX object src/game/CMakeFiles/game.dir/Combat/ThreatManager.cpp.o
+[398/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Camera.cpp.o
+[399/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Corpse.cpp.o
+[400/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/CharacterHandler.cpp.o
+[401/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/CreatureSettings.cpp.o
+[402/582] Building CXX object src/game/CMakeFiles/game.dir/DBScripts/ScriptMgr.cpp.o
+[403/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/CreatureLinkingMgr.cpp.o
+[404/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/EntitiesMgr.cpp.o
+[405/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/DynamicObject.cpp.o
+[406/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Creature.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Creature.cpp:2913:55: warning: arithmetic between different enumeration types ('EUnitFields' and 'VirtualItemSlot') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 2913 |         SetUInt32Value(UNIT_VIRTUAL_ITEM_SLOT_DISPLAY + slot, 0);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Creature.cpp:2926:51: warning: arithmetic between different enumeration types ('EUnitFields' and 'VirtualItemSlot') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 2926 |     SetUInt32Value(UNIT_VIRTUAL_ITEM_SLOT_DISPLAY + slot, proto->DisplayInfoID);
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+2 warnings generated.
+[407/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/GossipDef.cpp.o
+[408/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/ItemEnchantmentMgr.cpp.o
+[409/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/ItemHandler.cpp.o
+[410/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Item.cpp.o
+[411/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/GameObject.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/GameObject.cpp:1452:13: warning: 29 enumeration values not handled in switch: 'GAMEOBJECT_TYPE_DOOR', 'GAMEOBJECT_TYPE_BUTTON', 'GAMEOBJECT_TYPE_QUESTGIVER'... [-Wswitch]
+ 1452 |     switch (GetGoType())
+      |             ^~~~~~~~~~~
+1 warning generated.
+[412/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/MiscHandler.cpp.o
+[413/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/NPCHandler.cpp.o
+[414/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/ObjectGuid.cpp.o
+[415/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/ObjectVisibility.cpp.o
+[416/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/PetHandler.cpp.o
+[417/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/PetitionsHandler.cpp.o
+[418/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Pet.cpp.o
+[419/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Object.cpp.o
+[420/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/QueryHandler.cpp.o
+[421/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Relations.cpp.o
+[422/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/SkillHandler.cpp.o
+[423/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/StatSystem.cpp.o
+[424/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/TemporarySpawn.cpp.o
+[425/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Totem.cpp.o
+[426/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Taxi.cpp.o
+[427/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Transports.cpp.o
+[428/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/UpdateFields.cpp.o
+[429/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/UpdateData.cpp.o
+[430/582] Building CXX object src/game/CMakeFiles/game.dir/GMTickets/GMTicketHandler.cpp.o
+[431/582] Building CXX object src/game/CMakeFiles/game.dir/GameEvents/GameEventMgr.cpp.o
+[432/582] Building CXX object src/game/CMakeFiles/game.dir/GameEvents/moon.cpp.o
+[433/582] Building CXX object src/game/CMakeFiles/game.dir/GMTickets/GMTicketMgr.cpp.o
+[434/582] Building CXX object src/game/CMakeFiles/game.dir/Globals/CombatCondition.cpp.o
+[435/582] Building CXX object src/game/CMakeFiles/game.dir/Globals/Conditions.cpp.o
+[436/582] Building CXX object src/game/CMakeFiles/game.dir/Globals/Locales.cpp.o
+[437/582] Building CXX object src/game/CMakeFiles/game.dir/Globals/GraveyardManager.cpp.o
+[438/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Unit.cpp.o
+[439/582] Building CXX object src/game/CMakeFiles/game.dir/Globals/UnitCondition.cpp.o
+[440/582] Building CXX object src/game/CMakeFiles/game.dir/Globals/ObjectAccessor.cpp.o
+[441/582] Building CXX object src/game/CMakeFiles/game.dir/Grids/GridStates.cpp.o
+[442/582] Building CXX object src/game/CMakeFiles/game.dir/Grids/GridNotifiers.cpp.o
+[443/582] Building CXX object src/game/CMakeFiles/game.dir/Entities/Player.cpp.o
+[444/582] Building CXX object src/game/CMakeFiles/game.dir/Grids/ObjectGridLoader.cpp.o
+[445/582] Building CXX object src/game/CMakeFiles/game.dir/Groups/GroupReference.cpp.o
+[446/582] Building CXX object src/game/CMakeFiles/game.dir/Groups/GroupHandler.cpp.o
+[447/582] Building CXX object src/game/CMakeFiles/game.dir/Groups/Group.cpp.o
+[448/582] Building CXX object src/game/CMakeFiles/game.dir/Guilds/Guild.cpp.o
+[449/582] Building CXX object src/game/CMakeFiles/game.dir/Guilds/GuildMgr.cpp.o
+[450/582] Building CXX object src/game/CMakeFiles/game.dir/LFG/LFGHandler.cpp.o
+[451/582] Building CXX object src/game/CMakeFiles/game.dir/Guilds/GuildHandler.cpp.o
+[452/582] Building CXX object src/game/CMakeFiles/game.dir/Loot/LootHandler.cpp.o
+[453/582] Building CXX object src/game/CMakeFiles/game.dir/LFG/LFGMgr.cpp.o
+[454/582] Building CXX object src/game/CMakeFiles/game.dir/LFG/LFGQueue.cpp.o
+[455/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaCompat.cpp.o
+[456/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaConfig.cpp.o
+[457/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaEventMgr.cpp.o
+[458/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaInstanceAI.cpp.o
+[459/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaMgr.cpp.o
+[460/582] Building CXX object src/game/CMakeFiles/game.dir/Loot/LootMgr.cpp.o
+[461/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaLoader.cpp.o
+[462/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaSpellWrapper.cpp.o
+[463/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaUtility.cpp.o
+[464/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/ElunaTemplate.cpp.o
+[465/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/LuaValue.cpp.o
+[466/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/BattleGroundHooks.cpp.o
+[467/582] Building CXX object src/game/CMakeFiles/game.dir/Globals/ObjectMgr.cpp.o
+[468/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/CreatureHooks.cpp.o
+[469/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/GameObjectHooks.cpp.o
+[470/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/GossipHooks.cpp.o
+[471/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/GroupHooks.cpp.o
+[472/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/GuildHooks.cpp.o
+[473/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/ItemHooks.cpp.o
+[474/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/InstanceHooks.cpp.o
+[475/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/LuaEngine.cpp.o
+[476/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/PacketHooks.cpp.o
+[477/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/VehicleHooks.cpp.o
+[478/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/ServerHooks.cpp.o
+[479/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/SpellHooks.cpp.o
+[480/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/hooks/PlayerHooks.cpp.o
+[481/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/lmarshal.cpp.o
+[482/582] Building CXX object src/game/CMakeFiles/game.dir/Mails/MassMailMgr.cpp.o
+[483/582] Building CXX object src/game/CMakeFiles/game.dir/Mails/Mail.cpp.o
+[484/582] Building CXX object src/game/CMakeFiles/game.dir/Mails/MailHandler.cpp.o
+[485/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/InstanceData.cpp.o
+[486/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/GridMap.cpp.o
+[487/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/MapGuidAllocator.cpp.o
+[488/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/MapDataContainer.cpp.o
+[489/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/MapManager.cpp.o
+[490/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/MapPersistentStateMgr.cpp.o
+[491/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/MapUpdater.cpp.o
+[492/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/ObjectPosSelector.cpp.o
+[493/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/SpawnManager.cpp.o
+[494/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/Map.cpp.o
+[495/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/TaxiHandler.cpp.o
+[496/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/TransportMgr.cpp.o
+[497/582] Building CXX object src/game/CMakeFiles/game.dir/Maps/SpawnGroup.cpp.o
+[498/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/FollowerReference.cpp.o
+[499/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/IdleMovementGenerator.cpp.o
+[500/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/HomeMovementGenerator.cpp.o
+[501/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/MovementGenerator.cpp.o
+[502/582] Building CXX object src/game/CMakeFiles/game.dir/LuaEngine/methods/Methods.cpp.o
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/Methods.cpp:24:
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/CMangos/ElunaQueryMethods.h:301:26: warning: comparison of different enumeration types in switch statement ('enum DataTypes' and 'enum_field_types') [-Wenum-compare-switch]
+  294 |                 switch (row[i].GetType())
+      |                         ~~~~~~~~~~~~~~~~
+  295 |                 {
+  296 |                     case MYSQL_TYPE_TINY:
+  297 |                     case MYSQL_TYPE_SHORT:
+  298 |                     case MYSQL_TYPE_INT24:
+  299 |                     case MYSQL_TYPE_LONG:
+  300 |                     case MYSQL_TYPE_FLOAT:
+  301 |                     case MYSQL_TYPE_DOUBLE:
+      |                          ^~~~~~~~~~~~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/CMangos/ElunaQueryMethods.h:300:26: warning: comparison of different enumeration types in switch statement ('enum DataTypes' and 'enum_field_types') [-Wenum-compare-switch]
+  294 |                 switch (row[i].GetType())
+      |                         ~~~~~~~~~~~~~~~~
+  295 |                 {
+  296 |                     case MYSQL_TYPE_TINY:
+  297 |                     case MYSQL_TYPE_SHORT:
+  298 |                     case MYSQL_TYPE_INT24:
+  299 |                     case MYSQL_TYPE_LONG:
+  300 |                     case MYSQL_TYPE_FLOAT:
+      |                          ^~~~~~~~~~~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/CMangos/ElunaQueryMethods.h:299:26: warning: comparison of different enumeration types in switch statement ('enum DataTypes' and 'enum_field_types') [-Wenum-compare-switch]
+  294 |                 switch (row[i].GetType())
+      |                         ~~~~~~~~~~~~~~~~
+  295 |                 {
+  296 |                     case MYSQL_TYPE_TINY:
+  297 |                     case MYSQL_TYPE_SHORT:
+  298 |                     case MYSQL_TYPE_INT24:
+  299 |                     case MYSQL_TYPE_LONG:
+      |                          ^~~~~~~~~~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/CMangos/ElunaQueryMethods.h:298:26: warning: comparison of different enumeration types in switch statement ('enum DataTypes' and 'enum_field_types') [-Wenum-compare-switch]
+  294 |                 switch (row[i].GetType())
+      |                         ~~~~~~~~~~~~~~~~
+  295 |                 {
+  296 |                     case MYSQL_TYPE_TINY:
+  297 |                     case MYSQL_TYPE_SHORT:
+  298 |                     case MYSQL_TYPE_INT24:
+      |                          ^~~~~~~~~~~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/CMangos/ElunaQueryMethods.h:297:26: warning: comparison of different enumeration types in switch statement ('enum DataTypes' and 'enum_field_types') [-Wenum-compare-switch]
+  294 |                 switch (row[i].GetType())
+      |                         ~~~~~~~~~~~~~~~~
+  295 |                 {
+  296 |                     case MYSQL_TYPE_TINY:
+  297 |                     case MYSQL_TYPE_SHORT:
+      |                          ^~~~~~~~~~~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/CMangos/ElunaQueryMethods.h:296:26: warning: comparison of different enumeration types in switch statement ('enum DataTypes' and 'enum_field_types') [-Wenum-compare-switch]
+  294 |                 switch (row[i].GetType())
+      |                         ~~~~~~~~~~~~~~~~
+  295 |                 {
+  296 |                     case MYSQL_TYPE_TINY:
+      |                          ^~~~~~~~~~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/CMangos/ElunaQueryMethods.h:301:26: warning: case value not in enumerated type 'enum DataTypes' [-Wswitch]
+  301 |                     case MYSQL_TYPE_DOUBLE:
+      |                          ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/LuaEngine/methods/CMangos/ElunaQueryMethods.h:298:26: warning: case value not in enumerated type 'enum DataTypes' [-Wswitch]
+  298 |                     case MYSQL_TYPE_INT24:
+      |                          ^
+8 warnings generated.
+[503/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/MotionMaster.cpp.o
+[504/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/MoveMap.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/MotionGenerators/MoveMap.cpp:54:23: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+   54 |         char* idstr = strtok(mapList, ",");
+      |                       ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/MotionGenerators/MoveMap.cpp:58:21: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+   58 |             idstr = strtok(nullptr, ",");
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+2 warnings generated.
+[505/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/PathFinder.cpp.o
+[506/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/MovementHandler.cpp.o
+[507/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/RandomMovementGenerator.cpp.o
+[508/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/PointMovementGenerator.cpp.o
+[509/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/PathMovementGenerator.cpp.o
+[510/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/WrapperMovementGenerator.cpp.o
+[511/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/WaypointMovementGenerator.cpp.o
+[512/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/WaypointManager.cpp.o
+[513/582] Building CXX object src/game/CMakeFiles/game.dir/MotionGenerators/TargetedMovementGenerator.cpp.o
+[514/582] Building CXX object src/game/CMakeFiles/game.dir/Movement/MoveSpline.cpp.o
+[515/582] Building CXX object src/game/CMakeFiles/game.dir/Movement/packet_builder.cpp.o
+[516/582] Building CXX object src/game/CMakeFiles/game.dir/Movement/util.cpp.o
+[517/582] Building CXX object src/game/CMakeFiles/game.dir/Movement/MoveSplineInit.cpp.o
+[518/582] Building CXX object src/game/CMakeFiles/game.dir/Movement/spline.cpp.o
+[519/582] Building CXX object src/game/CMakeFiles/game.dir/OutdoorPvP/OutdoorPvPMgr.cpp.o
+[520/582] Building CXX object src/game/CMakeFiles/game.dir/OutdoorPvP/OutdoorPvPEP.cpp.o
+[521/582] Building CXX object src/game/CMakeFiles/game.dir/OutdoorPvP/OutdoorPvPSI.cpp.o
+[522/582] Building CXX object src/game/CMakeFiles/game.dir/OutdoorPvP/OutdoorPvP.cpp.o
+[523/582] Building CXX object src/game/CMakeFiles/game.dir/Quests/QuestDef.cpp.o
+[524/582] Building CXX object src/game/CMakeFiles/game.dir/Server/AuthCrypt.cpp.o
+[525/582] Building CXX object src/game/CMakeFiles/game.dir/Quests/QuestHandler.cpp.o
+[526/582] Building CXX object src/game/CMakeFiles/game.dir/Reputation/ReputationMgr.cpp.o
+[527/582] Building CXX object src/game/CMakeFiles/game.dir/Pools/PoolManager.cpp.o
+[528/582] Building CXX object src/game/CMakeFiles/game.dir/Server/Opcodes.cpp.o
+[529/582] Building CXX object src/game/CMakeFiles/game.dir/Server/PacketLog.cpp.o
+[530/582] Building CXX object src/game/CMakeFiles/game.dir/Server/SQLStorages.cpp.o
+[531/582] Building CXX object src/game/CMakeFiles/game.dir/Social/SocialMgr.cpp.o
+[532/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Druid.cpp.o
+[533/582] Building CXX object src/game/CMakeFiles/game.dir/Server/WorldSession.cpp.o
+[534/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Hunter.cpp.o
+[535/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Paladin.cpp.o
+[536/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Mage.cpp.o
+[537/582] Building CXX object src/game/CMakeFiles/game.dir/Server/WorldSocket.cpp.o
+[538/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Priest.cpp.o
+[539/582] Building CXX object src/game/CMakeFiles/game.dir/Server/DBCStores.cpp.o
+[540/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Rogue.cpp.o
+[541/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Shaman.cpp.o
+[542/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Warrior.cpp.o
+[543/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/Scripting/ClassScripts/Warlock.cpp.o
+[544/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Scripts/SpellScript.cpp.o
+[545/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/SpellDefines.cpp.o
+[546/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/SpellHandler.cpp.o
+[547/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/SpellAuras.cpp.o
+[548/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/SpellStacking.cpp.o
+[549/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/SpellEffects.cpp.o
+[550/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/SpellMgr.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Spells/SpellMgr.cpp:2035:160: warning: format specifies type 'unsigned int' but the argument has type 'uint64' (aka 'unsigned long') [-Wformat]
+ 2035 |                             ChatHandler(pl).PSendSysMessage("Craft spell %u create item (Entry: %u) but item does not exist in item_template.", spellInfo->Id, spellInfo->EffectItemType[i]);
+      |                                                                                                 ~~                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                 %lu
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Spells/SpellMgr.cpp:2037:144: warning: format specifies type 'unsigned int' but the argument has type 'uint64' (aka 'unsigned long') [-Wformat]
+ 2037 |                             sLog.outErrorDb("Craft spell %u create item (Entry: %u) but item does not exist in item_template.", spellInfo->Id, spellInfo->EffectItemType[i]);
+      |                                                                                 ~~                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                 %lu
+2 warnings generated.
+[551/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/SpellTargets.cpp.o
+[552/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/UnitAuraProcHandler.cpp.o
+[553/582] Building CXX object src/game/CMakeFiles/game.dir/Spells/Spell.cpp.o
+[554/582] Building CXX object src/game/CMakeFiles/game.dir/Tools/CharacterDatabaseCleaner.cpp.o
+[555/582] Building CXX object src/game/CMakeFiles/game.dir/Tools/PlayerDump.cpp.o
+[556/582] Building CXX object src/game/CMakeFiles/game.dir/Trade/TradeHandler.cpp.o
+[557/582] Building CXX object src/game/CMakeFiles/game.dir/Weather/Weather.cpp.o
+[558/582] Building CXX object src/game/CMakeFiles/game.dir/World/WorldStateExpression.cpp.o
+[559/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/BIH.cpp.o
+[560/582] Building CXX object src/game/CMakeFiles/game.dir/World/WorldStateVariableManager.cpp.o
+[561/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/GameObjectModel.cpp.o
+[562/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/DynamicTree.cpp.o
+[563/582] Building CXX object src/game/CMakeFiles/game.dir/World/WorldState.cpp.o
+[564/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/ModelInstance.cpp.o
+[565/582] Building CXX object src/game/CMakeFiles/game.dir/World/World.cpp.o
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/World/World.cpp:1883:69: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+ 1883 |             char* lineFromMessage(char*& pos) const { char* start = strtok(pos, "\n"); pos = nullptr; return start; }
+      |                                                                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+1 warning generated.
+[566/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/MapTree.cpp.o
+[567/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/VMapFactory.cpp.o
+[568/582] Building CXX object src/game/CMakeFiles/game.dir/__/__/modules/mod-aoe-loot/src/mod-aoe-loot.cpp.o
+[569/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/TileAssembler.cpp.o
+[570/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/VMapManager2.cpp.o
+[571/582] Building CXX object src/game/CMakeFiles/game.dir/vmap/WorldModel.cpp.o
+[572/582] Linking CXX static library src/game/libgame.a
+[573/582] Building CXX object src/mangosd/CMakeFiles/mangosd.dir/soapServer.cpp.o
+[574/582] Building CXX object src/mangosd/CMakeFiles/mangosd.dir/soapC.cpp.o
+[575/582] Building CXX object src/mangosd/CMakeFiles/mangosd.dir/WorldRunnable.cpp.o
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/mangosd/WorldRunnable.cpp:27:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Globals/ObjectAccessor.h:31:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:40:
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Chat.h:84:66: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+   84 |         static char* LineFromMessage(char*& pos) { char* start = strtok(pos, "\n"); pos = nullptr; return start; }
+      |                                                                  ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/mangosd/WorldRunnable.cpp:27:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Globals/ObjectAccessor.h:31:
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1874:126: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1874 |         void ApplyStatBuffMod(Stats stat, float val, bool apply) { ApplyModSignedFloatValue((val > 0 ? PLAYER_FIELD_POSSTAT0 + stat : PLAYER_FIELD_NEGSTAT0 + stat), val, apply); }
+      |                                                                                                        ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1874:157: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1874 |         void ApplyStatBuffMod(Stats stat, float val, bool apply) { ApplyModSignedFloatValue((val > 0 ? PLAYER_FIELD_POSSTAT0 + stat : PLAYER_FIELD_NEGSTAT0 + stat), val, apply); }
+      |                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1877:61: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1877 |             ApplyPercentModFloatValue(PLAYER_FIELD_POSSTAT0 + stat, val, apply);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1878:61: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1878 |             ApplyPercentModFloatValue(PLAYER_FIELD_NEGSTAT0 + stat, val, apply);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1880:89: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1880 |         float GetPosStat(Stats stat) const { return GetFloatValue(PLAYER_FIELD_POSSTAT0 + stat); }
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1881:89: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1881 |         float GetNegStat(Stats stat) const { return GetFloatValue(PLAYER_FIELD_NEGSTAT0 + stat); }
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1882:153: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1882 |         float GetResistanceBuffMods(SpellSchools school, bool positive) const { return GetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school); }
+      |                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1882:204: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1882 |         float GetResistanceBuffMods(SpellSchools school, bool positive) const { return GetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school); }
+      |                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1883:150: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1883 |         void SetResistanceBuffMods(SpellSchools school, bool positive, float val) { SetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val); }
+      |                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1883:201: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1883 |         void SetResistanceBuffMods(SpellSchools school, bool positive, float val) { SetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val); }
+      |                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1884:178: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1884 |         void ApplyResistanceBuffModsMod(SpellSchools school, bool positive, float val, bool apply) { ApplyModSignedFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1884:229: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1884 |         void ApplyResistanceBuffModsMod(SpellSchools school, bool positive, float val, bool apply) { ApplyModSignedFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1885:186: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1885 |         void ApplyResistanceBuffModsPercentMod(SpellSchools school, bool positive, float val, bool apply) { ApplyPercentModFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1885:237: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1885 |         void ApplyResistanceBuffModsPercentMod(SpellSchools school, bool positive, float val, bool apply) { ApplyPercentModFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+15 warnings generated.
+[576/582] Building CXX object src/mangosd/CMakeFiles/mangosd.dir/RASocket.cpp.o
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/mangosd/RASocket.cpp:32:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Globals/ObjectMgr.h:25:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:40:
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Chat/Chat.h:84:66: warning: 'strtok' is deprecated: strtok() is not thread-safe; use strtok_r() instead [-Wdeprecated-declarations]
+   84 |         static char* LineFromMessage(char*& pos) { char* start = strtok(pos, "\n"); pos = nullptr; return start; }
+      |                                                                  ^
+/data/data/com.termux/files/usr/bin/../../usr/include/string.h:125:20: note: 'strtok' has been explicitly marked deprecated here
+  125 |     __attribute__((__deprecated__("strtok() is not thread-safe; use strtok_r() instead")));
+      |                    ^
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/mangosd/RASocket.cpp:32:
+In file included from /data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Globals/ObjectMgr.h:25:
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1874:126: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1874 |         void ApplyStatBuffMod(Stats stat, float val, bool apply) { ApplyModSignedFloatValue((val > 0 ? PLAYER_FIELD_POSSTAT0 + stat : PLAYER_FIELD_NEGSTAT0 + stat), val, apply); }
+      |                                                                                                        ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1874:157: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1874 |         void ApplyStatBuffMod(Stats stat, float val, bool apply) { ApplyModSignedFloatValue((val > 0 ? PLAYER_FIELD_POSSTAT0 + stat : PLAYER_FIELD_NEGSTAT0 + stat), val, apply); }
+      |                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1877:61: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1877 |             ApplyPercentModFloatValue(PLAYER_FIELD_POSSTAT0 + stat, val, apply);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1878:61: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1878 |             ApplyPercentModFloatValue(PLAYER_FIELD_NEGSTAT0 + stat, val, apply);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1880:89: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1880 |         float GetPosStat(Stats stat) const { return GetFloatValue(PLAYER_FIELD_POSSTAT0 + stat); }
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1881:89: warning: arithmetic between different enumeration types ('EUnitFields' and 'Stats') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1881 |         float GetNegStat(Stats stat) const { return GetFloatValue(PLAYER_FIELD_NEGSTAT0 + stat); }
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1882:153: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1882 |         float GetResistanceBuffMods(SpellSchools school, bool positive) const { return GetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school); }
+      |                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1882:204: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1882 |         float GetResistanceBuffMods(SpellSchools school, bool positive) const { return GetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school); }
+      |                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1883:150: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1883 |         void SetResistanceBuffMods(SpellSchools school, bool positive, float val) { SetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val); }
+      |                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1883:201: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1883 |         void SetResistanceBuffMods(SpellSchools school, bool positive, float val) { SetFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val); }
+      |                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1884:178: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1884 |         void ApplyResistanceBuffModsMod(SpellSchools school, bool positive, float val, bool apply) { ApplyModSignedFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1884:229: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1884 |         void ApplyResistanceBuffModsMod(SpellSchools school, bool positive, float val, bool apply) { ApplyModSignedFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1885:186: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1885 |         void ApplyResistanceBuffModsPercentMod(SpellSchools school, bool positive, float val, bool apply) { ApplyPercentModFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+/data/data/com.termux/files/home/eluna-mod-work/Eluna-CMaNGOS-Classic/src/game/Entities/Player.h:1885:237: warning: arithmetic between different enumeration types ('EUnitFields' and 'SpellSchools') is deprecated [-Wdeprecated-enum-enum-conversion]
+ 1885 |         void ApplyResistanceBuffModsPercentMod(SpellSchools school, bool positive, float val, bool apply) { ApplyPercentModFloatValue(positive ? PLAYER_FIELD_RESISTANCEBUFFMODSPOSITIVE + school : PLAYER_FIELD_RESISTANCEBUFFMODSNEGATIVE + school, val, apply); }
+      |                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~
+15 warnings generated.
+[577/582] Linking CXX executable src/mangosd/mangosd
+[578/582] Building CXX object src/realmd/CMakeFiles/realmd.dir/AuthSocket.cpp.o
+[579/582] Building CXX object src/realmd/CMakeFiles/realmd.dir/RealmList.cpp.o
+[580/582] Building CXX object src/realmd/CMakeFiles/realmd.dir/Main.cpp.o
+[581/582] Linking CXX executable src/realmd/realmd

@@ -1,0 +1,8 @@
+WARNING: linker: normalize_path - invalid input: "../lib", the input path should be absolute
+WARNING: linker: Warning: unable to normalize "../lib" (ignoring)
+WARNING: linker: normalize_path - invalid input: "../lib", the input path should be absolute
+WARNING: linker: Warning: unable to normalize "../lib" (ignoring)
+WARNING: linker: normalize_path - invalid input: "../lib", the input path should be absolute
+WARNING: linker: Warning: unable to normalize "../lib" (ignoring)
+CMaNGOS/0.18 (2026-06-07T12:34:43-05:00 - ef43bbaeb951dfd628aac6b61512916ac8d6d62b) for Linux_AArch64 (little-endian)
+Boost version 10.92.0

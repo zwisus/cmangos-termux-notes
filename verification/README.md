@@ -79,3 +79,7 @@ Server uptime: 57 Second(s).
 - 地图文件数 `dbc=157, maps=2429, mmaps=2009, vmaps=6077`。
 - 汉化覆盖详见 `docs/03-database-localization.md`，关键总数包括 `locales_creature=10371`、`locales_item=15982`、`locales_quest=4237`、`broadcast_text_locale(zhCN)=11022`、`spell_template.SpellName5=22374`。
 - 原始 `classicmangos` 导入前备份留在设备本地，不在此目录。
+
+## AoE 模块代码验证
+
+`aoe-loot/` 保存 2026-12-21 独立 Termux 工作副本的配置、582 步构建、安装与 `mangosd --version` 日志。三个核心补丁应用成功，CMake 识别 `mod-aoe-loot`，模块对象编译并链接到新二进制；只做代码构建验证，没有重启运行中的服务，也没有进行游戏内行为测试。详情见 [`aoe-loot/README.md`](aoe-loot/README.md)。

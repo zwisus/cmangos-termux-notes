@@ -17,6 +17,7 @@
 | 地图数据 | 本地已有 1.12 地图 `dbc/maps/mmaps/vmaps` 共 10,672 个文件、约 2.2 GiB，经压缩后上传到设备并检查哈希、文件数；**地图文件本身未上传到本仓库。** |
 | 运行 | MariaDB 13.1.2 监听 `0.0.0.0:3306`；`realmd` 监听 `3724`，`mangosd` 监听 `8085`，均启动并返回正常的登录/世界握手。 |
 | 远程控制 GUI | 将原先依赖 Ubuntu `systemd/sudo/screen` 的 Tkinter 控制台移植为“客户端 SSH + Termux 代理 + tmux 控制台”；保留状态卡片、启停、日志、GM 命令输入，另加无图形界面的 CLI。 |
+| AoE 一键拾取 mod（新增） | 从 `custom-classic-mods` 的 `6c8a17396d` 拆出 AoE 拾取：核心只保留 3 个补丁（4 个文件、+73/-0 行），全部策略代码在独立 `modules/mod-aoe-loot/`；已在独立 Termux 副本编译链接成功，游戏内行为留给用户手动测试。 |
 
 ## 目录
 
@@ -30,14 +31,18 @@
 │   ├── 03-database-localization.md classic-db、日志与中文补丁覆盖
 │   ├── 04-runtime-services.md      运行配置、数据库/网络变更、启停与验证
 │   ├── 05-map-data.md              地图文件清单与传输记录（文件未上传）
-│   └── 06-remote-gui.md            GUI 从 systemd/screen 到 SSH/tmux 的移植
+│   ├── 06-remote-gui.md            GUI 从 systemd/screen 到 SSH/tmux 的移植
+│   └── 07-aoe-loot-mod.md          AoE 拾取 mod 化拆分、接入与上游同步方法
+├── modules/mod-aoe-loot/           AoE 拾取独立模块（源码、CMake、说明）
 ├── patches/
-│   ├── eluna-cmangos/              实际施加到上游源码的唯一补丁
+│   ├── eluna-cmangos/              原生编译用的 gSOAP Android 兼容补丁
+│   │   └── modules/                AoE 模块所需的三个独立核心补丁
 │   ├── classic-db/                 使用副本的安装脚本书写修正
 │   └── termux/                     sshd 启动片段
 ├── localization/                   用户提供的汉化补丁原件与说明
 ├── gui/                            移植后的 GUI、CLI、Termux 控制代理与文档
 ├── configs/                        脱敏后的配置示例和变更说明
+├── scripts/install-aoe-mod.sh      给核心源码应用三个补丁并复制独立模块
 └── verification/                   构建日志、运行冒烟输出和核验摘要
 ```
 
@@ -56,6 +61,7 @@
 3. [数据库与汉化](docs/03-database-localization.md) 记录数据来源、安装顺序和实测覆盖。
 4. [运行配置](docs/04-runtime-services.md) 与 [地图数据](docs/05-map-data.md) 记录如何把服务真正启动。
 5. [远程 GUI](docs/06-remote-gui.md) 和 [`gui/README.md`](gui/README.md) 说明怎样从另一台局域网机器或经 VPN/端口转发安全控制。
+6. 新增的 [AoE 一键拾取模块](docs/07-aoe-loot-mod.md)：哪些改主源码、哪些独立维护、如何接入以及上游更新时如何 rebase。
 
 ## 许可与声明
 

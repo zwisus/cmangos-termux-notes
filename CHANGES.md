@@ -79,3 +79,15 @@
 - 真实 `cmangos_gui.json`、SSH/数据库/游戏密码、私钥、`known_hosts` 主机密钥、带私有地址的运行日志。
 
 这样仓库保持为可审核的“过程与改变”记录，而不是可运行的完整游戏发行包或源码镜像。
+
+## 7. 新增：AoE 一键拾取 mod 化（2026-12-21）
+
+来源是 `custom-classic-mods` 分支的 `6c8a17396d`，不改写原分支，只取 AoE 功能移植到当前上游 `ef43bba`：
+
+- 独立模块 `modules/mod-aoe-loot/`：扫描半径、上限、筛选、入包/金币/状态处理全在模块内，自带走查与说明。
+- 根 `CMakeLists.txt`：+14 行，自动发现 `modules/mod-*/CMakeLists.txt`；没有模块目录时不启用任何功能。
+- `LootMgr.h/.cpp`：+4/+43 行，仅通用批量拾取 API `Loot::AutoLootAll(Player*)` 和 `Loot::HasPendingRoll()`。
+- `LootHandler.cpp`：+12 行，在 `CMANGOS_MOD_AOE_LOOT` 宏保护下、`ShowContentTo` 之前调用 `ModAoeLoot::OnLootCorpseOpened()`。
+- 核心补丁合计 **4 文件、+73/-0 行**，分 3 个编号补丁独立保存；`scripts/install-aoe-mod.sh` 可一次应用。模块 CMake 可 `-DBUILD_MOD_AOE_LOOT=OFF` 关闭。
+- 独立 Termux 副本构建 582 步 rc=0，模块对象已编译、链接、安装到独立前缀；未替换运行中的服务，未做游戏内手动行为测试（由用户测试）。
+- 细节、上游 rebase 分支建议、原始语义边界见 [`docs/07-aoe-loot-mod.md`](docs/07-aoe-loot-mod.md)。

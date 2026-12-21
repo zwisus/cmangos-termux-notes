@@ -1,0 +1,65 @@
+--- a/src/game/Loot/LootMgr.h
++++ b/src/game/Loot/LootMgr.h
+@@ -406,6 +406,10 @@
+ 
+         bool IsLootedFor(Player const* player) const;
+ 
++        // Bulk-loot extension API used by optional modules such as mod-aoe-loot.
++        bool AutoLootAll(Player* player);                           // store eligible items and pay out gold without a window
++        bool HasPendingRoll() const { return !m_roll.empty(); }     // at least one group roll is still running
++
+     private:
+         Loot(): m_lootTarget(nullptr), m_itemTarget(nullptr), m_gold(0), m_maxSlot(0), m_lootType(),
+             m_clientLootType(), m_lootMethod(), m_threshold(), m_maxEnchantSkill(0), m_haveItemOverThreshold(false),
+--- a/src/game/Loot/LootMgr.cpp
++++ b/src/game/Loot/LootMgr.cpp
+@@ -2249,6 +2249,49 @@
+     return result;
+ }
+ 
++// Bulk-loot primitive: hand this loot's eligible items and gold to a player
++// without sending a loot window. Returns false if any eligible item did not fit
++// in the inventory, so callers can leave the corpse lootable for a retry.
++bool Loot::AutoLootAll(Player* player)
++{
++    if (!player)
++        return false;
++
++    bool storedAll = AutoStore(player);
++
++    if (m_gold)
++    {
++        uint32 gold = m_gold;
++        m_gold = 0;
++        m_isChanged = true;
++
++        if (m_lootMethod != NOT_GROUP_TYPE_LOOT && !m_ownerSet.empty())
++        {
++            // Match SendGold's group split.
++            uint32 share = gold / uint32(m_ownerSet.size());
++            for (GuidSet::const_iterator itr = m_ownerSet.begin(); itr != m_ownerSet.end(); ++itr)
++            {
++                Player* plr = sObjectMgr.GetPlayer(*itr);
++                if (!plr || !plr->GetSession())
++                    continue;
++
++                plr->ModifyMoney(share);
++
++                WorldPacket data(SMSG_LOOT_MONEY_NOTIFY, 4);
++                data << uint32(share);
++                plr->GetSession()->SendPacket(data);
++            }
++        }
++        else
++        {
++            // Solo loot: same behavior as SendGold (no money notification).
++            player->ModifyMoney(gold);
++        }
++    }
++
++    return storedAll;
++}
++
+ bool Loot::Update()
+ {
+     m_isChanged = false;
