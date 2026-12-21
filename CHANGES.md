@@ -122,3 +122,11 @@
 - 使用 `flock -n` 防并发启动；修复了子进程继承 fd 9 导致锁不释放的问题（调用 `ctl.sh` / `termux-wake-lock` 时 `9>&-`）。日志在 `~/eluna-runtime/logs/{start-cmangos,autostart}.log`。
 - 全冷启动实测：从服务全停到 READY 约 6 秒（MariaDB PID 11247、realmd 11343、mangosd 11375），日志 `World initialized`；修复后再次自动启动 realmd/mangosd 到 READY（PID 13223/13270），锁持有者 0，手动调用返回 0。
 - 归档：[`scripts/termux/start-cmangos.sh`](scripts/termux/start-cmangos.sh)、[`scripts/termux/bashrc-game-autostart-snippet.sh`](scripts/termux/bashrc-game-autostart-snippet.sh)；说明见 [`docs/11-termux-game-autostart.md`](docs/11-termux-game-autostart.md)。
+
+## 12. SQL 补丁：普通背包容量 +6、可堆叠物品统一 200
+
+- 新增 `sql/mangos/z20261221_01_mangos_bag_capacity_plus6_stackable_200.sql`。
+- 普通背包条件 `class=1 AND subclass=0 AND BagFamily=0 AND ContainerSlots>0`；83 个背包容量从 4–30 变为 10–36，总容量 882→1380。箭袋/弹药袋（class 11）、灵魂袋（subclass 1）、草药包（subclass 2）、附魔包（subclass 3）、BagFamily 非 0 的容器全部排除。
+- `stackable > 1` 的 2319 行全部设为 200（包含原有 250/255 的 88 行降到 200）；`stackable=1` 的非堆叠物品不动。
+- 用 `custom_sql_patch_history` 做一次性标记；live 上连续执行两次验证幂等。应用前完整 `item_template` 备份在设备 `~/eluna-runtime/backups/bag-stack-sql-20261221_192441/item_template_before.sql.gz`。
+- 详见 [`docs/12-bag-capacity-and-stack-sql.md`](docs/12-bag-capacity-and-stack-sql.md)。

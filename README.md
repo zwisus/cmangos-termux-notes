@@ -23,6 +23,7 @@
 | RealHP（本次） | 客户端 AddOn 与分支逐字节一致并归档到 `addons/RealHP/`；服务端 `Visibility.FogOfWar.Health=2` 已配置并重启生效。另修复非战斗加速触发的 speed ACK 浮点容差 kick。 |
 | DBC 编辑器 SFTP（本次） | `F:\wowtools\dbc` 新增 Termux SFTP：远程 DBC 目录、拉取全部 157 个 `.dbc`、测试连接、保存后上传带 `.bak` 与原子改名；公开脱敏源码在 `tools/spell-dbc-editor/`，真实配置和缓存未上传。 |
 | Termux 一键启动（本次） | 家目录 `~/start-cmangos.sh`：启动 MariaDB + realmd + mangosd 并等 `World initialized`；`.bashrc` 在打开 Termux 时后台自动调用，flock 防重复。全冷启动约 6 秒到 READY，已实测并归档到 `scripts/termux/`。 |
+| 背包容量/堆叠 SQL（新增） | 普通背包 `ContainerSlots +6`（83 个，4–30→10–36；排除箭袋/弹药/灵魂/草药/附魔包）；所有 `stackable>1` 改 200（2319 行）。已应用到 live DB 并验证重复执行幂等；详见 `docs/12-bag-capacity-and-stack-sql.md`。 |
 
 ## 目录
 
@@ -41,7 +42,8 @@
 │   ├── 08-server-lua-and-realhp.md 服务端 Lua 安装/排除项、SQL、RealHP、C++ 速度容差
 │   ├── 09-combat-spread-mod.md     群体攻击 C++ mod 设计、构建、部署
 │   ├── 10-dbc-sftp-tool.md         DBC 工具新增 SFTP 的实现、本机配置、测试
-│   └── 11-termux-game-autostart.md 打开 Termux 自动启动数据库和游戏服务
+│   ├── 11-termux-game-autostart.md 打开 Termux 自动启动数据库和游戏服务
+│   └── 12-bag-capacity-and-stack-sql.md 普通背包 +6、可堆叠物品统一 200 的 SQL 补丁
 ├── modules/
 │   ├── mod-aoe-loot/               AoE 拾取独立模块（源码、CMake、说明）
 │   └── mod-combat-spread/          群体攻击 C++ 出站桥 + 两条 Lua 规则
@@ -82,6 +84,7 @@
 7. [服务端 Lua 与 RealHP](docs/08-server-lua-and-realhp.md)：本次安装/排除了哪些脚本、SQL 依赖、C++ 兼容修复和 live 验证。
 8. [群体攻击 mod](docs/09-combat-spread-mod.md) 与 [DBC 编辑器 SFTP](docs/10-dbc-sftp-tool.md)。
 9. [Termux 打开即启动游戏服务](docs/11-termux-game-autostart.md)：`~/start-cmangos.sh`、`.bashrc` 自动触发、冷启动实测与锁修复。
+10. [背包与堆叠 SQL 补丁](docs/12-bag-capacity-and-stack-sql.md)：筛选条件、影响数量、幂等和备份。
 
 ## 许可与声明
 
