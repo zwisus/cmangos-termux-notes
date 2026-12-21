@@ -101,6 +101,8 @@ GUI 冒烟：用真实本机配置实例化 `SpellDbcTool.pyw` App，SFTP 控件
 
 ## Termux 打开即启动（15:01–15:04 测试）
 
+> 注意：以下为当时自动启动功能的历史测试；20:59 用户要求数据库和游戏服务器都不要随 Termux 启动，自动启动 hook 已从 `.bashrc` 移除，只保留手动 `~/start-cmangos.sh`。最终状态见 `docs/11-termux-game-autostart.md`。
+
 设备重启后 `ctl.sh status` 全停（mysql=inactive，realmd/mangosd PID 空）。模拟交互式 shell 读取 `.bashrc` 自动触发启动脚本：
 
 ```text
