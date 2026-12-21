@@ -83,3 +83,7 @@ Server uptime: 57 Second(s).
 ## AoE 模块代码验证
 
 `aoe-loot/` 保存 2026-12-21 独立 Termux 工作副本的配置、582 步构建、安装与 `mangosd --version` 日志。三个核心补丁应用成功，CMake 识别 `mod-aoe-loot`，模块对象编译并链接到新二进制；只做代码构建验证，没有重启运行中的服务，也没有进行游戏内行为测试。详情见 [`aoe-loot/README.md`](aoe-loot/README.md)。
+
+## 服务端 Lua / combat mod / RealHP / DBC SFTP
+
+[`server-mods/README.md`](server-mods/README.md) 记录本轮实际部署：17 个普通 Lua + 2 个 combat Lua 安装、Paladin SQL 依赖应用、live `mangosd` 替换为含 AoE + combat-spread + speed 容差的新二进制并重启、Eluna 加载 22 个脚本无报错、RealHP 的 `Visibility.FogOfWar.Health=2`、DBC 编辑器 SFTP 测试/拉取/隔离上传。详细过程见 [`docs/08-server-lua-and-realhp.md`](../docs/08-server-lua-and-realhp.md)、[`docs/09-combat-spread-mod.md`](../docs/09-combat-spread-mod.md)、[`docs/10-dbc-sftp-tool.md`](../docs/10-dbc-sftp-tool.md)。

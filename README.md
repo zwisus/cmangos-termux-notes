@@ -18,6 +18,10 @@
 | 运行 | MariaDB 13.1.2 监听 `0.0.0.0:3306`；`realmd` 监听 `3724`，`mangosd` 监听 `8085`，均启动并返回正常的登录/世界握手。 |
 | 远程控制 GUI | 将原先依赖 Ubuntu `systemd/sudo/screen` 的 Tkinter 控制台移植为“客户端 SSH + Termux 代理 + tmux 控制台”；保留状态卡片、启停、日志、GM 命令输入，另加无图形界面的 CLI。 |
 | AoE 一键拾取 mod（新增） | 从 `custom-classic-mods` 的 `6c8a17396d` 拆出 AoE 拾取：核心只保留 3 个补丁（4 个文件、+73/-0 行），全部策略代码在独立 `modules/mod-aoe-loot/`；已在独立 Termux 副本编译链接成功，游戏内行为留给用户手动测试。 |
+| 服务端 Lua 脚本（本次） | 从 `custom-classic-mods` 安装 17 个非 item 词条 Lua：BuffExtend、DebuffClean、Paladin、PlayerTick/Cd、物品查询覆盖（空配置）、Speed、Pet、Reward、PlayerService、WeaponSkill、Hearthstone 等；item/affix 及其 SQL/插件全部排除。 |
+| 群体攻击 C++ mod（本次） | `modules/mod-combat-spread/`：WorldSession 出站包钩子（C++）+ 原分支 `spell_spread.lua` / `melee_spread.lua` 两条规则；仅转发 `SMSG_ATTACKERSTATEUPDATE` 给 Eluna。已编译、安装、启用并重启服务。 |
+| RealHP（本次） | 客户端 AddOn 与分支逐字节一致并归档到 `addons/RealHP/`；服务端 `Visibility.FogOfWar.Health=2` 已配置并重启生效。另修复非战斗加速触发的 speed ACK 浮点容差 kick。 |
+| DBC 编辑器 SFTP（本次） | `F:\wowtools\dbc` 新增 Termux SFTP：远程 DBC 目录、拉取全部 157 个 `.dbc`、测试连接、保存后上传带 `.bak` 与原子改名；公开脱敏源码在 `tools/spell-dbc-editor/`，真实配置和缓存未上传。 |
 
 ## 目录
 
@@ -32,17 +36,28 @@
 │   ├── 04-runtime-services.md      运行配置、数据库/网络变更、启停与验证
 │   ├── 05-map-data.md              地图文件清单与传输记录（文件未上传）
 │   ├── 06-remote-gui.md            GUI 从 systemd/screen 到 SSH/tmux 的移植
-│   └── 07-aoe-loot-mod.md          AoE 拾取 mod 化拆分、接入与上游同步方法
-├── modules/mod-aoe-loot/           AoE 拾取独立模块（源码、CMake、说明）
+│   ├── 07-aoe-loot-mod.md          AoE 拾取 mod 化拆分、接入与上游同步方法
+│   ├── 08-server-lua-and-realhp.md 服务端 Lua 安装/排除项、SQL、RealHP、C++ 速度容差
+│   ├── 09-combat-spread-mod.md     群体攻击 C++ mod 设计、构建、部署
+│   └── 10-dbc-sftp-tool.md         DBC 工具新增 SFTP 的实现、本机配置、测试
+├── modules/
+│   ├── mod-aoe-loot/               AoE 拾取独立模块（源码、CMake、说明）
+│   └── mod-combat-spread/          群体攻击 C++ 出站桥 + 两条 Lua 规则
+├── lua/server/                     本次安装的 17 个普通服务端 Lua（按原分支目录）
+├── addons/RealHP/                  客户端真实血量 AddOn（与分支一致）
+├── sql/mangos/                     Paladin 依赖的自定义法术 SQL
+├── tools/spell-dbc-editor/         1.12 DBC 编辑器 + SFTP（脱敏源码）
 ├── patches/
 │   ├── eluna-cmangos/              原生编译用的 gSOAP Android 兼容补丁
-│   │   └── modules/                AoE 模块所需的三个独立核心补丁
+│   │   ├── modules/                AoE/共享模块加载的核心补丁
+│   │   ├── mod-combat-spread/      WorldSession 出站包钩子补丁
+│   │   └── compat/                 speed ACK 浮点容差兼容修复
 │   ├── classic-db/                 使用副本的安装脚本书写修正
 │   └── termux/                     sshd 启动片段
 ├── localization/                   用户提供的汉化补丁原件与说明
 ├── gui/                            移植后的 GUI、CLI、Termux 控制代理与文档
 ├── configs/                        脱敏后的配置示例和变更说明
-├── scripts/install-aoe-mod.sh      给核心源码应用三个补丁并复制独立模块
+├── scripts/                        安装 AoE / combat-spread mod 的脚本
 └── verification/                   构建日志、运行冒烟输出和核验摘要
 ```
 
@@ -62,6 +77,8 @@
 4. [运行配置](docs/04-runtime-services.md) 与 [地图数据](docs/05-map-data.md) 记录如何把服务真正启动。
 5. [远程 GUI](docs/06-remote-gui.md) 和 [`gui/README.md`](gui/README.md) 说明怎样从另一台局域网机器或经 VPN/端口转发安全控制。
 6. 新增的 [AoE 一键拾取模块](docs/07-aoe-loot-mod.md)：哪些改主源码、哪些独立维护、如何接入以及上游更新时如何 rebase。
+7. [服务端 Lua 与 RealHP](docs/08-server-lua-and-realhp.md)：本次安装/排除了哪些脚本、SQL 依赖、C++ 兼容修复和 live 验证。
+8. [群体攻击 mod](docs/09-combat-spread-mod.md) 与 [DBC 编辑器 SFTP](docs/10-dbc-sftp-tool.md)。
 
 ## 许可与声明
 

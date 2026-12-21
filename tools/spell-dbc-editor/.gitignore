@@ -1,0 +1,19 @@
+# 本机配置：含数据库密码与本机客户端路径，不入库
+spell_dbc_tool.json
+
+# SFTP 拉取到本机的工作缓存（远程服务器 DBC 不入库）
+server_dbc_cache/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 临时测试 / 截图
+_shot_*.png
+_*_test.py
+_*_smoke.py
+
+# DBC 备份与生成的 MPQ
+dbc_backup/
+*.MPQ
+*.mpq

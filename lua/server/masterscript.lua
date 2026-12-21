@@ -1,0 +1,7 @@
+--
+-- CMaNGOS Eluna MasterScript
+--
+-- 原文件只包含一段 ASCII 艺术字启动横幅（纯 print，无任何功能逻辑）。
+-- 该横幅每次加载脚本都会刷屏，已移除；保留文件本身以兼容
+-- contrib/lua_scripts 的安装规则（install + copy_if_different）。
+--

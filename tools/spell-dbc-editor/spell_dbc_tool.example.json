@@ -1,0 +1,20 @@
+{
+  "host": "127.0.0.1",
+  "port": "3306",
+  "user": "mangos",
+  "password": "CHANGE_ME",
+  "database": "classicmangos",
+  "client_dir": "C:\\WoW112",
+  "dbc_dir": "C:\\wowtools\\dbc\\server_dbc_cache",
+  "patch_name": "patch-3.MPQ",
+  "backup": true,
+  "autopack": true,
+  "sftp_enabled": true,
+  "sftp_host": "192.0.2.4",
+  "sftp_port": "8022",
+  "sftp_user": "u0_a553",
+  "sftp_password": "CHANGE_ME",
+  "sftp_dir": "/data/data/com.termux/files/home/eluna-runtime/data/dbc",
+  "sftp_auto_pull": true,
+  "sftp_auto_push": true
+}

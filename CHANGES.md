@@ -91,3 +91,26 @@
 - 核心补丁合计 **4 文件、+73/-0 行**，分 3 个编号补丁独立保存；`scripts/install-aoe-mod.sh` 可一次应用。模块 CMake 可 `-DBUILD_MOD_AOE_LOOT=OFF` 关闭。
 - 独立 Termux 副本构建 582 步 rc=0，模块对象已编译、链接、安装到独立前缀；未替换运行中的服务，未做游戏内手动行为测试（由用户测试）。
 - 细节、上游 rebase 分支建议、原始语义边界见 [`docs/07-aoe-loot-mod.md`](docs/07-aoe-loot-mod.md)。
+
+## 8. 服务端 Lua、SQL 与 RealHP（2026-12-21 本轮）
+
+- 从 `custom-classic-mods` 筛选 17 个普通服务端 Lua 归档到 `lua/server/`，已复制到 live `~/eluna-build/install-termux/bin/lua_scripts`；Eluna 重启后加载 22 个脚本（19 个自定义 Lua + 3 个 ext），无 Lua 报错。
+- 排除 `item/affix.lua`、`contrib/addons/ItemAffix/`、`test_affix_effects.lua`、`item_custom_data` SQL、自定义 Eluna 的 Item custom data C++ API；保留与词条无关、当前空配置的 `item/custom_tooltip.lua`。
+- 应用 `sql/mangos/z9999_01_mangos_custom_spells.sql`：`classicmangos.spell_template` 新增 50000 十字军打击并替换 20154 正义圣印行；执行前备份受影响旧行。
+- 服务端 `mangosd.conf` 的 `Visibility.FogOfWar.Health` 从 0 改为 2，配合客户端 RealHP；`F:\wow112\Interface\AddOns\RealHP` 已与分支版本一致，归档到 `addons/RealHP/`。
+- 新增 speed ACK 容差补丁 `patches/eluna-cmangos/compat/0001-speed-ack-float-tolerance.patch`：`MovementHandler.cpp` 的 `FLT_EPSILON` → `0.01f` yard/s，解决非战斗加速脚本被客户端浮点舍入 kick 的问题。
+- 部署前备份 live `lua_scripts/`、`mangosd`、`mangosd.conf`；重启后新 `mangosd`/`realmd` PID 30685/30850，`World initialized`。详见 [`docs/08-server-lua-and-realhp.md`](docs/08-server-lua-and-realhp.md)。
+
+## 9. 群体攻击：`mod-combat-spread`
+
+- 新增独立模块 `modules/mod-combat-spread/`：`src/mod-combat-spread.cpp` C++ 出站桥 + `lua/combat/spell_spread.lua`、`melee_spread.lua`。
+- 核心补丁 `patches/eluna-cmangos/mod-combat-spread/0001-outgoing-packet-hook.patch` 只改 `WorldSession.cpp`（+12 行）：在 `SendPacket` 前受 `CMANGOS_MOD_COMBAT_SPREAD` 保护调用模块；模块只把 `SMSG_ATTACKERSTATEUPDATE` 交给 Eluna `OnPacketSend`。
+- CMake 自动发现 `mod-aoe-loot` 与 `mod-combat-spread` 均 enabled；`cmake --install` 把两条 Lua 规则装到 `bin/lua_scripts/combat/`；已编译链接（437 步 + speed 修复 4 步增量）、安装并重启 live，`nm` 找到 `ModCombatSpread::OnOutgoingPacket` 与 `ModAoeLoot::OnLootCorpseOpened`。
+- 当前 live `mangosd` 同时包含 AoE mod、combat-spread mod、speed 容差修复；SHA-256 `cb3ed379e358b7b4a1c68617e584028ce131bee87fd751abcc6fce718177a92c`。详见 [`docs/09-combat-spread-mod.md`](docs/09-combat-spread-mod.md)。
+
+## 10. DBC 编辑器新增远程 SFTP
+
+- `F:\wowtools\dbc`（CMaNGOS 1.12）新增 `sftp_sync.py`，`SpellDbcTool.pyw` 增加启用/主机/端口/用户/密码/远程目录/测试/拉取/上传及自动拉取、自动上传选项；`editor_dialog.py` 与 `skill_line_ability.py` 保存后自动推送对应 DBC。
+- 本机配置指向 Termux `<termux-lan-ip>:8022`（文档占位 `192.0.2.4`）、远程 `/data/data/com.termux/files/home/eluna-runtime/data/dbc`，本地缓存 `server_dbc_cache`；真实 `spell_dbc_tool.json` 与缓存不入库。
+- 实测 SFTP 测试 157 个 `.dbc`/28,000,278 字节；首次拉取 157 个，第二次全部 unchanged；隔离远程目录上传带 `.bak.时间戳` 并原子替换成功，无临时残留；SQL schema 159 列检查通过。
+- 脱敏可运行副本归档在 `tools/spell-dbc-editor/`（含 example 配置，无真实密码/缓存）。详见 [`docs/10-dbc-sftp-tool.md`](docs/10-dbc-sftp-tool.md)。

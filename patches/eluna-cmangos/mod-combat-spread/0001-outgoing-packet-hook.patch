@@ -1,0 +1,28 @@
+--- a/src/game/Server/WorldSession.cpp
++++ b/src/game/Server/WorldSession.cpp
+@@ -47,6 +47,10 @@
+ #include <cstdarg>
+ #include <iostream>
+ 
++#ifdef CMANGOS_MOD_COMBAT_SPREAD
++#include "mod-combat-spread.h"
++#endif
++
+ #ifdef BUILD_ELUNA
+ #include "LuaEngine/LuaEngine.h"
+ #endif
+@@ -247,6 +251,14 @@
+     }
+ 
+ #endif                                                  // !MANGOS_DEBUG
++
++#ifdef CMANGOS_MOD_COMBAT_SPREAD
++    // Let the optional combat-spread module feed selected outgoing packets to
++    // Eluna (the upstream tree only wires incoming packets). Returning false
++    // drops this packet for this recipient, matching Eluna's hook contract.
++    if (!ModCombatSpread::OnOutgoingPacket(this, packet))
++        return;
++#endif
+ 
+     m_socket->SendPacket(packet);
+ }
