@@ -1,0 +1,25 @@
+# Local credentials, pinned host keys, generated state
+cmangos_gui.json
+known_hosts
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.pid
+
+# Never place game data, binaries or private backups in this notes repo
+data/
+mmaps/
+vmaps/
+maps/
+dbc/
+*.mpq
+*.vmtile
+*.vmtree
+*.mmap
+*.mmtile
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,11 @@
+{
+  "host": "192.0.2.4",
+  "port": 8022,
+  "user": "u0_a553",
+  "password": "CHANGE_ME",
+  "key_file": "",
+  "remote_dir": "/data/data/com.termux/files/home/eluna-runtime",
+  "realm_port": 3724,
+  "world_port": 8085,
+  "db_port": 3306
+}

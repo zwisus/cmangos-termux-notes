@@ -1,0 +1,14 @@
+WARNING: linker: normalize_path - invalid input: "../lib", the input path should be absolute
+WARNING: linker: Warning: unable to normalize "../lib" (ignoring)
+WARNING: linker: normalize_path - invalid input: "../lib", the input path should be absolute
+WARNING: linker: Warning: unable to normalize "../lib" (ignoring)
+WARNING: linker: normalize_path - invalid input: "../lib", the input path should be absolute
+WARNING: linker: Warning: unable to normalize "../lib" (ignoring)
+Allowed options:
+  -a [ --ahbot ] arg                    ahbot configuration file
+  -c [ --config ] arg (=../etc/mangosd.conf)
+                                        configuration file
+  -h [ --help ]                         prints usage
+  -v [ --version ]                      print version and exit
+  --s arg                               <run, stop> service
+

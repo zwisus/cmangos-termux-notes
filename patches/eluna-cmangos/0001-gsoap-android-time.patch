@@ -1,0 +1,18 @@
+diff --git a/dep/include/gsoap/stdsoap2.h b/dep/include/gsoap/stdsoap2.h
+--- a/dep/include/gsoap/stdsoap2.h
++++ b/dep/include/gsoap/stdsoap2.h
+@@ -812,6 +812,14 @@
+ #   include <sys/types.h>
+ #  endif
+ #  ifndef WITH_LEAN
++#   if defined(__ANDROID__)
++/* Bionic has gettimeofday() and localtime_r(), but no <sys/timeb.h>/ftime(). */
++#    undef HAVE_SYS_TIMEB_H
++#    undef HAVE_FTIME
++#    ifndef WITH_NOZONE
++#     define HAVE_GETTIMEOFDAY
++#    endif
++#   endif
+ #   ifdef HAVE_SYS_TIMEB_H
+ #    include <sys/timeb.h>              /* for ftime() */
+ #   endif

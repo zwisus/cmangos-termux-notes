@@ -1,0 +1,10 @@
+WARNING: linker: normalize_path - invalid input: "../lib", the input path should be absolute
+WARNING: linker: Warning: unable to normalize "../lib" (ignoring)
+ERROR: unrecognised option '--invalid-option'
+
+Allowed options:
+  -c [ --config ] arg (=../etc/realmd.conf)
+                                        configuration file
+  -v [ --version ]                      print version and exit
+  --s arg                               <run, stop> service
+

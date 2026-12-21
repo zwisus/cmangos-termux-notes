@@ -1,0 +1,140 @@
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /data/data/com.termux/files/usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /data/data/com.termux/files/usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+
+-- This script builds the MaNGOS server.
+  Options that can be used in order to configure the process:
+    CMAKE_INSTALL_PREFIX    Path where the server should be installed to
+    PCH                     Use precompiled headers
+    DEBUG                   Include additional debug-code in core
+    WARNINGS                Show all warnings during compile
+    POSTGRESQL              Use PostgreSQL instead of mysql
+    BUILD_GAME_SERVER       Build game server (core server)
+    BUILD_LOGIN_SERVER      Build login server (auth server)
+    BUILD_EXTRACTORS        Build map/dbc/vmap/mmap extractor
+    BUILD_PLAYERBOTS        Build Playerbots mod
+    BUILD_ELUNA             Build Eluna Lua Engine
+    BUILD_SOLOCRAFT         Build SoloCraft Mod
+    BUILD_DUAL_SPEC         Build Dual Spec mod
+    BUILD_AHBOT             Build Auction House Bot mod
+    BUILD_METRICS           Build Metrics, generate data for Grafana
+    BUILD_RECASTDEMOMOD     Build map/vmap/mmap viewer
+    BUILD_GIT_ID            Build git_id
+    BUILD_DOCS              Build documentation with doxygen
+    CMAKE_INTERPROCEDURAL_OPTIMIZATION Enable link-time optimizations
+    Boost_USE_STATIC_LIBS   Link Boost statically (set it to OFF on systems
+                                that provide only shared Boost libraries)
+    BUILD_SCRIPTDEV         Build scriptdev. (Disable it to speedup build
+                                in dev mode by not including scripts)
+
+    DEV_BINARY_DIR          Target directory for executables on Windows only
+
+
+  To set an option simply type -D<OPTION>=<VALUE> after 'cmake <srcs>'.
+  Also, you can specify the generator with -G. see 'cmake --help' for more details
+  For example:
+    Build server
+    cmake -DCMAKE_INSTALL_PREFIX=../opt/cmangos ..
+
+    Build full server with extractor
+    cmake -DCMAKE_INSTALL_PREFIX=../opt/cmangos -DBUILD_EXTRACTORS=ON ..
+
+    Build only server without scripts and extractors and in debug mode
+    cmake -DCMAKE_INSTALL_PREFIX=../opt/cmangos -DDEBUG=ON -DBUILD_ALL_SCRIPTS=OFF ..
+
+    Build only login server
+    cmake -DCMAKE_INSTALL_PREFIX=../opt/cmangos -DBUILD_GAME_SERVER=OFF ..
+
+-- Detected 64-bit platform
+-- UNIX: Configuring uninstall target
+-- UNIX: Created uninstall target
+-- UNIX: Detected compiler: /data/data/com.termux/files/usr/bin/cc
+-- Found Git: /data/data/com.termux/files/usr/bin/git (found version "2.56.1")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE
+-- Using mysql-config: /data/data/com.termux/files/usr/bin/mysql_config
+CMake Warning (policy) at cmake/macros/FindMySQL.cmake:34 (exec_program):
+  Policy CMP0153 is not set: The exec_program command should not be called.
+  Run "cmake --help-policy CMP0153" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  Use execute_process() instead.
+Call Stack (most recent call first):
+  CMakeLists.txt:257 (find_package)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CMake Warning (policy) at cmake/macros/FindMySQL.cmake:43 (exec_program):
+  Policy CMP0153 is not set: The exec_program command should not be called.
+  Run "cmake --help-policy CMP0153" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  Use execute_process() instead.
+Call Stack (most recent call first):
+  CMakeLists.txt:257 (find_package)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Found MySQL library: /data/data/com.termux/files/usr/lib/aarch64-linux-android/libmariadb.so
+-- Found MySQL headers: /data/data/com.termux/files/usr/include/mariadb
+-- Found OpenSSL: /data/data/com.termux/files/usr/lib/libcrypto.so (found version "4.1.1")
+-- Found OpenSSL libraries: /data/data/com.termux/files/usr/lib/libssl.so;/data/data/com.termux/files/usr/lib/libcrypto.so
+-- CMaNGOS-Core revision : ef43bbaeb951dfd628aac6b61512916ac8d6d62b
+-- Revision time stamp   : "2026-06-07T12:34:43-05:00"
+-- Install server to     : /data/data/com.termux/files/home/eluna-build/install-termux
+-- Use PCH               : Yes (default)
+-- Build in debug-mode   : No  (default)
+-- Build game server     : Yes (default)
+-- Build login server    : Yes (default)
+-- Build ScriptDev       : Yes (default)
+-- Build Eluna LuaEngine : Yes
+-- Build SoloCraft Mod   : No  (default)
+-- Build Dual Spec mod   : No  (default)
+-- Build AHBot           : No  (default)
+-- Build METRICs         : No  (default)
+-- Build Playerbots      : No  (default)
+-- Build extractors      : No  (default)
+-- Build RecastDemoMod   : No  (default)
+-- Build git_id          : No  (default)
+-- Link-time optimizations : No  (default)
+-- Link Boost statically : Yes (default)
+-- Target directory for dev binaries(DEV_BINARY_DIR) = /data/data/com.termux/files/home/eluna-build/build-termux
+
+-- Could NOT find ZLIB (missing: ZLIB_DIR)
+-- Setting up zlib ...
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of off64_t
+-- Check size of off64_t - done
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for stdarg.h
+-- Looking for stdarg.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Performing Test HAVE___ATTR__VIS_HIDDEN
+-- Performing Test HAVE___ATTR__VIS_HIDDEN - Success
+-- zlib successfully set up!
+-- Lua version: lua52
+-- Lua linking: dynamic
+-- Configuring done (9.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /data/data/com.termux/files/home/eluna-build/build-termux

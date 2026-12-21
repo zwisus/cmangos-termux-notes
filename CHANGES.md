@@ -1,0 +1,81 @@
+# 变更清单
+
+本页回答“我们具体改变了什么”。原则是尽量少改上游、把平台差异限制在可回滚的配置/补丁里，不建立代码 fork。
+
+## 1. 上游 Eluna-CMaNGOS-Classic
+
+实际修改的文件只有一个：
+
+| 文件 | 变更 | 原因 |
+|---|---|---|
+| `dep/include/gsoap/stdsoap2.h` | `+8` 行，位于 `#ifndef WITH_LEAN` 下 | Android Bionic 没有 `<sys/timeb.h>` / `ftime()`；在 `__ANDROID__` 下取消旧宏并启用已有的 `HAVE_GETTIMEOFDAY` 分支 |
+
+补丁：[`patches/eluna-cmangos/0001-gsoap-android-time.patch`](patches/eluna-cmangos/0001-gsoap-android-time.patch)。
+
+其他均未改：业务 C++、CMakeLists、Eluna 子模块、Lua、Boost、MariaDB、OpenSSL 都保持上游版本。构建时用的是 Release、PCH ON、`BUILD_ELUNA=ON`，地图提取器及 PlayerBots/AHBot 等可选模块关闭。
+
+## 2. classic-db 安装脚本（仅运行副本）
+
+上游 `InstallFullDB.sh` 的自动安装把空 root 密码放在未加引号的 `$3` 中，Termux bash 下参数丢失并误把确认值当密码。复制成 `InstallFullDB.termux.sh` 后只给这组参数加引号：
+
+```diff
+- if ! auto_script_create_all $2 $3 $4; then
++ if ! auto_script_create_all "$2" "$3" "$4"; then
+```
+
+补丁：[`patches/classic-db/0001-installer-quote-empty-password.patch`](patches/classic-db/0001-installer-quote-empty-password.patch)。这不是对上游数据内容的修改。
+
+## 3. Termux 主机环境
+
+- 安装编译/运行依赖：`git`、`build-essential`、`cmake`、`ninja`、`ccache`、`boost`/`boost-headers`/`boost-static`、`mariadb`/`mariadb-static`、`readline`、`zlib-static`、`perl`、`tmux`。
+- 新建 `~/.bashrc`，让交互式 Termux shell 在 `sshd` 未运行时启动它。没有安装或保留 Termux:Boot；Android 开机广播方案被明确否定并回滚。
+- MariaDB 数据目录沿用包初始化的位置；新增 `/data/data/com.termux/files/usr/etc/my.cnf.d/eluna.cnf` 指向自定义配置：
+  - `bind-address=0.0.0.0`、`port=3306`；
+  - `pid-file`、`log-error` 指向运行时目录；
+  - `max-allowed-packet=64M`、`innodb-buffer-pool-size=512M`；
+  - 删除默认匿名 `''@'localhost'` 数据库账户。
+- 数据库账户 `mangos@%` 只授予四个游戏库所需权限。其密码由操作者本地保存；本仓库不记录真实密码。
+- 安装 `tmux 3.8a`，用 `realmd`、`mangosd` 两个独立会话托管游戏服务。
+
+## 4. 运行时配置与数据
+
+- 安装前缀：`~/eluna-build/install-termux`；运行时目录：`~/eluna-runtime`。
+- 将安装生成的 `.dist` 模板复制为实际配置：`realmd.conf`、`mangosd.conf`、`anticheat.conf`，随后设置数据库连接、绝对路径、PID、日志、端口及 Eluna 路径（详见 [`docs/04-runtime-services.md`](docs/04-runtime-services.md) 和 [`configs/`](configs/)）。
+- `mangosd.conf`：
+  - `DataDir` 指向解压后的 `~/eluna-runtime/data`；
+  - `Console.Enable` 最终为 `1`，由 tmux 提供真实 PTY，从而支持远程发送 GM 命令；
+  - `Ra.Enable` 与 `SOAP.Enabled` 保持关闭，不额外暴露管理接口；
+  - 实机日志写入 `~/eluna-runtime/logs/mangosd.log`，控制台 PTY 由 `tmux pipe-pane` 捕获到 `mangosd-console.log`。
+- `realmlist`：Realm 名字改为 `Eluna Classic`，对外公布端口 `8085`，公布地址改为服务器局域网地址（仓库用占位符）。实际 `realmd` 认证端口 `3724`。
+- 实机把数据库 `mangos` 口令改成操作者指定的弱口令；**公开仓库不写入该值**，示例一律用 `CHANGE_ME`。对公网使用时应恢复强密码。
+- 删除 `realmd.sql` 预置的 `ADMINISTRATOR/GAMEMASTER/MODERATOR/PLAYER` 演示账号（密码与用户名相同），创建随机密码专用 GM 账号；真实账号密码不进入仓库。
+- 新增 `~/eluna-runtime/gui/ctl.sh`、`pane.sh`；原有 `start-all.sh` 等改薄为调用同一代理，避免两套启停逻辑冲突。
+- 导入 classic-db、核心更新、DBC/ScriptDev2/ACID、locales、用户提供的简体中文补丁；部署本地地图数据。地图和编译二进制均**没有**上传到仓库。
+
+## 5. 控制 GUI
+
+原始 `cmangos_gui.pyw` 的控制路径与移植后的对照：
+
+| 能力 | 原版（Ubuntu VM） | 移植版（Termux） |
+|---|---|---|
+| 状态来源 | `status.sh` 中 `systemctl`、`sudo mysql` | `gui/ctl.sh status`：socket ping、PID、`/proc` uptime、characters 查询 |
+| 启动/停止/重启 | `sudo -n systemctl … mangos-realmd/mangos-worldd` | SSH 调 `ctl.sh start/stop/restart`；内部 `tmux new-session`、`SIGTERM`、等待优雅退出 |
+| mangosd 控制台输入 | `screen -S mangosd -X stuff` | base64 传给代理；解码后 `tmux send-keys -l`，再发 Enter |
+| 世界服控制台输出 | `bin/mangosd.console.log` | `logs/mangosd-console.log`，由 `tmux pipe-pane` 记录 PTY（包含输入回显） |
+| 登录服控制台输出 | `bin/realmd.console.log` | `logs/realmd-console.log`，同样由 tmux 捕获 |
+| 文件日志页 | `bin/Server.log` | `logs/mangosd.log` |
+| 配置 | `host/port/user/password/bin/realm*_port...` | 新增 `key_file`、`remote_dir`、`known_hosts` 固定；默认地址改为占位 |
+| SSH 安全 | `AutoAddPolicy`，仅密码 | `known_hosts` TOFU 固定主机公钥；可选 OpenSSH 私钥文件（密码栏可填口令） |
+| 输出清理 | 只去 `\r` | 额外剥离 ANSI 转义，保留中文 |
+| 线程安全 | 工作线程调用 `root.after`；`busy` 在后台改 | 所有 UI 更新经队列/主线程；关闭时停止事件和 tail 通道 |
+| 命令行 | 仅原 GUI；另有私人 `tools/console.py` | 新增可公开的 `cmangos_cli.py`：`status/start/stop/restart/send` |
+
+公共源码/脚本见 [`gui/`](gui/)；架构、部署和使用见 [`gui/README.md`](gui/README.md) 与 [`docs/06-remote-gui.md`](docs/06-remote-gui.md)。
+
+## 6. 没有上传的东西
+
+- 地图/DBC/模型文件（`dbc`、`maps`、`mmaps`、`vmaps`）。
+- 编译出的 `mangosd`/`realmd`/Lua 动态库、安装树归档或数据库备份。
+- 真实 `cmangos_gui.json`、SSH/数据库/游戏密码、私钥、`known_hosts` 主机密钥、带私有地址的运行日志。
+
+这样仓库保持为可审核的“过程与改变”记录，而不是可运行的完整游戏发行包或源码镜像。

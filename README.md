@@ -1,2 +1,65 @@
-# cmangos-termux-notes
-Process notes and companion tools for natively building and remotely controlling Eluna-CMaNGOS-Classic on Android/Termux. Not a source fork.
+# Eluna-CMaNGOS-Classic on Termux — 过程记录
+
+这不是 CMaNGOS、Eluna 或 classic-db 的代码 fork，也不分发它们的完整源码、游戏客户端数据或地图文件。
+
+这个仓库只记录一次真实的 **把 Eluna-CMaNGOS-Classic 放到 Android/Termux 上原生编译、初始化数据库、加载中文补丁和地图、运行服务，并做一个可以从其他机器远程控制的 GUI** 的过程。重点是“做了哪些改变、为什么改、怎样验证”，方便以后复现或迁移。
+
+> 仓库中的所有地址、账号、密码均为占位或已脱敏；真实配置、SSH 凭据、数据库/游戏口令、主机密钥和地图数据都留在本地，没有提交。
+
+## 结果一览
+
+| 环节 | 结果 |
+|---|---|
+| Termux 的 SSH 自启 | 在 `~/.bashrc` 中检测并在需要时启动 `sshd`；强制停止 Termux 再冷启动后 SSH 可重新登录。没有使用 Android `BOOT_COMPLETED`。 |
+| 原生编译 | Android 17 / aarch64 / Termux 下用 Clang 21.1.8 + CMake + Ninja 编译成功。未修改源码时卡在 gSOAP 的 `<sys/timeb.h>`；加一个 8 行 Android 条件补丁后完整构建、安装通过。**不需要容器。** |
+| 上游内容数据库 | 使用 `cmangos/classic-db`（`master`，提交 `9f8848e`）安装 `classicmangos`、`classiccharacters`、`classicrealmd`、`classiclogs`；安装脚本的自动模式有一个空参数引号问题，仅在使用副本中修正。 |
+| 简体中文补丁 | 导入用户提供的 `classicmangos_zhcn_patch.sql.gz`，写入 NPC、物品、任务、法术、广播文本等简体中文列；仓库的 [`localization/`](localization/) 保存了原始补丁。 |
+| 地图数据 | 本地已有 1.12 地图 `dbc/maps/mmaps/vmaps` 共 10,672 个文件、约 2.2 GiB，经压缩后上传到设备并检查哈希、文件数；**地图文件本身未上传到本仓库。** |
+| 运行 | MariaDB 13.1.2 监听 `0.0.0.0:3306`；`realmd` 监听 `3724`，`mangosd` 监听 `8085`，均启动并返回正常的登录/世界握手。 |
+| 远程控制 GUI | 将原先依赖 Ubuntu `systemd/sudo/screen` 的 Tkinter 控制台移植为“客户端 SSH + Termux 代理 + tmux 控制台”；保留状态卡片、启停、日志、GM 命令输入，另加无图形界面的 CLI。 |
+
+## 目录
+
+```text
+.
+├── README.md                        总览
+├── CHANGES.md                       改了什么：上游补丁、主机配置、GUI 变更清单
+├── docs/
+│   ├── 01-ssh-startup.md           Termux 启动时拉起 sshd
+│   ├── 02-native-build.md          Termux 原生编译过程与 gSOAP 补丁
+│   ├── 03-database-localization.md classic-db、日志与中文补丁覆盖
+│   ├── 04-runtime-services.md      运行配置、数据库/网络变更、启停与验证
+│   ├── 05-map-data.md              地图文件清单与传输记录（文件未上传）
+│   └── 06-remote-gui.md            GUI 从 systemd/screen 到 SSH/tmux 的移植
+├── patches/
+│   ├── eluna-cmangos/              实际施加到上游源码的唯一补丁
+│   ├── classic-db/                 使用副本的安装脚本书写修正
+│   └── termux/                     sshd 启动片段
+├── localization/                   用户提供的汉化补丁原件与说明
+├── gui/                            移植后的 GUI、CLI、Termux 控制代理与文档
+├── configs/                        脱敏后的配置示例和变更说明
+└── verification/                   构建日志、运行冒烟输出和核验摘要
+```
+
+## 上游版本与来源
+
+- 核心：[Eluna-Ports/Eluna-CMaNGOS-Classic](https://github.com/Eluna-Ports/Eluna-CMaNGOS-Classic)，`master` 提交 `ef43bbaeb951dfd628aac6b61512916ac8d6d62b`。
+- Eluna 子模块：`1b06f28ff3a00054d915d824c725fb4283fee74d`。
+- 数据库：[cmangos/classic-db](https://github.com/cmangos/classic-db)，`master` 提交 `9f8848e66d1abe778e21a3d2c190156613cdf63b`。
+- 汉化补丁：由仓库所有者提供，原文件见 [`localization/`](localization/)；其来源和范围以补丁自带说明为准。
+- 控制台最初版本：用户本地已有的 `cmangos_gui.pyw`；本仓库的 [`gui/`](gui/) 是移植后的衍生版本，没有上传原始私人配置。
+
+## 阅读顺序
+
+1. 先看 [变更清单](CHANGES.md)，快速了解哪些是上游源码改动、哪些是 Termux 环境改动。
+2. [Termux 原生编译](docs/02-native-build.md) 说明为什么只需要一个很小的 Android 兼容补丁。
+3. [数据库与汉化](docs/03-database-localization.md) 记录数据来源、安装顺序和实测覆盖。
+4. [运行配置](docs/04-runtime-services.md) 与 [地图数据](docs/05-map-data.md) 记录如何把服务真正启动。
+5. [远程 GUI](docs/06-remote-gui.md) 和 [`gui/README.md`](gui/README.md) 说明怎样从另一台局域网机器或经 VPN/端口转发安全控制。
+
+## 许可与声明
+
+- 本仓库是过程记录和配套脚本，不是官方项目，也不代表 CMaNGOS、Eluna 或暴雪。
+- 上游源码、数据库内容和汉化文本的版权/许可归各自作者；补丁和片段保留其原有归属。完整源码请从对应上游仓库获取。
+- 地图、DBC、vmaps、mmaps 等由客户端数据提取或衍生的内容没有提交，也不应随本记录仓库分发。
+- 若要复现到公网环境，请自行生成强 SSH/数据库凭据并启用密钥认证；不要照搬示例中的占位口令或弱默认口令。

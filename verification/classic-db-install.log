@@ -1,0 +1,602 @@
+  - Unziping ClassicDB_1_12_1_z2815.sql.gz ... SUCCESS
+  - Extracting db information ... SUCCESS
+Automatic install starting...
+Database host...........: localhost
+Database port...........: 3306
+MySQL user..............: mangos (password is defined in InstallFullDB.config)
+MySQL user IP access....: %
+MySQL binary path.......: /data/data/com.termux/files/usr/bin/mariadb
+MySQL dump binary path..: /data/data/com.termux/files/usr/bin/mariadb-dump
+Core path...............: /data/data/com.termux/files/home/eluna-build/Eluna-CMaNGOS-Classic
+World database name.....: classicmangos
+Character database name.: classiccharacters
+Realm database name.....: classicrealmd
+Logs database name......: classiclogs
+LOCALES.................: YES
+DEV_UPDATES.............: NO
+AHBOT...................: NO
+PLAYERBOTS_DB...........: YES
+> Setting mangos user in database ... SUCCESS
+> Creating classicmangos database ... SUCCESS
+Applying mangos.sql ...SUCCESS
+> Processing main Classic-DB release file "Melting Pot v2" ... 
+  - Applying ClassicDB_1_12_1_z2815.sql ... SUCCESS
+
+
+> Trying to process Classic-DB updates
+  - Applying Updates/0000_precision_fix.sql ... SUCCESS
+  - Applying Updates/4482_TDB-0250_i13920.sql ... SUCCESS
+  - Applying Updates/4494_the_newest_update_brd_suckit.sql ... SUCCESS
+  - Applying Updates/4495_TDB-0206_affect_modernization.sql ... SUCCESS
+  - Applying Updates/4496_TDB-0231_spell_list_target_fix.sql ... SUCCESS
+  - Applying Updates/4497_TDB-0229_anthion_harmon_gossip.sql ... SUCCESS
+  - Applying Updates/4498_backport_errors.sql ... SUCCESS
+  - Applying Updates/4499_TDB-0232_s.7131.sql ... SUCCESS
+  - Applying Updates/4500_WDB-5126_c.3400.sql ... SUCCESS
+  - Applying Updates/4501_q.1795.sql ... SUCCESS
+  - Applying Updates/4502_VDB-20220616131654_world.sql ... SUCCESS
+  - Applying Updates/4503_TDB-0238_the_challenge.sql ... SUCCESS
+  - Applying Updates/4504_TDB-0239_bodley.sql ... SUCCESS
+  - Applying Updates/4505_TDB-0240_geologist_larksbane.sql ... SUCCESS
+  - Applying Updates/4506_TDB-0241_soul_ashes_of_the_banished.sql ... SUCCESS
+  - Applying Updates/4507_TDB-0242_jeerings_spectres_essence.sql ... SUCCESS
+  - Applying Updates/4508_TDB-0243_ogre_warbeads.sql ... SUCCESS
+  - Applying Updates/4509_TDB-0244_bloodkelp.sql ... SUCCESS
+  - Applying Updates/4510_TDB-0245_blackrock_bracer.sql ... SUCCESS
+  - Applying Updates/4511_WDB-5124_c.727_13076.sql ... SUCCESS
+  - Applying Updates/4512_WDB-5127_c.8404.sql ... SUCCESS
+  - Applying Updates/4513_WDB-4735_Orgrimmar_waypoints.sql ... SUCCESS
+  - Applying Updates/4514_WDB-5131_c.14270.sql ... SUCCESS
+  - Applying Updates/4515_WDB-5132_i.10305,10306,10307,10308,10309,10310_loot_tables.sql ... SUCCESS
+  - Applying Updates/4516_WDB-5133_q.8305.sql ... SUCCESS
+  - Applying Updates/4517_WDB-5134_c.13018.sql ... SUCCESS
+  - Applying Updates/4518_WDB-5136_q.1667.sql ... SUCCESS
+  - Applying Updates/4519_WDB-5137_c.2520.sql ... SUCCESS
+  - Applying Updates/4520_WDB-5141_c.507.sql ... SUCCESS
+  - Applying Updates/4521_WDB-5145_c.15308.sql ... SUCCESS
+  - Applying Updates/4522_WDB-4746_Barrens_KolkarPopulation.sql ... SUCCESS
+  - Applying Updates/4522_WDB-5146_c.3273.sql ... SUCCESS
+  - Applying Updates/4523_WDB-4740_c.4166.sql ... SUCCESS
+  - Applying Updates/4524_WDB-5147_c.5797.sql ... SUCCESS
+  - Applying Updates/4525_WDB-5148_c.12676.sql ... SUCCESS
+  - Applying Updates/4526_WDB-5149_c.12903.sql ... SUCCESS
+  - Applying Updates/4527_TDB-0257_VDB-20200408191947_world.sql ... SUCCESS
+  - Applying Updates/4528_TDB-0259_c.785.sql ... SUCCESS
+  - Applying Updates/4529_WDB-5150_c.14479.sql ... SUCCESS
+  - Applying Updates/4530_WDB-5151_c.14471.sql ... SUCCESS
+  - Applying Updates/4531_WDB-5154_c.2848.sql ... SUCCESS
+  - Applying Updates/4532_WDB-5156_q.930.sql ... SUCCESS
+  - Applying Updates/4533_TDB-0264_q.1526.sql ... SUCCESS
+  - Applying Updates/4534_TDB-0265_c.4961.sql ... SUCCESS
+  - Applying Updates/4535_TDB-0266_mangos_string_near.sql ... SUCCESS
+  - Applying Updates/4536_TDB-0267_c.10698.sql ... SUCCESS
+  - Applying Updates/4537_WDB-5167_speed.sql ... SUCCESS
+  - Applying Updates/4538_TDB-0271_VDB-20231017014137_world.sql ... SUCCESS
+  - Applying Updates/4539_TDB-0273_VDB-20231020080914_world.sql ... SUCCESS
+  - Applying Updates/4540_TDB-0274_thrash_s.3391.sql ... SUCCESS
+  - Applying Updates/4541_WDB-5173_c.16016.sql ... SUCCESS
+  - Applying Updates/4542_WDB-5174_c.10820.sql ... SUCCESS
+  - Applying Updates/4543_WDB-5182_c.3333.sql ... SUCCESS
+  - Applying Updates/4544_WDB-5185_c.3492_3493.sql ... SUCCESS
+  - Applying Updates/4545_WDB-5187_c.6807.sql ... SUCCESS
+  - Applying Updates/4546_WDB-5188_c.2832.sql ... SUCCESS
+  - Applying Updates/4547_WDB-5189_c.7406.sql ... SUCCESS
+  - Applying Updates/4548_WDB-5190_c.2670.sql ... SUCCESS
+  - Applying Updates/4549_WDB-5191_c.2846.sql ... SUCCESS
+  - Applying Updates/4550_WDB-5192_c.2849.sql ... SUCCESS
+  - Applying Updates/4551_WDB-5193_c.2849.sql ... SUCCESS
+  - Applying Updates/4552_WDB-5194_c.2845.sql ... SUCCESS
+  - Applying Updates/4553_WDB-5195_c.4624.sql ... SUCCESS
+  - Applying Updates/4554_WDB-5196_c.10119.sql ... SUCCESS
+  - Applying Updates/4555_WDB-5200_LakeEverstill_RedridgeMountains.sql ... SUCCESS
+  - Applying Updates/4556_WDB-5201_LakeridgeHighway_RedridgeMountains.sql ... SUCCESS
+  - Applying Updates/4557_WDB-5208_GENERIC_relays_spawntemplates.sql ... SUCCESS
+  - Applying Updates/4558_WDB-5214_RendersValley_RedridgeMountains.sql ... SUCCESS
+  - Applying Updates/4559_WDB-5197_BlacksmithingSupplies.sql ... SUCCESS
+  - Applying Updates/4560_TDB-0291_npc_vendor_limited_stock.sql ... SUCCESS
+  - Applying Updates/4561_TDB-0294_VDB-20231111000820_world.sql ... SUCCESS
+  - Applying Updates/4562_TDB-0295_i.7912_world_loot.sql ... SUCCESS
+  - Applying Updates/4563_TDB-0296_VDB-20231111010247_world.sql ... SUCCESS
+  - Applying Updates/4564_TDB-0297_VDB-20231112194606_world.sql ... SUCCESS
+  - Applying Updates/4565_TDB-0298_VDB-20231126224918_world.sql ... SUCCESS
+  - Applying Updates/4566_TDB-0299_VDB-20231024223737_world.sql ... SUCCESS
+  - Applying Updates/4567_TDB-0315_world_loot_maxcount.sql ... SUCCESS
+  - Applying Updates/4568_WDB-5216_GalardellValley_RedridgeMountains.sql ... SUCCESS
+  - Applying Updates/4569_WDB-5217_c.437_485.sql ... SUCCESS
+  - Applying Updates/4570_WDB-5218_c.7044.sql ... SUCCESS
+  - Applying Updates/4571_WDB-5219_c.7045.sql ... SUCCESS
+  - Applying Updates/4572_WDB-5220_c.7046.sql ... SUCCESS
+  - Applying Updates/4573_WDB-5221_c.9044.sql ... SUCCESS
+  - Applying Updates/4573_WDB-5223_c.5833.sql ... SUCCESS
+  - Applying Updates/4574_WDB-5224_FirewatchRidge_SearingGorge.sql ... SUCCESS
+  - Applying Updates/4575_WDB-5225_SearingGorge_random.sql ... SUCCESS
+  - Applying Updates/4576_WDB-5227_TheSlagPit_SearingGorge.sql ... SUCCESS
+  - Applying Updates/4577_WDB-5228_c.15125.sql ... SUCCESS
+  - Applying Updates/4578_WDB-5230_SkullsplitterClan_StranglethornVale.sql ... SUCCESS
+  - Applying Updates/4579_WDB-5231_VentureCo.Camp_StranglethornVale.sql ... SUCCESS
+  - Applying Updates/4580_WDB-5232_c.11803.sql ... SUCCESS
+  - Applying Updates/4581_WDB-5233_c.14536.sql ... SUCCESS
+  - Applying Updates/4582_TDB-0319_start_quest_items.sql ... SUCCESS
+  - Applying Updates/4583_TDB-0323_10hwar_dynguid.sql ... SUCCESS
+  - Applying Updates/4583_c17249_name.sql ... SUCCESS
+  - Applying Updates/4584_kirinos_loot.sql ... SUCCESS
+  - Applying Updates/4585_doan.sql ... SUCCESS
+  - Applying Updates/4586_kirtonos_loot_2.sql ... SUCCESS
+  - Applying Updates/4587_core_sync.sql ... SUCCESS
+  - Applying Updates/4588_WDB-5234_c.11745_11747.sql ... SUCCESS
+  - Applying Updates/4589_WDB-5236_c.3364.sql ... SUCCESS
+  - Applying Updates/4590_WDB-5237_c.3366.sql ... SUCCESS
+  - Applying Updates/4591_WDB-5238_c.3316.sql ... SUCCESS
+  - Applying Updates/4592_WDB-5260_c.1448.sql ... SUCCESS
+  - Applying Updates/4593_WDB-5261_existing_vendorlists.sql ... SUCCESS
+  - Applying Updates/4594_WDB-5262_BlastedLands_Updates.sql ... SUCCESS
+  - Applying Updates/4595_WDB-5267_SwampOfSorrows_Updates.sql ... SUCCESS
+  - Applying Updates/4596_WDB-5268_Kalai_Ruins.sql ... SUCCESS
+  - Applying Updates/4597_WDB-5271_RuinsOfZulKunda_StranglethornVale.sql ... SUCCESS
+  - Applying Updates/4598_WDB-5274_LightsHopeChapel_EasternPlaguelands_Updates.sql ... SUCCESS
+  - Applying Updates/4599_WDB-5275_c.6182.sql ... SUCCESS
+  - Applying Updates/4600_WDB-5276_Deadmines_Westfall.sql ... SUCCESS
+  - Applying Updates/4601_TDB-0329_VDB-20220826180318_world.sql ... SUCCESS
+  - Applying Updates/4602_TDB-0330_VDB-20230725065632_world.sql ... SUCCESS
+  - Applying Updates/4603_TDB-0331_VDB-20230729130435_world.sql ... SUCCESS
+  - Applying Updates/4604_TDB-0332_VDB-20231024003010_world.sql ... SUCCESS
+  - Applying Updates/4605_TDB-0322_Scholomance_Stratholme_Loot.sql ... SUCCESS
+  - Applying Updates/4606_TDB-0341_classic_loot_cleanup.sql ... SUCCESS
+  - Applying Updates/4607_world_loot_fixes.sql ... SUCCESS
+  - Applying Updates/4608_TDB-0355_VDB-20210325011613_world.sql ... SUCCESS
+  - Applying Updates/4609_TDB-0356_herbs_ores_world_loot.sql ... SUCCESS
+  - Applying Updates/4610_TDB-0365_o.179922.sql ... SUCCESS
+  - Applying Updates/4611_WDB-5278_c.4133.sql ... SUCCESS
+  - Applying Updates/4612_TDB-0364_VDB-20230630192207_world.sql ... SUCCESS
+  - Applying Updates/4613_spell_coefficient.sql ... SUCCESS
+  - Applying Updates/4614_nono_graveyard.sql ... SUCCESS
+  - Applying Updates/4615_hinterlands_ghost_mushroom.sql ... SUCCESS
+  - Applying Updates/4616_loch_modan_tin_vein.sql ... SUCCESS
+  - Applying Updates/4617_c.2949,2950,2951.sql ... SUCCESS
+  - Applying Updates/4618_cls_vanilla.sql ... SUCCESS
+  - Applying Updates/4619_WDB-0403_WDB-5139_q.8519.sql ... SUCCESS
+  - Applying Updates/4620_z2823_01_mangos_displayid_probability.sql ... SUCCESS
+  - Applying Updates/4621_z2824_01_mangos_model_unification.sql ... SUCCESS
+  - Applying Updates/4622_fix_stuff.sql ... SUCCESS
+  - Applying Updates/4623_cortellos_riddle.sql ... SUCCESS
+  - Applying Updates/4624_ThePeoplesMilitia_equipment.sql ... SUCCESS
+  - Applying Updates/4625_TDB-0387_quest_defias_brotherhood.sql ... SUCCESS
+  - Applying Updates/4626_sadiujhfdasaasdrgas.sql ... SUCCESS
+  - Applying Updates/4627_c.15339_scale.sql ... SUCCESS
+  - Applying Updates/4628_i.20384_condition.sql ... SUCCESS
+  - Applying Updates/4629_VDB-20210521130439_world.sql ... SUCCESS
+  - Applying Updates/4630_detection.sql ... SUCCESS
+  - Applying Updates/4631_VDB-20231126234757_world.sql ... SUCCESS
+  - Applying Updates/4632_VDB-20231113041814_world.sql ... SUCCESS
+  - Applying Updates/4633_av_boss_start_yell.sql ... SUCCESS
+  - Applying Updates/4634_TDB-0370_13218_wrong_loot.sql ... SUCCESS
+  - Applying Updates/4635_TDB-0385_raider_jhash.sql ... SUCCESS
+  - Applying Updates/4636_TDB-0386_quest_missing_in_action.sql ... SUCCESS
+  - Applying Updates/4637_TDB-0388_quest_protect_the_shipment.sql ... SUCCESS
+  - Applying Updates/4638_TDB-0413_nonworldlootitems.sql ... SUCCESS
+  - Applying Updates/4639_TDB-0415_loch_modan.sql ... SUCCESS
+  - Applying Updates/4640_TDB-0410_WDB-5287_generic_formation_scripts.sql ... SUCCESS
+  - Applying Updates/4641_TDB-0409_WDB-5279_c.6495.sql ... SUCCESS
+  - Applying Updates/4642_TDB-0418_VDB-20220917141705_world.sql ... SUCCESS
+  - Applying Updates/4643_TDB-0419_VDB-20201025081051_world.sql ... SUCCESS
+  - Applying Updates/4644_TDB-0376_no_wounded_slowdown_population.sql ... SUCCESS
+  - Applying Updates/4645_TDB-0420_VDB-20210515110157_world.sql ... SUCCESS
+  - Applying Updates/4646_TDB-0423_spawngroup_formation_pathid.sql ... SUCCESS
+  - Applying Updates/4647_TDB-0431_VDB-20220527092825_world.sql ... SUCCESS
+  - Applying Updates/4648_TDB-0421_VDB-20220224185216_world.sql ... SUCCESS
+  - Applying Updates/4649_TDB-0451_golboloar.sql ... SUCCESS
+  - Applying Updates/4650_TDB-0452_VDB-20200522145227_world.sql ... SUCCESS
+  - Applying Updates/4651_TDB-0453_VDB-20210311124530_world.sql ... SUCCESS
+  - Applying Updates/4652_TDB-0454_VDB-20231126234028_world.sql ... SUCCESS
+  - Applying Updates/4653_TDB-455_VDB-20231223190850_world.sql ... SUCCESS
+  - Applying Updates/4654_TDB-0456_VDB-20240322193855_world.sql ... SUCCESS
+  - Applying Updates/4655_TDB-0456_vile_familars.sql ... SUCCESS
+  - Applying Updates/4656_TDB-0458_mountain_lion.sql ... SUCCESS
+  - Applying Updates/4657_TDB-0463_salty_scorpid_venom.sql ... SUCCESS
+  - Applying Updates/4658_TDB-0464_Detection.sql ... SUCCESS
+  - Applying Updates/4659_TDB-0465_VDB-20210725153921_world.sql ... SUCCESS
+  - Applying Updates/4660_TDB-0474_durotar_spell_lists.sql ... SUCCESS
+  - Applying Updates/4661_av_vendors.sql ... SUCCESS
+  - Applying Updates/4662_TDB-0482_VDB-20231121204641_world.sql ... SUCCESS
+  - Applying Updates/4663_TDB-0484_VDB-20231110231336_world.sql ... SUCCESS
+  - Applying Updates/4664_TDB-0485_VDB-20231110235622_world.sql ... SUCCESS
+  - Applying Updates/4665_TDB-0486_VDB-20231111004702_world.sql ... SUCCESS
+  - Applying Updates/4666_TDB-0487_VDB-20231111215040_world.sql ... SUCCESS
+  - Applying Updates/4667_TDB-0488_VDB-20231111222109_world.sql ... SUCCESS
+  - Applying Updates/4668_TDB-0489_VDB-20240620145249_world.sql ... SUCCESS
+  - Applying Updates/4669_TDB-0490_VDB-20240620151038_world.sql ... SUCCESS
+  - Applying Updates/4670_TDB-0491_VDB-20230324083740_world.sql ... SUCCESS
+  - Applying Updates/4671_TDB-0499_VDB-20200925193812_world.sql ... SUCCESS
+  - Applying Updates/4671_blasted_lands_stuff.sql ... SUCCESS
+  - Applying Updates/4672_TDB-0499_diff.sql ... SUCCESS
+  - Applying Updates/4672_dark_portal.sql ... SUCCESS
+  - Applying Updates/4673_TDB-aura_diff.sql ... SUCCESS
+  - Applying Updates/4674_TDB-0483_WDB-5280_RaceEvent_ShimmeringFlats.sql ... SUCCESS
+  - Applying Updates/4675_TDB-0421_WDB-5298_stormwind_fixes.sql ... SUCCESS
+  - Applying Updates/4676_WDB-5299_page_text.sql ... SUCCESS
+  - Applying Updates/4677_VDB-20241118130644_world.sql ... SUCCESS
+  - Applying Updates/4678_VDB-20240828201652_world.sql ... SUCCESS
+  - Applying Updates/4679_VDB-20230114095027_world.sql ... SUCCESS
+  - Applying Updates/4680_TDB-0502_TheWeepingCave.sql ... SUCCESS
+  - Applying Updates/4681_TDB-0503_spell_8734.sql ... SUCCESS
+  - Applying Updates/4682_TDB-0507_c.11484.sql ... SUCCESS
+  - Applying Updates/4683_TDB-0508_green_hills_of_stranglethorn.sql ... SUCCESS
+  - Applying Updates/4684_TDB-0516_VendorSlot.sql ... SUCCESS
+  - Applying Updates/4685_MC_BRD_BRS.sql ... SUCCESS
+  - Applying Updates/4686_gremnik_rizzlesprang.sql ... SUCCESS
+  - Applying Updates/4687_MC_Scholomance_Dire_Maul_BRS_BRD.sql ... SUCCESS
+  - Applying Updates/4688_TDB-0517_WDB-5325_spell_list.sql ... SUCCESS
+  - Applying Updates/4689_TDB-0517_bfd_tp_fix.sql ... SUCCESS
+  - Applying Updates/4689_TDB-0518_charm_immunity.sql ... SUCCESS
+  - Applying Updates/4690_MC_BFD.sql ... SUCCESS
+  - Applying Updates/4691_VDB-20241231045934_world.sql ... SUCCESS
+  - Applying Updates/4692_MC_Gnomeregan.sql ... SUCCESS
+  - Applying Updates/4693_TDB-0519_resistances_school_immunities.sql ... SUCCESS
+  - Applying Updates/4694_TDB-0520_damageschool.sql ... SUCCESS
+  - Applying Updates/4695_copper_vein_desolace.sql ... SUCCESS
+  - Applying Updates/4696_MC_Scarlet_Monastery.sql ... SUCCESS
+  - Applying Updates/4697_copper_vein_desolace_fix.sql ... SUCCESS
+  - Applying Updates/4698_copper_vein_hillsbrad.sql ... SUCCESS
+  - Applying Updates/4699_MC_Ashenvale_Extra.sql ... SUCCESS
+  - Applying Updates/4700_copper_vein_wetlands.sql ... SUCCESS
+  - Applying Updates/4701_MC_Uldaman.sql ... SUCCESS
+  - Applying Updates/4702_TDB-0522_can_weild_loot.sql ... SUCCESS
+  - Applying Updates/4703_TDB-0523_owner_loot.sql ... SUCCESS
+  - Applying Updates/4704_TDB-0524_no_owner_threat.sql ... SUCCESS
+  - Applying Updates/4705_TDB-0525_no_crushing_blows.sql ... SUCCESS
+  - Applying Updates/4706_TDB-0526_static_flags.sql ... SUCCESS
+  - Applying Updates/4707_MC_Random.sql ... SUCCESS
+  - Applying Updates/4708_TDB-0530_defias_messenger_coward.sql ... SUCCESS
+  - Applying Updates/4709_TDB-0531_caverndeep_looter_coward.sql ... SUCCESS
+  - Applying Updates/4710_TDB-0533_CDB-2669_gameobject_template_updates.sql ... SUCCESS
+  - Applying Updates/4711_TDB-0533_fozruk.sql ... SUCCESS
+  - Applying Updates/4712_TDB-0534_general_rajaxx.sql ... SUCCESS
+  - Applying Updates/4713_TDB-0541_cthun.sql ... SUCCESS
+  - Applying Updates/4714_TDB-0542_quest_the_attack.sql ... SUCCESS
+  - Applying Updates/4715_WDB-5307_c.3162.sql ... SUCCESS
+  - Applying Updates/4716_MC_RFK_RFD.sql ... SUCCESS
+  - Applying Updates/4717_MC_Random.sql ... SUCCESS
+  - Applying Updates/4718_TDB-0547_silithid_swarmer.sql ... SUCCESS
+  - Applying Updates/4719_TDB-0548_sunscale_scytheclaw.sql ... SUCCESS
+  - Applying Updates/4720_TDB-0543_stonetalon_shared_spawn.sql ... SUCCESS
+  - Applying Updates/4721_c.2655_aura_passive.sql ... SUCCESS
+  - Applying Updates/4722_TDB-0549_uruson_waypoints.sql ... SUCCESS
+  - Applying Updates/4723_TDB-0550_quest_gammerita_mon.sql ... SUCCESS
+  - Applying Updates/4724_TDB-0551_pterrodax.sql ... SUCCESS
+  - Applying Updates/4725_TDB-0552_freezing_ghoul.sql ... SUCCESS
+  - Applying Updates/4726_TDB-0550_wandering_forest_walkers.sql ... SUCCESS
+  - Applying Updates/4726_TDB-0551_old_grizzlegut.sql ... SUCCESS
+  - Applying Updates/4727_TDB-0553_sharks.sql ... SUCCESS
+  - Applying Updates/4728_TDB-0558_dalaran_wizard.sql ... SUCCESS
+  - Applying Updates/4729_TDB-0556_takk_the_leaper.sql ... SUCCESS
+  - Applying Updates/4730_TDB-0559_rethban_gauntlet.sql ... SUCCESS
+  - Applying Updates/4731_TDB-0560_touch_of_zanzil.sql ... SUCCESS
+  - Applying Updates/4732_TDB-0557_guid_range_fix.sql ... SUCCESS
+  - Applying Updates/4733_TDB-0561_spawn_group_reguid.sql ... SUCCESS
+  - Applying Updates/4734_TDB-0566_dberrors.sql ... SUCCESS
+  - Applying Updates/4735_TDB-0562_sully_balloo_letter.sql ... SUCCESS
+  - Applying Updates/4736_TDB-0563_a_noble_brew.sql ... SUCCESS
+  - Applying Updates/4737_TDB-0565_scythe_of_elune.sql ... SUCCESS
+  - Applying Updates/4738_TDB-0567_legend_of_stalvan.sql ... SUCCESS
+  - Applying Updates/4739_TDB-0568_pearl-diving.sql ... SUCCESS
+  - Applying Updates/4740_WDB-5474_q.5158.sql ... SUCCESS
+  - Applying Updates/4741_WDB-5479_c.3110.sql ... SUCCESS
+  - Applying Updates/4742_generic_scripts.sql ... SUCCESS
+  - Applying Updates/4743_WDB-5483_c.3204.sql ... SUCCESS
+  - Applying Updates/4744_WDB-5332_heeding_the_call_questfix.sql ... SUCCESS
+  - Applying Updates/4745_WDB-3617_GossipCleanUp.sql ... SUCCESS
+  - Applying Updates/4746_TDB-0569_the_knife_revealed.sql ... SUCCESS
+  - Applying Updates/4747_TDB-0570_volcor_escort_quest.sql ... SUCCESS
+  - Applying Updates/4748_TDB-0571_king_of_foulweald.sql ... SUCCESS
+  - Applying Updates/4749_TDB-0572_the_absentminded_prospector.sql ... SUCCESS
+  - Applying Updates/4750_TDB-0573_vorsha_the_lasher_escort.sql ... SUCCESS
+  - Applying Updates/4751_TDB-0574_thandol_span.sql ... SUCCESS
+  - Applying Updates/4752_TDB-0591_VDB-20250223093249_world.sql ... SUCCESS
+  - Applying Updates/4753_TDB-0592_VDB-20250205220436_world.sql ... SUCCESS
+  - Applying Updates/4754_TDB-0593_VDB-20250217204205_world.sql ... SUCCESS
+  - Applying Updates/4755_TDB-0594_VDB-20250217213525_world.sql ... SUCCESS
+  - Applying Updates/4756_TDB-0597_rfk.sql ... SUCCESS
+  - Applying Updates/4757_TDB-0595_VDB-20250513100447_world.sql ... SUCCESS
+  - Applying Updates/4758_TDB-0604_s.5164.sql ... SUCCESS
+  - Applying Updates/4759_TDB-0606_wandering_protector.sql ... SUCCESS
+  - Applying Updates/4760_TDB-0607_cliff_walker.sql ... SUCCESS
+  - Applying Updates/4761_TDB-0608_buzzards.sql ... SUCCESS
+  - Applying Updates/4762_TDB-0609_buzzardino_electric_buzzardoo.sql ... SUCCESS
+  - Applying Updates/4763_TDB-0606_prodigal_lich_returns.sql ... SUCCESS
+  - Applying Updates/4764_TDB-0610_zg_texts.sql ... SUCCESS
+  - Applying Updates/4765_TDB-0610_sharknado_the_second_one.sql ... SUCCESS
+  - Applying Updates/4766_TDB-0611_drakes_n_stuff.sql ... SUCCESS
+  - Applying Updates/4767_TDB-0612_c.14324_equip.sql ... SUCCESS
+  - Applying Updates/4768_TDB-0613_prepatch_hp_nerfs.sql ... SUCCESS
+  - Applying Updates/4769_core_sync.sql ... SUCCESS
+  - Applying Updates/4770_proc_cds.sql ... SUCCESS
+  - Applying Updates/4771_mind_blast_threat.sql ... SUCCESS
+  - Applying Updates/4772_TDB-0614_vanilla_naxx.sql ... SUCCESS
+  - Applying Updates/4773_TDB-0616_ghost_static_flag.sql ... SUCCESS
+  - Applying Updates/4774_c.11340.sql ... SUCCESS
+  - Applying Updates/4775_TDB-0617_its_about_sharktime.sql ... SUCCESS
+  - Applying Updates/4776_TDB-0618_razelikh_review.sql ... SUCCESS
+  - Applying Updates/4777_TDB-0638_quest_encrypted_parchment.sql ... SUCCESS
+  - Applying Updates/4778_WDB-5395_c.7783.sql ... SUCCESS
+  - Applying Updates/4779_WDB-5396_c.7918.sql ... SUCCESS
+  - Applying Updates/4780_WDB-5485_c.853.sql ... SUCCESS
+  - Applying Updates/4781_WDB-5685_q.900.sql ... SUCCESS
+  - Applying Updates/4782_WDB-5717_db_errors_Fix.sql ... SUCCESS
+  - Applying Updates/4783_WDB-5718_q.1193_fix.sql ... SUCCESS
+  - Applying Updates/4784_WDB-5753_c.6928.sql ... SUCCESS
+  - Applying Updates/4785_WDB-5754_c.3191.sql ... SUCCESS
+  - Applying Updates/4786_WDB-5755_c.7777.sql ... SUCCESS
+  - Applying Updates/4787_WDB-5334_dream_vision.sql ... SUCCESS
+  - Applying Updates/4788_WDB-5751_c.4952.sql ... SUCCESS
+  - Applying Updates/4790_WDB-ironforge_deepruntram_fixes.sql ... SUCCESS
+  - Applying Updates/4791_WDB-thunderbluff_fixes.sql ... SUCCESS
+  - Applying Updates/4792_WDB-5764_c.14373.sql ... SUCCESS
+  - Applying Updates/4793_WDB-5765_c.8147.sql ... SUCCESS
+  - Applying Updates/4794_WDB-5773_q.6001_6002.sql ... SUCCESS
+  - Applying Updates/4795_WDB-5776_q.1090.sql ... SUCCESS
+  - Applying Updates/4796_WDB-5777_Windshear_Mine.sql ... SUCCESS
+  - Applying Updates/4797_TDB-0641_wastewanderer_rogue.sql ... SUCCESS
+  - Applying Updates/4798_TDB-0642_quest_stv_fever.sql ... SUCCESS
+  - Applying Updates/4799_TDB-0643_egg_hunt.sql ... SUCCESS
+  - Applying Updates/4800_TDB-0645_quest_in_search_of_knowledge.sql ... SUCCESS
+  - Applying Updates/4800_TDB-0646_quest_return_to_troyas.sql ... SUCCESS
+  - Applying Updates/4801_TDB-0647_quest_spiritual_aid.sql ... SUCCESS
+  - Applying Updates/4802_TDB-0649_durotar_passives.sql ... SUCCESS
+  - Applying Updates/4803_TDB-0652_mangos_string_near.sql ... SUCCESS
+  - Applying Updates/4804_TDB-0653_quest_angry_scytheclaws.sql ... SUCCESS
+  - Applying Updates/4805_WDB-5778_q.1948.sql ... SUCCESS
+  - Applying Updates/4806_WDB-5798_Event12Fix.sql ... SUCCESS
+  - Applying Updates/4807_WDB-5804_c.12862.sql ... SUCCESS
+  - Applying Updates/4808_WDB-5809_c.795_796_797.sql ... SUCCESS
+  - Applying Updates/4809_WDB-5820_c.10955.sql ... SUCCESS
+  - Applying Updates/4810_VDB-20251018193511_world.sql ... SUCCESS
+  - Applying Updates/4811_c.2265,2404,15350,15351_vendor.sql ... SUCCESS
+  - Applying Updates/4812_VDB-20250224143004_world.sql ... SUCCESS
+  - Applying Updates/4813_VDB-20251117221718_world.sql ... SUCCESS
+  - Applying Updates/4814_classic_riding_trainers.sql ... SUCCESS
+  - Applying Updates/4815_TDB-0674_VDB-20251205095231_world.sql ... SUCCESS
+  - Applying Updates/4816_TDB-0675_VDB-20251205101456_world.sql ... SUCCESS
+  - Applying Updates/4817_TDB-0676_VDB-20251205104239_world.sql ... SUCCESS
+  - Applying Updates/4818_TDB-0677_VDB-20201123161154_world.sql ... SUCCESS
+  - Applying Updates/4819_TDB-0679_stv_creature_spawn_entry.sql ... SUCCESS
+  - Applying Updates/4820_dberrors.sql ... SUCCESS
+  - Applying Updates/4821_how_does_this_stuff_work_again.sql ... SUCCESS
+  - Applying Updates/4822_fix_crash.sql ... SUCCESS
+  - Applying Updates/4823_feralas_rogue_vale_screecher.pkt.sql ... SUCCESS
+  - Applying Updates/4824_a_letter_to_yvette.sql ... SUCCESS
+  - Applying Updates/4825_hillsbrad_foothills_cave_yeti_ferocious_yeti.pkt.sql ... SUCCESS
+  - Applying Updates/4826_thousand_needles_screeching_harpies.sql ... SUCCESS
+  - Applying Updates/4827_tanaris_dune_smasher_raging_dune_smasher.sql ... SUCCESS
+  - Applying Updates/4828_searing_roc_living_storm.sql ... SUCCESS
+  - Applying Updates/4829_TDB-0684_aq_non_beast.sql ... SUCCESS
+  - Applying Updates/4830_TDB-0688_wc_quest_deviate_hides.sql ... SUCCESS
+  - Applying Updates/4831_TDB-0689_deviate_creeper_loot.sql ... SUCCESS
+  - Applying Updates/4831_TDB-0691_Salve_via_leveling_exploit.sql ... SUCCESS
+  - Applying Updates/4832_starving_blisterpaw_roc.sql ... SUCCESS
+  - Applying Updates/4833_cls_rework.sql ... SUCCESS
+  - Applying Updates/4836_badlands.sql ... SUCCESS
+  - Applying Updates/4837_mangos_string_near.sql ... SUCCESS
+  - Applying Updates/4838_dberrors.sql ... SUCCESS
+  - Applying Updates/4839_eastvale_peasant_sound_distance.sql ... SUCCESS
+  - Applying Updates/4840_TDB-0680_darkshore_creature_spawn_entry.sql ... SUCCESS
+  - Applying Updates/4841_TDB-0681_teldrassil_creature_spawn_entry.sql ... SUCCESS
+  - Applying Updates/4842_TDB-0684_azshara_creature_spawn_entry.sql ... SUCCESS
+  - Applying Updates/4843_TDB-0685_winterspring_creature_spawn_entry.sql ... SUCCESS
+  - Applying Updates/4844_TDB-0690_ashenvale_creature_spawn_entry.sql ... SUCCESS
+  - Applying Updates/4845_TDB-0692_rusing_charge_spell_list.sql ... SUCCESS
+  - Applying Updates/4846_TDB-0684_CDB-0341_creature_movement_template.sql ... SUCCESS
+  - Applying Updates/4847_TDB-0695_spawn_group_flags.sql ... SUCCESS
+  - Applying Updates/4848_TDB-0696_misc_fixes_1.sql ... SUCCESS
+  - Applying Updates/4849_TDB-0696_misc_fixes_3.sql ... SUCCESS
+  - Applying Updates/4850_TDB-0706_misc_fixes_5.sql ... SUCCESS
+  - Applying Updates/4851_TDB-0697_silithus_areatrigger.sql ... SUCCESS
+  - Applying Updates/4852_0700_0701_vanilla_pathing.sql ... SUCCESS
+  - Applying Updates/4853_TDB-0696_misc_fixes_4.sql ... SUCCESS
+  - Applying Updates/4854_TDB-0708_misc_fixes_4.sql ... SUCCESS
+  - Applying Updates/4855_TDB-0702_pet_spell_lists.sql ... SUCCESS
+  - Applying Updates/4856_TDB-0706_misc_fixes_1.sql ... SUCCESS
+  - Applying Updates/4857_TDB-0707_washed_ashore_text.sql ... SUCCESS
+  - Applying Updates/4858_TDB-0708_misc_fixes_1.sql ... SUCCESS
+  - Applying Updates/4859_dberrors.sql ... SUCCESS
+  - Applying Updates/4860_TDB-0715_misc_fixes_2.sql ... SUCCESS
+  - Applying Updates/4861_TDB-0708_misc_fixes_2.sql ... SUCCESS
+  - Applying Updates/4862_TDB-0715_misc_fixes_3.sql ... SUCCESS
+  - Applying Updates/4863_TDB-0719_shallow_grave.sql ... SUCCESS
+  - Applying Updates/4864_TDB-0720_rayge_whisper.sql ... SUCCESS
+  - Applying Updates/4865_TDB-0722_misc_fixes_3.sql ... SUCCESS
+  - Applying Updates/4866_TDB-0729_misc_fixes_1.sql ... SUCCESS
+  - Applying Updates/4867_TDB-0729_misc_fixes_2.sql ... SUCCESS
+  - Applying Updates/4868_TDB-0733_misc_fixes_1.sql ... SUCCESS
+  - Applying Updates/4869_TDB-0732_avenger_death_spells.sql ... SUCCESS
+  - Applying Updates/4870_TDB-0002_White_Punch_Card.sql ... SUCCESS
+  - Applying Updates/4871_TDB-0005_imp_spell_lists.sql ... SUCCESS
+  - Applying Updates/4872_TDB-0013_Hratha_yell.sql ... SUCCESS
+  - Applying Updates/4873_q.29_druid_aquatic_form_chain.sql ... SUCCESS
+  - Applying Updates/4874_TDB-0014_c.6742_spell_list.sql ... SUCCESS
+  - Applying Updates/4875_TDB-0016_c.8617_path.sql ... SUCCESS
+  - Applying Updates/4876_TDB-0017_dummy_loot_CREATOR_LOOT.sql ... SUCCESS
+  - Applying Updates/4877_TDB-0018_VDB-20260518063443_world.sql ... SUCCESS
+  - Applying Updates/4878_TDB-0019_zg_Gahzranka.sql ... SUCCESS
+  - Applying Updates/4879_TDB-0025_c.7846.sql ... SUCCESS
+  - Applying Updates/4880_TDB-0034_skill_fishing_base_level.sql ... SUCCESS
+  - Applying Updates/4881_TDB-0037_extend_holidays.sql ... SUCCESS
+  - Applying Updates/4882_TDB-0041_stonetalon_creature_spawn_entry.sql ... SUCCESS
+  - Applying Updates/4883_TDB-0042_halberd_of_smiting_proc.sql ... SUCCESS
+  - Applying Updates/4884_TDB-0043_no_despawn_gos_bug_resolution.sql ... SUCCESS
+  - Applying Updates/4885_TDB-0044_durotar_creature_spawn_entry.sql ... SUCCESS
+  - Applying Updates/4887_TDB-0048_wrong_level_drops.sql ... SUCCESS
+  - Applying Updates/4888_TDB-0050_q.10106,10110.sql ... SUCCESS
+  - Applying Updates/4889_WDB-5865_q.499.sql ... SUCCESS
+  - Applying Updates/4890_Kodo_Roundup_fix.sql ... SUCCESS
+  - Applying Updates/4891_z2837_01_mangos_gobject_near_link.sql ... SUCCESS
+  - Applying Updates/4892_z2839_01_mangos_creature_immunity_flags.sql ... SUCCESS
+  - Applying Updates/4894_q.6124_6129_curing_the_sick.sql ... SUCCESS
+  - Applying Updates/4895_q.3463_set_them_ablaze.sql ... SUCCESS
+  - Applying Updates/4896_gurubashi_arena_yell.sql ... SUCCESS
+  - Applying Updates/4897_undead_mage_level_1_stats.sql ... SUCCESS
+  - Applying Updates/4898_pet_rename_unitflags.sql ... SUCCESS
+  - Applying Updates/4899_hive_ashi_drone_emote.sql ... SUCCESS
+  - Applying Updates/4900_stratholme_gate_locks.sql ... SUCCESS
+  - Applying Updates/4901_cauldron_gossip_dithers_arbington.sql ... SUCCESS
+  - Applying Updates/4902_william_donna_texts.sql ... SUCCESS
+  - Applying Updates/4903_affect_proc_merge.sql ... SUCCESS
+  - Applying Updates/4904_azuregos_gossip_close.sql ... SUCCESS
+  - Applying Updates/4905_high_lockboxes_required_skill.sql ... SUCCESS
+  - Applying Updates/4906_fozruk_kobolds_aggro_texts.sql ... SUCCESS
+  - Applying Updates/4907_rot_hide_bruiser_spawns.sql ... SUCCESS
+  - Applying Updates/4908_jarien_sothos_rage_emote.sql ... SUCCESS
+  - Applying Updates/4909_jarien_sothos_spirit_yells.sql ... SUCCESS
+  - Applying Updates/4910_gogger_kobolds_mining.sql ... SUCCESS
+  - Applying Updates/4911_slag_pit_spawns.sql ... SUCCESS
+  - Applying Updates/4912_laris_geardawdle_gossip.sql ... SUCCESS
+  - Applying Updates/4913_q.8905_spectral_stalkers_attack.sql ... SUCCESS
+  - Applying Updates/4914_av_galvangar_leash.sql ... SUCCESS
+  - Applying Updates/4915_av_leash_yells.sql ... SUCCESS
+  - Applying Updates/4916_abyssal_templars_spawn_texts.sql ... SUCCESS
+  - Applying Updates/4917_q.857_trogg_form.sql ... SUCCESS
+  - Applying Updates/4918_feegly_the_exiled_path.sql ... SUCCESS
+  - Applying Updates/4919_q.857_feegly_suicide.sql ... SUCCESS
+  - Applying Updates/4920_ulathek_gossip_close.sql ... SUCCESS
+  - Applying Updates/4921_scholomance_risen_lackey.sql ... SUCCESS
+  - Applying Updates/4922_goldir_room_text.sql ... SUCCESS
+  - Applying Updates/4923_hogger_pickpocket_tigerseye.sql ... SUCCESS
+  - Applying Updates/4924_old_murk_eye_pickpocket_snapper.sql ... SUCCESS
+  - Applying Updates/4925_venture_co_lookout_pickpocket_gems.sql ... SUCCESS
+  - Applying Updates/4926_southshore_guard_pickpocket.sql ... SUCCESS
+  - Applying Updates/4927_andonisus_reaper_of_souls.sql ... SUCCESS
+  - Applying Updates/4928_thandol_span_saboteur.sql ... SUCCESS
+  - Applying Updates/4929_nefaru_cave_tainted_one.sql ... SUCCESS
+  - Applying Updates/4930_sharptooth_frenzy_spawns.sql ... SUCCESS
+  - Applying Updates/4931_dun_morogh_pilots_rp.sql ... SUCCESS
+  - Applying Updates/4932_apothecary_keever_experiment.sql ... SUCCESS
+  - Applying Updates/4933_av_aggro_combat_yells.sql ... SUCCESS
+  - Applying Updates/4934_helculars_remains_path.sql ... SUCCESS
+  - Applying Updates/4935_stormwind_defias_rioters.sql ... SUCCESS
+  - Applying Updates/4936_burning_blade_augur_cheer.sql ... SUCCESS
+  - Applying Updates/4937_gnomeregan_evacuees_exits.sql ... SUCCESS
+  - Applying Updates/4938_Mad_Scientist_16020.sql ... SUCCESS
+  - Applying Updates/4939_TDB-0073_gnarlpine_shaman.sql ... SUCCESS
+  - Applying Updates/4940_TDB-0075_verog.sql ... SUCCESS
+  - Applying Updates/4941_TDB-0076_s.15782_target.7434.sql ... SUCCESS
+  - Applying Updates/4942_TDB-0080_junkboxes_needed.sql ... SUCCESS
+  - Applying Updates/4943_TDB-0082_akubar_the_seer.sql ... SUCCESS
+  - Applying Updates/4944_TDB-0084_c.16383_aurapassive.sql ... SUCCESS
+  - Applying Updates/4945_TDB-0087_arcane_concentration_family.sql ... SUCCESS
+  - Applying Updates/4946_TDB-0090_spell_proc_event_fixes.sql ... SUCCESS
+  - Applying Updates/4947_dalaran_watcher.sql ... SUCCESS
+  - Applying Updates/4948_TDB-0098_expeditionary_priest_heal.sql ... SUCCESS
+  - Applying Updates/4949_TDB-0118_av_leash.sql ... SUCCESS
+  - Applying Updates/4950_TDB-0129_spell_proc_event_leftovers.sql ... SUCCESS
+  - Applying Updates/9997_4834_beast_lore_cls.sql ... SUCCESS
+  - Applying Updates/9998_4835_charm_cls.sql ... SUCCESS
+  - Applying Updates/9999_Final_Misc_Cleanup_Queries.sql ... SUCCESS
+  466 successfully added.
+
+> Trying to set last content update version in db
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+  - Applying version changes ... SUCCESS
+  Successfully updated content version
+
+> Trying to apply instance files ...
+  - Applying 000_setup.sql ... SUCCESS
+  - Applying 030_alterac_valley.sql ... SUCCESS
+  - Applying 033_shadowfang_keep.sql ... SUCCESS
+  - Applying 034_stockades.sql ... SUCCESS
+  - Applying 036_deadmines.sql ... SUCCESS
+  - Applying 043_wailing_caverns.sql ... SUCCESS
+  - Applying 047_razorfen_kraul.sql ... SUCCESS
+  - Applying 048_blackfathom_deeps.sql ... SUCCESS
+  - Applying 070_uldaman.sql ... SUCCESS
+  - Applying 090_gnomeregan.sql ... SUCCESS
+  - Applying 109_sunken_temple.sql ... SUCCESS
+  - Applying 129_razorfen_downs.sql ... SUCCESS
+  - Applying 189_scarlet_monastery.sql ... SUCCESS
+  - Applying 209_zulfarrak.sql ... SUCCESS
+  - Applying 229_blackrock_spire.sql ... SUCCESS
+  - Applying 230_blackrock_depths.sql ... SUCCESS
+  - Applying 249_onyxias_lair.sql ... SUCCESS
+  - Applying 289_scholomance.sql ... SUCCESS
+  - Applying 309_zulgurub.sql ... SUCCESS
+  - Applying 329_stratholme.sql ... SUCCESS
+  - Applying 349_maraudon.sql ... SUCCESS
+  - Applying 389_ragefire_chasm.sql ... SUCCESS
+  - Applying 409_molten_core.sql ... SUCCESS
+  - Applying 429_dire_maul.sql ... SUCCESS
+  - Applying 449_450_Alliance_Horde_PVP_Barracks.sql ... SUCCESS
+  - Applying 469_blackwing_lair.sql ... SUCCESS
+  - Applying 509_ruins_of_ahnqiraj.sql ... SUCCESS
+  - Applying 529_arathi_basin.sql ... SUCCESS
+  - Applying 531_temple_of_ahnqiraj.sql ... SUCCESS
+  - Applying 533_naxxramas.sql ... SUCCESS
+  30 Instance files applied successfully
+
+
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+> Trying to process last world (mangos) CORE updates
+  - Applying z2840_01_mangos_mask_widen.sql ... SUCCESS
+
+  CORE UPDATE PROCESSED: 1
+  CORE UPDATE FOUND BUT ALREADY IN DB: 137
+
+> Trying to apply dbc datas
+  - Applying CombatCondition.sql ... SUCCESS
+  - Applying DungeonEncounter.sql ... SUCCESS
+  - Applying Spell.sql ... SUCCESS
+  - Applying SpellCone.sql ... SUCCESS
+  - Applying UnitCondition.sql ... SUCCESS
+  - Applying WorldStateExpression.sql ... SUCCESS
+  Original DBC data were applied successfully!
+
+> Trying to apply CMaNGOS fixes to dbc datas ... 
+  - Applying Spell.sql ... SUCCESS
+  - Applying SpellAffect.sql ... SUCCESS
+  CMaNGOS fixes for DBC data were applied successfully!
+
+> Trying to apply ScriptDev2 data
+  - Applying scriptdev2.sql ... SUCCESS
+  - Applying spell.sql ... SUCCESS
+
+> Trying to apply ACID file ... SUCCESS
+
+> Trying to apply cmangos_custom.sql ... SUCCESS
+
+> Trying to apply locales data (May take some minutes) ...
+  - Applying locales/BroadcastTextLocales.sql ... SUCCESS
+  - Applying locales/OtherLocales_cmangos_fixes.sql ... SUCCESS
+
+> Creating classiccharacters database ... SUCCESS
+Executing char db base sql ...SUCCESS
+> Creating classicrealmd database ... SUCCESS
+Executing realm db base sql ...SUCCESS
+> Creating classiclogs database ... SUCCESS
+Executing logs db base sql ...SUCCESS
+SUCCESS
+> Trying to apply playerbots sql mods for world db...
+> Trying to apply playerbots sql mods for characters db...
+
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+> Trying to process last world (mangos) CORE updates
+
+  CORE UPDATE PROCESSED: 0
+  CORE UPDATE FOUND BUT ALREADY IN DB: 138
+
+> Trying to process last Characters CORE updates
+  - Applying z9999_01_characters_custom_solocraft.sql ... SUCCESS
+  - Applying z9999_02_characters_custom_dualspec.sql ... SUCCESS
+
+  CORE UPDATE PROCESSED: 2
+  CORE UPDATE FOUND BUT ALREADY IN DB: 27
+
+> Trying to process last Realm CORE updates
+
+  CORE UPDATE PROCESSED: 0
+  CORE UPDATE FOUND BUT ALREADY IN DB: 9
+
+> Trying to process last Logs CORE updates
+
+  CORE UPDATE PROCESSED: 0
+  CORE UPDATE FOUND BUT ALREADY IN DB: 1
+
