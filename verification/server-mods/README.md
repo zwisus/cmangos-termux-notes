@@ -98,3 +98,27 @@ schema check: ok, spec_count=159 db_count=159, 0.26 s
 上传测试（隔离远程目录 `~/eluna-mod-work/sftp-push-test`）：`Spell.dbc` 与 `SkillLineAbility.dbc` 均上传成功，分别生成 `.bak.20261221_141712`，无 `.uploading` 残留，读回为新内容；测试目录已删除。未上传/修改服务器真实 DBC。
 
 GUI 冒烟：用真实本机配置实例化 `SpellDbcTool.pyw` App，SFTP 控件和自动拉取入口正常；网络调用另用 stub 验证。未在 GUI 实际点击上传服务器真实 DBC。
+
+## Termux 打开即启动（15:01–15:04 测试）
+
+设备重启后 `ctl.sh status` 全停（mysql=inactive，realmd/mangosd PID 空）。模拟交互式 shell 读取 `.bashrc` 自动触发启动脚本：
+
+```text
+15:01:46 start-cmangos --auto
+starting: mariadb -> started pid=11247
+started: realmd pid=11343
+started: mangosd pid=11375
+15:01:52 READY: MariaDB :3306, realmd :3724, mangosd :8085
+```
+
+发现并修复 flock 文件描述符被子守护进程继承的问题后，重新部署脚本并重置旧锁 inode。再次通过交互式 shell 自动启动已停止的 realmd/mangosd：
+
+```text
+15:03:42 start-cmangos --auto
+already running: mariadb
+started: realmd pid=13223
+started: mangosd pid=13270
+15:03:47 READY
+```
+
+之后手动执行 `~/start-cmangos.sh` 返回 0，输出 `already running` 与 `READY`；检查当前锁 inode 持有者数量为 0；`ctl.sh status`：mysql active、realmd/mangosd PID 13223/13270；Eluna 22 scripts、无 Lua 错误或 kick。

@@ -22,6 +22,7 @@
 | 群体攻击 C++ mod（本次） | `modules/mod-combat-spread/`：WorldSession 出站包钩子（C++）+ 原分支 `spell_spread.lua` / `melee_spread.lua` 两条规则；仅转发 `SMSG_ATTACKERSTATEUPDATE` 给 Eluna。已编译、安装、启用并重启服务。 |
 | RealHP（本次） | 客户端 AddOn 与分支逐字节一致并归档到 `addons/RealHP/`；服务端 `Visibility.FogOfWar.Health=2` 已配置并重启生效。另修复非战斗加速触发的 speed ACK 浮点容差 kick。 |
 | DBC 编辑器 SFTP（本次） | `F:\wowtools\dbc` 新增 Termux SFTP：远程 DBC 目录、拉取全部 157 个 `.dbc`、测试连接、保存后上传带 `.bak` 与原子改名；公开脱敏源码在 `tools/spell-dbc-editor/`，真实配置和缓存未上传。 |
+| Termux 一键启动（本次） | 家目录 `~/start-cmangos.sh`：启动 MariaDB + realmd + mangosd 并等 `World initialized`；`.bashrc` 在打开 Termux 时后台自动调用，flock 防重复。全冷启动约 6 秒到 READY，已实测并归档到 `scripts/termux/`。 |
 
 ## 目录
 
@@ -39,7 +40,8 @@
 │   ├── 07-aoe-loot-mod.md          AoE 拾取 mod 化拆分、接入与上游同步方法
 │   ├── 08-server-lua-and-realhp.md 服务端 Lua 安装/排除项、SQL、RealHP、C++ 速度容差
 │   ├── 09-combat-spread-mod.md     群体攻击 C++ mod 设计、构建、部署
-│   └── 10-dbc-sftp-tool.md         DBC 工具新增 SFTP 的实现、本机配置、测试
+│   ├── 10-dbc-sftp-tool.md         DBC 工具新增 SFTP 的实现、本机配置、测试
+│   └── 11-termux-game-autostart.md 打开 Termux 自动启动数据库和游戏服务
 ├── modules/
 │   ├── mod-aoe-loot/               AoE 拾取独立模块（源码、CMake、说明）
 │   └── mod-combat-spread/          群体攻击 C++ 出站桥 + 两条 Lua 规则
@@ -57,7 +59,7 @@
 ├── localization/                   用户提供的汉化补丁原件与说明
 ├── gui/                            移植后的 GUI、CLI、Termux 控制代理与文档
 ├── configs/                        脱敏后的配置示例和变更说明
-├── scripts/                        安装 AoE / combat-spread mod 的脚本
+├── scripts/                        安装 mod 的脚本；termux/ 下为设备启动脚本
 └── verification/                   构建日志、运行冒烟输出和核验摘要
 ```
 
@@ -79,6 +81,7 @@
 6. 新增的 [AoE 一键拾取模块](docs/07-aoe-loot-mod.md)：哪些改主源码、哪些独立维护、如何接入以及上游更新时如何 rebase。
 7. [服务端 Lua 与 RealHP](docs/08-server-lua-and-realhp.md)：本次安装/排除了哪些脚本、SQL 依赖、C++ 兼容修复和 live 验证。
 8. [群体攻击 mod](docs/09-combat-spread-mod.md) 与 [DBC 编辑器 SFTP](docs/10-dbc-sftp-tool.md)。
+9. [Termux 打开即启动游戏服务](docs/11-termux-game-autostart.md)：`~/start-cmangos.sh`、`.bashrc` 自动触发、冷启动实测与锁修复。
 
 ## 许可与声明
 

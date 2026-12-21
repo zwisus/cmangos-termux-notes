@@ -114,3 +114,11 @@
 - 本机配置指向 Termux `<termux-lan-ip>:8022`（文档占位 `192.0.2.4`）、远程 `/data/data/com.termux/files/home/eluna-runtime/data/dbc`，本地缓存 `server_dbc_cache`；真实 `spell_dbc_tool.json` 与缓存不入库。
 - 实测 SFTP 测试 157 个 `.dbc`/28,000,278 字节；首次拉取 157 个，第二次全部 unchanged；隔离远程目录上传带 `.bak.时间戳` 并原子替换成功，无临时残留；SQL schema 159 列检查通过。
 - 脱敏可运行副本归档在 `tools/spell-dbc-editor/`（含 example 配置，无真实密码/缓存）。详见 [`docs/10-dbc-sftp-tool.md`](docs/10-dbc-sftp-tool.md)。
+
+## 11. Termux 打开即启动游戏服务器与数据库（2026-12-21）
+
+- 设备 `$HOME/start-cmangos.sh`（0700）：通过 `ctl.sh start` 启动 MariaDB :3306、realmd :3724、mangosd :8085，等待 `World initialized` 后输出 READY；重复执行幂等。
+- `~/.bashrc` 追加 `CMANGOS_GAME_AUTOSTART` 块：打开 Termux 进入交互式 shell 时后台 `nohup` 调用脚本，不阻塞终端；仍保留原 sshd 自启。原 `.bashrc` 备份在 `~/.termux/bashrc.before-game-autostart.bak`。
+- 使用 `flock -n` 防并发启动；修复了子进程继承 fd 9 导致锁不释放的问题（调用 `ctl.sh` / `termux-wake-lock` 时 `9>&-`）。日志在 `~/eluna-runtime/logs/{start-cmangos,autostart}.log`。
+- 全冷启动实测：从服务全停到 READY 约 6 秒（MariaDB PID 11247、realmd 11343、mangosd 11375），日志 `World initialized`；修复后再次自动启动 realmd/mangosd 到 READY（PID 13223/13270），锁持有者 0，手动调用返回 0。
+- 归档：[`scripts/termux/start-cmangos.sh`](scripts/termux/start-cmangos.sh)、[`scripts/termux/bashrc-game-autostart-snippet.sh`](scripts/termux/bashrc-game-autostart-snippet.sh)；说明见 [`docs/11-termux-game-autostart.md`](docs/11-termux-game-autostart.md)。
