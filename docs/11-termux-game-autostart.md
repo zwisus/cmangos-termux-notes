@@ -31,7 +31,7 @@
 2. MariaDB / `mariadbd`（3306）如果没运行就启动；
 3. tmux 会话 `realmd`（3724）；
 4. tmux 会话 `mangosd`（8085）；
-5. 最多等 45 秒，在 `mangosd.log` 看到 `World initialized` 后输出 `READY: MariaDB :3306, realmd :3724, mangosd :8085`，退出码 0。
+5. 最多等 300 秒，在 `mangosd.log` 本次启动新增的内容里看到 `World initialized` 后输出 `READY: MariaDB :3306, realmd :3724, mangosd :8085`，退出码 0。启用了 PlayerBots 后启动日志非常长（首次建缓存约 6 分钟），不能再只看日志最后 500 行；脚本改为记录启动前日志字节数，只搜索本次新增内容。若进程本来就已在运行，则同一 PID 的既有 `World initialized` 也认作 READY。
 
 脚本是幂等的：数据库或游戏进程已经在跑时输出 `already running`，不会重复启动；全部已运行且 World 已就绪时返回 0。若某个服务没起来，脚本返回非 0 并提示查看日志，不会假装成功。
 

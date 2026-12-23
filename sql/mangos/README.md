@@ -16,3 +16,7 @@
 - 用 `custom_sql_patch_history` 记录执行，重复运行不会再次 +6。
 
 已在 live `classicmangos` 连续执行两次验证幂等；影响数量、样例和备份见 [`../../docs/12-bag-capacity-and-stack-sql.md`](../../docs/12-bag-capacity-and-stack-sql.md)。
+
+## 机器人管理器物品
+
+`z20261224_01_mangos_playerbot_manager_item.sql`：以炉石 `entry=6948` 为模板，新增 `item_template.entry=50000 机器人管理器`，displayid=`15150`，使用已有无描述 Dummy Spell `18282`（假人法术），description 置空；不改任何已有物品/法术。用 `custom_sql_patch_history` 做一次性插入，重复运行验证保持 1 行。应用前备份整表在设备 `~/eluna-runtime/backups/playerbot-manager-item-20261224_073158/`；物品行为由 `modules/mod-playerbots-lua/lua/playerbots_manager.lua` 的 `ITEM_EVENT_ON_USE` 提供。详见 [`../../docs/13-playerbots-and-lua-manager.md`](../../docs/13-playerbots-and-lua-manager.md)。

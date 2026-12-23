@@ -24,6 +24,7 @@
 | DBC 编辑器 SFTP（本次） | `F:\wowtools\dbc` 新增 Termux SFTP：远程 DBC 目录、拉取全部 157 个 `.dbc`、测试连接、保存后上传带 `.bak` 与原子改名；公开脱敏源码在 `tools/spell-dbc-editor/`，真实配置和缓存未上传。 |
 | Termux 手动一键启动 | 家目录 `~/start-cmangos.sh`：由用户手动执行，一次启动 MariaDB + realmd + mangosd 并等 `World initialized`，flock 防重复。**不会随 Termux 启动**：`.bashrc` 自动启动已按要求移除，只保留 sshd 自启。 |
 | 背包容量/堆叠 SQL（新增） | 普通背包 `ContainerSlots +6`（83 个，4–30→10–36；排除箭袋/弹药/灵魂/草药/附魔包）；所有 `stackable>1` 改 200（2319 行）。已应用到 live DB 并验证重复执行幂等；详见 `docs/12-bag-capacity-and-stack-sql.md`。 |
+| PlayerBots + Lua 管理器（新增） | 源码启用 PlayerBots，Termux 低负载配置 10 个随机 bot 已上线；独立 `mod-playerbots-lua` 把 34 个管理函数和作弊位常量注册到 Lua 全局 `PlayerBots`；物品 `50000 机器人管理器`（炉石复制、换图标、无描述 Dummy Spell 18282）用 `!bots` 提供列表/选择/指令/装备/随机化/传送/复活/全局管理/作弊/诊断等菜单。另修了 bot 物品施法触发 Eluna SIGSEGV 和超长启动日志导致脚本误报超时。详见 `docs/13-playerbots-and-lua-manager.md`。 |
 
 ## 目录
 
@@ -43,10 +44,12 @@
 │   ├── 09-combat-spread-mod.md     群体攻击 C++ mod 设计、构建、部署
 │   ├── 10-dbc-sftp-tool.md         DBC 工具新增 SFTP 的实现、本机配置、测试
 │   ├── 11-termux-game-autostart.md 手动启动数据库和游戏服务；不随 Termux 自动启动
-│   └── 12-bag-capacity-and-stack-sql.md 普通背包 +6、可堆叠物品统一 200 的 SQL 补丁
+│   ├── 12-bag-capacity-and-stack-sql.md 普通背包 +6、可堆叠物品统一 200 的 SQL 补丁
+│   └── 13-playerbots-and-lua-manager.md PlayerBots 启用、Lua 桥、机器人管理器物品
 ├── modules/
 │   ├── mod-aoe-loot/               AoE 拾取独立模块（源码、CMake、说明）
-│   └── mod-combat-spread/          群体攻击 C++ 出站桥 + 两条 Lua 规则
+│   ├── mod-combat-spread/          群体攻击 C++ 出站桥 + 两条 Lua 规则
+│   └── mod-playerbots-lua/         PlayerBots Eluna API 桥 + 50000 管理器 Lua 菜单
 ├── lua/server/                     本次安装的 17 个普通服务端 Lua（按原分支目录）
 ├── addons/RealHP/                  客户端真实血量 AddOn（与分支一致）
 ├── sql/mangos/                     Paladin 依赖的自定义法术 SQL
@@ -55,6 +58,7 @@
 │   ├── eluna-cmangos/              原生编译用的 gSOAP Android 兼容补丁
 │   │   ├── modules/                AoE/共享模块加载的核心补丁
 │   │   ├── mod-combat-spread/      WorldSession 出站包钩子补丁
+│   │   ├── mod-playerbots-lua/     Eluna 注册点、Spell weakptr 防护、PlayerBots SpellEvent 修复
 │   │   └── compat/                 speed ACK 浮点容差兼容修复
 │   ├── classic-db/                 使用副本的安装脚本书写修正
 │   └── termux/                     sshd 启动片段
@@ -69,6 +73,7 @@
 
 - 核心：[Eluna-Ports/Eluna-CMaNGOS-Classic](https://github.com/Eluna-Ports/Eluna-CMaNGOS-Classic)，`master` 提交 `ef43bbaeb951dfd628aac6b61512916ac8d6d62b`。
 - Eluna 子模块：`1b06f28ff3a00054d915d824c725fb4283fee74d`。
+- PlayerBots 模块：`cmangos/playerbots`，`master` commit `dd197baded11a517c3f56e81b24abd866f2c349c`（CMake FetchContent 拉取，不 vendoring）。
 - 数据库：[cmangos/classic-db](https://github.com/cmangos/classic-db)，`master` 提交 `9f8848e66d1abe778e21a3d2c190156613cdf63b`。
 - 汉化补丁：由仓库所有者提供，原文件见 [`localization/`](localization/)；其来源和范围以补丁自带说明为准。
 - 控制台最初版本：用户本地已有的 `cmangos_gui.pyw`；本仓库的 [`gui/`](gui/) 是移植后的衍生版本，没有上传原始私人配置。
@@ -85,6 +90,7 @@
 8. [群体攻击 mod](docs/09-combat-spread-mod.md) 与 [DBC 编辑器 SFTP](docs/10-dbc-sftp-tool.md)。
 9. [Termux 手动启动游戏服务](docs/11-termux-game-autostart.md)：`~/start-cmangos.sh` 手动一起启动数据库与游戏服务；不随 Termux 自动启动。
 10. [背包与堆叠 SQL 补丁](docs/12-bag-capacity-and-stack-sql.md)：筛选条件、影响数量、幂等和备份。
+11. [PlayerBots 与机器人管理器](docs/13-playerbots-and-lua-manager.md)：启用过程、Termux 配置、SQL、Lua API、物品 50000、崩溃修复和验证。
 
 ## 许可与声明
 

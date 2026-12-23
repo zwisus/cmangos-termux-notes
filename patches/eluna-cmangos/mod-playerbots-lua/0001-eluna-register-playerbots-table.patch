@@ -1,0 +1,23 @@
+--- a/src/game/LuaEngine/LuaEngine.cpp
++++ b/src/game/LuaEngine/LuaEngine.cpp
+@@ -27,6 +27,10 @@
+ // Additional lua libraries
+ };
+ 
++#ifdef CMANGOS_MOD_PLAYERBOTS_LUA
++#include "mod-playerbots-lua.h"
++#endif
++
+ extern void RegisterMethods(Eluna* E);
+ 
+ void Eluna::_ReloadEluna()
+@@ -125,6 +129,9 @@
+ 
+     // Register methods and functions
+     RegisterMethods(this);
++#ifdef CMANGOS_MOD_PLAYERBOTS_LUA
++    ModPlayerbotsLua::Register(this);
++#endif
+ 
+     // Register event ID lookup table
+     RegisterHookGlobals(L);

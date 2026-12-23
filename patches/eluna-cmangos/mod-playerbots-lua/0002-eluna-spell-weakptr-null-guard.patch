@@ -1,0 +1,20 @@
+--- a/src/game/Spells/Spell.cpp
++++ b/src/game/Spells/Spell.cpp
+@@ -8214,5 +8214,5 @@
+ 
+ MaNGOS::unique_weak_ptr<Spell> Spell::GetWeakPtr() const
+ {
+-    return m_spellEvent->GetSpellWeakPtr();
++    return m_spellEvent ? m_spellEvent->GetSpellWeakPtr() : MaNGOS::unique_weak_ptr<Spell>();
+ }
+--- a/src/game/LuaEngine/ElunaTemplate.cpp
++++ b/src/game/LuaEngine/ElunaTemplate.cpp
+@@ -48,7 +48,7 @@
+     return { obj->GetWeakPtr(), nullptr };
+ }
+ ElunaConstrainedObjectRef<Quest> GetWeakPtrFor(Quest const* obj) { return { obj->GetWeakPtr(), nullptr }; }
+-ElunaConstrainedObjectRef<Spell> GetWeakPtrFor(Spell const* obj) { return { obj->GetWeakPtr(), obj->GetCaster()->GetMap() }; }
++ElunaConstrainedObjectRef<Spell> GetWeakPtrFor(Spell const* obj) { Map* map = obj && obj->GetCaster() ? obj->GetCaster()->GetMap() : nullptr; return { obj ? obj->GetWeakPtr() : MaNGOS::unique_weak_ptr<Spell>(), map }; }
+ #if ELUNA_EXPANSION >= EXP_WOTLK
+ ElunaConstrainedObjectRef<Vehicle> GetWeakPtrFor(Vehicle const* obj)
+ {

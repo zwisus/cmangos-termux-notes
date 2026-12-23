@@ -40,6 +40,15 @@ if command -v termux-wake-lock >/dev/null 2>&1; then
 fi
 
 say "Starting MariaDB, realmd and mangosd..." | tee -a "$LOG"
+# PlayerBots (and the server's debug Lua) can write tens of thousands of
+# lines during startup. Do not assume the readiness marker is in the last
+# 500 lines: remember the log size and search bytes written by this attempt.
+status_before="$("$CTL" status 2>/dev/null 9>&- || true)"
+prev_mangos_pid="$(printf '%s\n' "$status_before" | sed -n 's/^mangosd_pid=//p' | head -n1)"
+log_size=0
+if [ -f "$RT/logs/mangosd.log" ]; then
+    log_size="$(wc -c < "$RT/logs/mangosd.log" 2>/dev/null || echo 0)"
+fi
 # Close the flock descriptor in the control script: it spawns mariadbd and
 # tmux sessions, which would otherwise inherit fd 9 and hold the launcher lock
 # forever (making later idempotent runs think a start is still in progress).
@@ -50,15 +59,26 @@ if [ "$rc" -ne 0 ]; then
     exit "$rc"
 fi
 
-# ctl.sh returns when PID files exist; wait briefly for the world to finish
-# initializing so opening Termux gives a ready server, not just a live PID.
+# ctl.sh returns when PID files exist; wait up to 5 minutes for the world to
+# finish initializing (first PlayerBots start builds large equipment caches).
 ready=0
-for _ in $(seq 1 45); do
+for _ in $(seq 1 300); do
     st="$("$CTL" status 2>/dev/null 9>&- || true)"
     if printf '%s\n' "$st" | grep -q '^mysql=active$' &&
        printf '%s\n' "$st" | grep -Eq '^realmd_pid=[0-9]+$' &&
        printf '%s\n' "$st" | grep -Eq '^mangosd_pid=[0-9]+$'; then
-        if tail -n 500 "$RT/logs/mangosd.log" 2>/dev/null | grep -q 'World initialized'; then
+        current_pid="$(printf '%s\n' "$st" | sed -n 's/^mangosd_pid=//p' | head -n1)"
+        current_size="$(wc -c < "$RT/logs/mangosd.log" 2>/dev/null || echo 0)"
+        search_from=$((log_size + 1))
+        if [ "$current_size" -lt "$log_size" ]; then search_from=1; fi
+        if tail -c +"$search_from" "$RT/logs/mangosd.log" 2>/dev/null | grep -q 'World initialized'; then
+            ready=1
+            break
+        fi
+        # Idempotent invocation: the same mangosd was already running before
+        # this script called ctl start. Its existing startup marker is valid.
+        if [ -n "$prev_mangos_pid" ] && [ "$prev_mangos_pid" = "$current_pid" ] &&
+           grep -q 'World initialized' "$RT/logs/mangosd.log" 2>/dev/null; then
             ready=1
             break
         fi
@@ -75,7 +95,7 @@ fi
 # Services may be alive but the log line did not appear within the timeout.
 # Report accurately instead of pretending the world is ready.
 st="$("$CTL" status 2>/dev/null 9>&- || true)"
-say "WARNING: services started but 'World initialized' was not confirmed within 45s." | tee -a "$LOG" >&2
+say "WARNING: services started but 'World initialized' was not confirmed within 300s." | tee -a "$LOG" >&2
 printf '%s\n' "$st" | tee -a "$LOG" >&2
 say "Inspect $RT/logs/mangosd-console.log and $LOG" | tee -a "$LOG" >&2
 exit 1

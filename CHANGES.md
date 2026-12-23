@@ -121,6 +121,7 @@
 - **最终状态：不随 Termux 启动。** 20:59 用户明确要求数据库和 mangos 服务器都不要自动启动，改用脚本手动启动。已从 `~/.bashrc` 移除此前加入的 `CMANGOS_GAME_AUTOSTART` 块；`.bashrc` 只保留原 sshd 自启。自动启动片段已从仓库删除；备份在 `~/.termux/bashrc.before-removing-game-autostart.bak`。
 - 使用 `flock -n` 防并发启动；修复了子进程继承 fd 9 导致锁不释放的问题（调用 `ctl.sh` / `termux-wake-lock` 时 `9>&-`）。日志在 `~/eluna-runtime/logs/start-cmangos.log`。
 - 移除自动启动后验证：模拟打开交互式 shell，`autostart.log` mtime 不变、没有 launcher 进程被拉起；手动脚本保留可用，锁持有者 0。
+- 启用 PlayerBots 后发现启动日志超过 500 行会把旧的 `tail -n 500 | grep World initialized` 埋掉，导致脚本误报 45s 超时；改为记录启动前日志字节偏移、只查本次新增（或已运行同 PID 的既有 marker），并把等待上限改为 300 秒。2026-12-24 在已运行的新 PlayerBots 服务上重跑脚本：立即输出 READY，退出码 0。
 - 归档：[`scripts/termux/start-cmangos.sh`](scripts/termux/start-cmangos.sh)；说明见 [`docs/11-termux-game-autostart.md`](docs/11-termux-game-autostart.md)。
 
 ## 12. SQL 补丁：普通背包容量 +6、可堆叠物品统一 200
@@ -130,3 +131,14 @@
 - `stackable > 1` 的 2319 行全部设为 200（包含原有 250/255 的 88 行降到 200）；`stackable=1` 的非堆叠物品不动。
 - 用 `custom_sql_patch_history` 做一次性标记；live 上连续执行两次验证幂等。应用前完整 `item_template` 备份在设备 `~/eluna-runtime/backups/bag-stack-sql-20261221_192441/item_template_before.sql.gz`。
 - 详见 [`docs/12-bag-capacity-and-stack-sql.md`](docs/12-bag-capacity-and-stack-sql.md)。
+
+## 13. PlayerBots、Eluna Lua API 桥与机器人管理器物品 50000
+
+- CMaNGOS `ef43bba` 上开启 `BUILD_PLAYERBOTS=ON`；CMake FetchContent 拉取 `cmangos/playerbots` commit `dd197baded11a517c3f56e81b24abd866f2c349c`。全量 1064 目标构建成功，生成 live `mangosd`。
+- 应用 PlayerBots 的上游 characters（6 文件）、world（3 文件）和 world/classic（5 文件）SQL；先停 mangosd/realmd 并完整备份 classicmangos/classiccharacters/classicrealmd 到 `~/eluna-runtime/backups/playerbots-enable-20261224_073246/`。
+- Termux 配置：Enabled=1、随机 bot=10、账号池=10、等级1–60、经典地图0,1、AhBot disabled。首次缓存构建约6分4秒，之后启动21秒；自动创建10个RNDBOT账号共90个离线bot角色，实际在线10个，RSS约1.1GB。日志见 `verification/playerbots/`。
+- 新模块 `modules/mod-playerbots-lua/`：C++ Eluna 桥在每个 Lua state 注册全局 `PlayerBots`，34 个函数覆盖状态/列表、`HandlePlayerbotCommand` 原生命令、玩家与随机 bot 的管理、复活/刷新/换装/随机化/传送/策略/移除/作弊/召唤/诊断、批量动作、运行时人口/活动率、远程命令与帮助；`PlayerBots.CHEAT` 为 BotCheatMask 常量。
+- 新物品 SQL `sql/mangos/z20261224_01_mangos_playerbot_manager_item.sql`：`item_template.entry=50000`（未占用），复制炉石 6948，名称 `机器人管理器`，displayid=15150（Gnomish Universal Remote），spellid_1=18282（已有 `Dummy Spell/假人法术`，无描述、无光环、不实际施放），description 空。Lua `ITEM_EVENT_ON_USE` 返回 false 并显示 `!bots` 菜单；SQL 幂等并已连续执行两次，GM 邮件送到角色 `大领主` 1 件（mail 1/item_instance 2087）。
+- 修复实机崩溃：PlayerBots `BotUseItemSpell::ForceSpellStart` 的 SpellEvent 没赋回 `Spell::m_spellEvent`，Eluna `OnSpellCast` 推送 spell userdata 时空指针 SIGSEGV。补丁 `0003-playerbots-item-spell-event.patch` 补赋值；`0002-eluna-spell-weakptr-null-guard.patch` 给 `Spell::GetWeakPtr` / `GetWeakPtrFor` 加空保护。重编增量7步、部署新二进制并启动成功。
+- `~/start-cmangos.sh` 就绪检测改为日志字节偏移/300秒上限，避免 PlayerBots 超长日志把 `World initialized` 挤出 tail-500 导致误报。手动脚本仍不随 Termux 自启；已在新服务上验证幂等运行 READY。
+- 详见 [`docs/13-playerbots-and-lua-manager.md`](docs/13-playerbots-and-lua-manager.md)、[`modules/mod-playerbots-lua/README.md`](modules/mod-playerbots-lua/README.md)、[`verification/playerbots/README.md`](verification/playerbots/README.md)。

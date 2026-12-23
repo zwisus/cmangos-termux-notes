@@ -1,0 +1,10 @@
+--- a/src/modules/PlayerBots/playerbot/strategy/actions/UseItemAction.cpp
++++ b/src/modules/PlayerBots/playerbot/strategy/actions/UseItemAction.cpp
+@@ -36,6 +36,7 @@
+ 
+     // create and add update event for this spell
+     SpellEvent* Event = new SpellEvent(this);
++    m_spellEvent = Event; // Eluna weak refs and normal SpellEvent tracking need this
+     truecaster->m_events.AddEvent(Event, truecaster->m_events.CalculateTime(1));
+ 
+     SpellCastResult result = PreCastCheck();
