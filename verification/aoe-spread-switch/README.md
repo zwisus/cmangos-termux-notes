@@ -129,3 +129,13 @@ run patch twice rc=0; npc_text 59111=1 row, locale=1 row, history=1
 
 - 已验证：live 配置读取目标50..50、实际在线50；三个 map state 加载新模块且总开关false；state 文件写入/恢复/持久化；默认状态；不重启/不踢真人；SQL 幂等与备份。
 - 未在 live 打开总开关制造真实伤害来回归扩散数值（避免在玩家在线时误伤），扩散逻辑保持原上游规则，只加早退门控；需要用户按需在管理器里开启后游戏内实测。
+
+发布前最后一次 live 玩家操作记录（玩家主动打开新页面，没有点击任何开启开关）：
+
+```text
+967225:[playerbots-manager] gossip hello player=大领主 item=50000
+968116:[playerbots-manager] gossip select player=大领主 action=16 code=
+968230:[playerbots-manager] gossip select player=大领主 action=16 code=
+```
+
+action 16 是新增的 AoE 攻击脚本开关页入口。两次进入均无异常，之后 state 仍是 `enabled=0, melee=1, spell=1, ranged=1`，在线仍50，说明主菜单新入口与 59111 标题在真实客户端可打开，且默认关闭未被验证流程改变。
