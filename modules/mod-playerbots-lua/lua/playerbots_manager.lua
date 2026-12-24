@@ -25,7 +25,7 @@ local ICON = {
 local HEADER = {
     MAIN = 59100, MY = 59101, RANDOM = 59102, BOT = 59103, ORDER = 59104,
     GLOBAL = 59105, CHEAT = 59106, DIAG = 59107, ADVANCED = 59108,
-    HELP = 59109, RESULT = 59110
+    HELP = 59109, RESULT = 59110, AOE = 59111
 }
 
 -- Small direct actions are < 100. Ranges never overlap:
@@ -36,6 +36,7 @@ local A = {
     DIAG = 7, ADVANCED = 8, HELP = 9, RESULT = 10,
     RANDOMIZE_SUB = 11, REMOVE_CONFIRM = 12, DELETE_CONFIRM = 13,
     REMOVE_DO = 14, DELETE_DO = 15,
+    AOE = 16, AOE_MASTER = 17, AOE_MELEE = 18, AOE_SPELL = 19, AOE_RANGED = 27,
     REVIVE = 20, REFRESH = 21, GEAR = 22, TELEPORT = 23, STRATEGY = 24, SUMMON = 25,
     RANDOM_FULL = 30, RANDOM_INSTA = 31, RANDOM_FIRST = 32,
     SCHED_TP_INPUT = 33, SCHED_STRAT_INPUT = 34,
@@ -94,6 +95,20 @@ local function stateFor(player)
         sessions[guid] = st
     end
     return st
+end
+
+local function getAoeSwitch()
+    local sw = rawget(_G, "AOEAttackSwitch")
+    if sw then return sw end
+    local path = "lua_scripts/combat/aoe_attack_switch.lua"
+    local f = io.open(path, "r")
+    if not f then return nil end
+    f:close()
+    local chunk = loadfile(path)
+    if not chunk then return nil end
+    local ok, mod = pcall(chunk)
+    if not ok then return nil end
+    return rawget(_G, "AOEAttackSwitch") or (type(mod) == "table" and mod or nil)
 end
 
 local function clip(text, limit)
@@ -227,6 +242,15 @@ local function showMain(player, item)
         addOption(player, ICON.TALK, "全局管理：人口 / 活动 / 全体动作 / 重载", A.GLOBAL)
     else
         addOption(player, ICON.TALK, "全局管理（需要 GM 等级 2）", A.GLOBAL)
+    end
+    local aoeSwitch = getAoeSwitch()
+    local aoeState = aoeSwitch and aoeSwitch.get() or nil
+    if aoeState then
+        local subOn = (aoeState.melee and 1 or 0) + (aoeState.spell and 1 or 0) + (aoeState.ranged and 1 or 0)
+        addOption(player, ICON.SWORD, string.format("AoE 攻击脚本：总开关 %s | 已启用分类 %d/3（点击管理）",
+            aoeState.enabled and "开" or "关（默认）", subOn), A.AOE)
+    else
+        addOption(player, ICON.SWORD, "AoE 攻击脚本：开关模块未加载", A.AOE)
     end
     addOption(player, ICON.DOT, "作弊 / 辅助开关", A.CHEAT)
     addOption(player, ICON.BOOK, "诊断：状态 / 位置 / 目标 / 策略 / 动作", A.DIAG)
@@ -444,6 +468,7 @@ local function showHelp(player, item)
     addOption(player, ICON.CHAT, "页面：列表支持上一页/下一页；各子页都有返回；物品可随时再次点击。", A.HELP)
     addOption(player, ICON.CHAT, "指令：常用 follow/stay/tank/heal/dps... 或自定义文字。", A.HELP)
     addOption(player, ICON.CHAT, "全局/创建/删除/原始命令需要 GM 等级 2+；作弊开关仅用于自己的测试机器人。", A.HELP)
+    addOption(player, ICON.SWORD, "AoE 攻击脚本：主菜单进入管理；默认关闭，可分别开关普通攻击/技能/远程；!aoe 可快捷切总开关。", A.HELP)
     addOption(player, ICON.BOOK, "Lua API：全局 PlayerBots 表，34 个管理函数与 PlayerBots.CHEAT 常量。", A.HELP)
     addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
     sendMenu(player, item, HEADER.HELP)
@@ -479,6 +504,34 @@ local function showDeleteConfirm(player, item)
     sendMenu(player, item, HEADER.BOT)
 end
 
+local function showAoeMenu(player, item)
+    local sw = getAoeSwitch()
+    if not sw then
+        notify(player, "AoE 攻击开关模块未安装：lua_scripts/combat/aoe_attack_switch.lua")
+        showMain(player, item)
+        return
+    end
+    local s = sw.get()
+    local function mark(v) return v and "开" or "关" end
+    local function effective(channel)
+        if not s.enabled then return "总开关关闭，不生效" end
+        return s[channel] and "生效中" or "该分类已关闭"
+    end
+    player:GossipClearMenu()
+    addOption(player, ICON.SWORD, string.format("总开关：%s（点击%s）",
+        s.enabled and "开" or "关（默认）", s.enabled and "关闭" or "开启"), A.AOE_MASTER)
+    addOption(player, ICON.SWORD, string.format("[%s] 普通攻击：近战白字扩散 — %s",
+        mark(s.melee), effective("melee")), A.AOE_MELEE)
+    addOption(player, ICON.SWORD, string.format("[%s] 技能：单体伤害技能/法术扩散 — %s",
+        mark(s.spell), effective("spell")), A.AOE_SPELL)
+    addOption(player, ICON.FLY, string.format("[%s] 远程：猎人自动射击 / 魔杖 / 投掷 — %s",
+        mark(s.ranged), effective("ranged")), A.AOE_RANGED)
+    addOption(player, ICON.DOT, "说明：三类都受总开关控制；总开关关闭时全部不扩散。", A.AOE)
+    addOption(player, ICON.BOOK, "开关持久化到 lua_scripts/combat/aoe_attack_switch.state", A.AOE)
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.AOE)
+end
+
 local function firstMessage(result, fallback)
     if type(result) == "table" and result[1] then return oneLine(result[1]) end
     if result ~= nil then return oneLine(result) end
@@ -511,6 +564,22 @@ local function handleSelect(player, item, action, code)
 
     if action == A.MAIN then showMain(player, item)
     elseif action == A.CLOSE then player:GossipComplete()
+    elseif action == A.AOE then showAoeMenu(player, item)
+    elseif action == A.AOE_MASTER or action == A.AOE_MELEE or action == A.AOE_SPELL or action == A.AOE_RANGED then
+        local sw = getAoeSwitch()
+        if not sw then notify(player, "AoE 攻击开关模块未加载"); showMain(player, item); return end
+        local before = sw.get()
+        local ok
+        if action == A.AOE_MASTER then
+            ok = sw.setEnabled(not before.enabled)
+            notify(player, ok and ("AoE 攻击总开关已" .. (before.enabled and "关闭" or "开启")) or "写入 AoE 开关失败")
+        else
+            local channel = action == A.AOE_MELEE and "melee" or (action == A.AOE_SPELL and "spell" or "ranged")
+            ok = sw.setChannel(channel, not before[channel])
+            local label = channel == "melee" and "普通攻击" or (channel == "spell" and "技能" or "远程")
+            notify(player, ok and ("AoE " .. label .. "扩散已" .. (before[channel] and "关闭" or "开启")) or "写入 AoE 开关失败")
+        end
+        showAoeMenu(player, item)
     elseif action == A.HELP then showHelp(player, item)
     elseif action == A.RESULT then showResult(player, item)
     elseif action == A.ADVANCED then showAdvanced(player, item)
@@ -751,6 +820,36 @@ end
 
 local function onChat(event, player, message, messageType, language)
     if not player or not message then return end
+    local aoeArg = message:match("^%s*![Aa][Oo][Ee]%s*(.-)%s*$")
+    if aoeArg ~= nil then
+        local sw = getAoeSwitch()
+        if not sw then
+            notify(player, "AoE 攻击开关模块未加载")
+            return false
+        end
+        local arg = string.lower(aoeArg)
+        local function stateText(s)
+            return string.format("总开关=%s 普通攻击=%s 技能=%s 远程=%s",
+                s.enabled and "开" or "关", s.melee and "开" or "关",
+                s.spell and "开" or "关", s.ranged and "开" or "关")
+        end
+        if arg == "" then
+            local before = sw.get()
+            local ok, after = sw.setEnabled(not before.enabled)
+            notify(player, ok and ("AoE 攻击总开关已" .. (after.enabled and "开启（分类开关生效）" or "关闭（全部停止扩散）")) or "写入 AoE 开关失败")
+        elseif arg == "on" then
+            local ok, after = sw.setEnabled(true)
+            notify(player, ok and ("AoE 攻击总开关已开启：" .. stateText(after)) or "写入 AoE 开关失败")
+        elseif arg == "off" then
+            local ok, after = sw.setEnabled(false)
+            notify(player, ok and ("AoE 攻击总开关已关闭：" .. stateText(after)) or "写入 AoE 开关失败")
+        elseif arg == "status" then
+            notify(player, stateText(sw.get()))
+        else
+            notify(player, "用法：!aoe（切换总开关） | !aoe on | !aoe off | !aoe status；分类开关在管理器窗口")
+        end
+        return false
+    end
     local matched = message:match("^%s*![Bb][Oo][Tt][Ss]%s*$") or message:match("^%s*![Pp][Bb]%s*$")
     if not matched then return end
     local item = player:GetItemByEntry(ITEM_ENTRY)
@@ -777,3 +876,11 @@ local boot = PlayerBots.GetStatus()
 local bootBots = PlayerBots.GetRandomBots() or {}
 print(string.format("[playerbots-manager] API boot check: enabled=%s random_online=%d bots_at_load=%d",
     tostring(boot and boot.enabled or false), tonumber(boot and boot.random_bots_online) or 0, #bootBots))
+local aoeBoot = getAoeSwitch()
+local aoeState = aoeBoot and aoeBoot.get() or nil
+if aoeState then
+    print(string.format("[playerbots-manager] AoE switch boot: master=%s melee=%s spell=%s ranged=%s",
+        tostring(aoeState.enabled), tostring(aoeState.melee), tostring(aoeState.spell), tostring(aoeState.ranged)))
+else
+    print("[playerbots-manager] AoE switch boot: module missing (all spread disabled)")
+end

@@ -36,11 +36,44 @@
 --
 
 local CFG = {
+    enabled           = false, -- default OFF; live switch is AOEAttackSwitch (also defaults OFF)
     range             = 40,    -- 扩散半径（码）
     delay             = 50,    -- 延迟补施放（毫秒）
     hostileCheckRange = 60,    -- 判定原目标是否敌对/可攻击的扫描半径
     debug             = false, -- 调试日志开关
 }
+
+local function getSwitch()
+    local sw = rawget(_G, "AOEAttackSwitch")
+    if sw then return sw end
+    local path = "lua_scripts/combat/aoe_attack_switch.lua"
+    local f = io.open(path, "r")
+    if not f then return nil end
+    f:close()
+    local chunk = loadfile(path)
+    if not chunk then return nil end
+    local ok, mod = pcall(chunk)
+    if not ok then return nil end
+    return rawget(_G, "AOEAttackSwitch") or (type(mod) == "table" and mod or nil)
+end
+
+local SWITCH = getSwitch()
+
+-- Ranged auto-attacks handled by this script use the separate "ranged" switch.
+-- All other spells in SPREAD_SPELLS (including Judgement) use "spell".
+local RANGED_SPREAD = {
+    [75] = true,   -- Auto Shot
+    [5019] = true, -- Shoot (wand)
+    [2764] = true, -- Throw
+}
+
+local function channelFor(spellId)
+    return RANGED_SPREAD[spellId] and "ranged" or "spell"
+end
+
+local function channelActive(spellId)
+    return SWITCH ~= nil and SWITCH.isChannelActive(channelFor(spellId)) == true
+end
 
 local JUDGEMENT_CAST = 20271
 
@@ -315,6 +348,10 @@ end
 
 --- 延迟回调：对 40 码内满足条件的其他敌对生物被动施放同一法术
 local function castOnOthers(player, spellId, originalGuid)
+    -- Re-check after the delay: a toggle-off during the 50 ms window cancels spread.
+    if not channelActive(spellId) then
+        return
+    end
     if not player or not player:IsInWorld() or not player:IsAlive() then
         return
     end
@@ -374,6 +411,9 @@ if EV_CAST then
         if skipCheck or not player or not spell then
             return
         end
+        if SWITCH == nil or not SWITCH.isEnabled() then
+            return
+        end
 
         local guid = player:GetGUIDLow()
         if busy[guid] then
@@ -400,6 +440,9 @@ if EV_CAST then
             elseif SPREAD_SPELLS[spellId] then
                 spreadSpellId = spellId
             else
+                return
+            end
+            if not channelActive(spreadSpellId) then
                 return
             end
 

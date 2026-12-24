@@ -149,3 +149,11 @@
 - 新增 `sql/mangos/z20261224_02_mangos_playerbot_manager_gossip_ui.sql`：在 `npc_text` 59100..59110 和 `locales_npc_text` loc4(zhCN) 写入中文窗口标题，应用前备份两表并验证幂等。live 执行 `.reload npc_text` + `.reload eluna` 热更新，无踢人/重启。
 - 对话窗口主菜单和子页：状态、我的/随机机器人列表（8/页翻页，点名字选中）、单机器人动作、随机重生子菜单、延迟输入、二次确认移除/删除、下指令（13快捷+自定义输入）、全局管理（人口±5/精确输入、活动±10/输入、全体动作、重载）、13 个 cheat 独立开关+ALL/NONE、诊断、添加/收回/按名字选择/创建/原始命令的弹窗输入、结果输出页、帮助/API。短提示只用居中 `SendNotification`，长结果在窗口内显示最多20行。
 - live 客户端实测日志：`gossip hello player=大领主 item=50000`，随后 `gossip select action=9/1/2001/2002/4`（帮助/主菜单/随机列表页/下指令），没有脚本错误，也没有聊天菜单输出。文档/模块说明/验证已同步为窗口版。
+
+### 13.2 随机机器人提升到50 + AoE 攻击脚本总开关（默认关闭）
+
+- 用户要求在10个随机 bot 稳定基础上“加到50个”。live `aiplayerbot.conf` 的 `MinRandomBots`/`MaxRandomBots` 改为50（保留账号池10、地图0,1、等级1–60）；先备份旧配置，再用临时脚本在 world thread `PlayerBots.ReloadConfig()` 热读，未重启/未踢人。运行时 `target=50..50 max_allowed=50`。上游异步登录短暂多出1个（51），已用 `RandomCommand("logout Grusotre")` 下线该额外随机 bot（不删角色）；之后稳定在线50个 RNDBOT + 1 真人，`ctl.sh status players=51`，`bot_count=50`。RSS约0.52GB、available约7.6GB，未见错误。仓库 `configs/aiplayerbot.termux.overrides.conf` 同步50。
+- 用户要求“我的aoe攻击脚本加个开关，默认关闭，包含普通攻击，技能，远程”。新增 `modules/mod-combat-spread/lua/combat/aoe_attack_switch.lua`（安装为 `bin/lua_scripts/combat/aoe_attack_switch.lua`）：模块 `_G.AOEAttackSwitch`，总开关 `enabled` **默认 false**，分类 `melee`/`spell`/`ranged` 默认 true 但都受总开关约束。状态文件 `combat/aoe_attack_switch.state` 是唯一跨 Eluna map states 的持久化来源，`os.time` 缓存每秒重读、临时文件+`os.rename`写入；缺文件/缺字段回退总开关false。
+- `melee_spread.lua`（普通攻击/近战白字）和 `spell_spread.lua`（技能/法术）均在事件入口和延迟50ms回调检查开关；`spell_spread` 把远程自动攻击 75/5019/2764 分到 `ranged`，其他技能走 `spell`。`CFG.enabled=false`也写明默认。关闭时直接 return。无需重编译。
+- 可操作入口：① 管理器窗口主菜单新增“AoE 攻击脚本：总开关 关（默认）| 已启用分类 3/3（点击管理）”，子页可分别切换总开关、普通攻击、技能、远程并显示是否生效；② 聊天 `!aoe`（切总开关）、`!aoe on|off|status`（只回一条居中提示）；③ 直接编辑 state 文件。仓库样本 `configs/aoe_attack_switch.state`：`enabled=0, melee=1, spell=1, ranged=1`。
+- 新 SQL `sql/mangos/z20261224_03_mangos_aoe_spread_gossip_header.sql`：`npc_text`/`locales_npc_text` 59111 标题，备份两表再应用，连续执行两次仍1行、history1。live 热 `.reload npc_text` + `.reload eluna`；三张地图 boot 日志均 `AoE switch boot: master=false melee=true spell=true ranged=true`。live 写入自检只切换分类 melee 0→1，总开关始终false，最终文件恢复默认，无扩散启用。源码模块与 notes 仓库已同步。详见 docs13、`modules/mod-combat-spread/README.md`、`verification/aoe-spread-switch/README.md`。

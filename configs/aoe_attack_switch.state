@@ -1,0 +1,5 @@
+# AoE attack spread switch (default enabled=0/off)
+enabled=0
+melee=1
+spell=1
+ranged=1

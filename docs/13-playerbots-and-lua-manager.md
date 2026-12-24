@@ -5,7 +5,7 @@
 ## 结果速览
 
 - `BUILD_PLAYERBOTS=ON` 编译成功；CMaNGOS commit `ef43bba`，PlayerBots 由 CMake FetchContent 从 `cmangos/playerbots` 拉取，commit `dd197baded11a517c3f56e81b24abd866f2c349c`。
-- 已执行上游 PlayerBots 的 characters / world / classic SQL，配置 Termux 友好参数，实机 **10 个随机机器人上线**。
+- 已执行上游 PlayerBots 的 characters / world / classic SQL，配置 Termux 友好参数；初始实机 **10 个随机机器人上线**稳定后，按用户要求把配置与运行时目标改为 **50**，当前实际在线 **50 个随机机器人**（2026-12-24 13:25 左右确认）。
 - 新模块：[`modules/mod-playerbots-lua`](../modules/mod-playerbots-lua/README.md)。Lua 全局表 `PlayerBots` 有 34 个函数 + `PlayerBots.CHEAT` 位常量；每个 Eluna state 自动注册。
 - 新物品：`item_template.entry=50000`，名称 `机器人管理器`，复制自炉石 6948；图标显示 ID `15150`（Gnomish Universal Remote），使用已有无描述/无光环的 **Dummy Spell 18282（假人法术）**，`description` 空。
 - 用物品触发 Eluna **Item Gossip**（`RegisterItemGossipEvent(50000, GOSSIP_EVENT_ON_HELLO/SELECT)`）：HELLO 返回 `false` 取消 18282 施法，并通过 `GossipMenuAddItem`/`GossipSendMenu(header,item)` 打开真正的游戏内对话窗口，不再是聊天栏文本菜单。已通过控制台 GM 邮件把 1 个物品寄给角色 `大领主`（mail id 1，item instance 2087）。
@@ -56,8 +56,8 @@ AiPlayerbot.RandomBotAutologin = 1
 AiPlayerbot.PartyBotOnly = 0
 AiPlayerbot.RandomBotLoginAtStartup = 1
 AiPlayerbot.RandomBotAutoCreate = 1
-AiPlayerbot.MinRandomBots = 10
-AiPlayerbot.MaxRandomBots = 10
+AiPlayerbot.MinRandomBots = 50
+AiPlayerbot.MaxRandomBots = 50
 AiPlayerbot.RandomBotMinLevel = 1
 AiPlayerbot.RandomBotMaxLevel = 60
 AiPlayerbot.RandomBotAccountCount = 10
@@ -66,7 +66,7 @@ AiPlayerbot.RandomBotArenaTeamCount = 0
 AiPlayerbot.RandomBotMaps = 0,1
 ```
 
-`RandomBotMaps` 必须只留经典两张大陆图，否则上游模板的 530/571 会是无地图数据的 TBC/WotLK ID。`AhBot.Enabled=0`，AuctionHouseBot seller/buyer 均 0，不启用拍卖机器人。默认配置是 1000 bots / 200 accounts，对 Termux 太重，所以首次只开 10；可在对话窗口“全局管理 → 目标人口”运行时小步加，或改配置后重启。
+`RandomBotMaps` 必须只留经典两张大陆图，否则上游模板的 530/571 会是无地图数据的 TBC/WotLK ID。`AhBot.Enabled=0`，AuctionHouseBot seller/buyer 均 0，不启用拍卖机器人。默认配置是 1000 bots / 200 accounts，对 Termux 太重，所以首次只开 10 验证；稳定后已按用户要求改为 50。可在对话窗口“全局管理 → 目标人口”运行时小步调整，或改配置并重载。
 
 ### 首次启动与实际数据
 
@@ -152,7 +152,7 @@ SpellEvent::Execute -> Player::Update -> Map::Update -> MapUpdater
 ```text
 bin/mangosd                                新 PlayerBots + Lua bridge 二进制（旧版备份在 playerbots-enable-20261224_073246/mangosd.before-playerbots）
 bin/lua_scripts/playerbots_manager.lua     管理器脚本
-etc/aiplayerbot.conf                        10 bots 配置
+etc/aiplayerbot.conf                        当前 50 bots 配置（首次验证时为 10）
 etc/aiplayerbot.conf.dist / ahbot.conf.dist 上游模板
 etc/ahbot.conf                              AhBot disabled
 ```
@@ -167,3 +167,24 @@ etc/ahbot.conf                              AhBot disabled
 - `configs/aiplayerbot.termux.overrides.conf`：Termux 适配配置。
 - `scripts/termux/start-cmangos.sh`：并修好的手动启动脚本。
 - `verification/playerbots/README.md`：构建、SQL、启动、API、崩溃修复和运行数据记录。
+
+## 后续更新 1：50 个随机机器人（2026-12-24）
+
+- 用户要求在10个稳定基线上“加到50个”。live `etc/aiplayerbot.conf` 的 `AiPlayerbot.MinRandomBots` 与 `AiPlayerbot.MaxRandomBots` 都改为 `50`，保留 `RandomBotAccountCount=10`（已有10个 RNDBOT 账号、90个角色，容量足够）与 `RandomBotMaps=0,1`；备份旧配置到 `~/eluna-runtime/backups/aiplayerbot.conf.before-50-*`。同步更新仓库 `configs/aiplayerbot.termux.overrides.conf`。
+- 未重启或踢人：临时脚本在 world thread 调用 `PlayerBots.ReloadConfig()` 热读新配置。运行时自检打印 `runtime target=50..50 max_allowed=50`。上游登录逻辑短暂多登了1个（实际51）；用 `PlayerBots.RandomCommand("logout Grusotre")` 移除该额外随机 bot（只下线不删角色），之后稳定为目标值：数据库 `characters.online=1` 的 RNDBOT 角色 **50**、真实玩家1、`ctl.sh status` 的 `players=51`、`ai_playerbot_random_bots.event='bot_count' value=50`。
+- 50 bots 运行观察：mangosd RSS 约 0.52 GB，设备 15.5 GB 总内存仍有约 7.6 GB available，CPU平均约9.5%，未见脚本错误/OOM。临时验证脚本已全部从 live 删除，Eluna 回到原24个脚本（新增开关模块后，从23增为24）。
+
+## 后续更新 2：AoE 攻击脚本统一开关，默认关闭（2026-12-24）
+
+- 用户要求“我的aoe攻击脚本加个开关，默认关闭，包含普通攻击、技能、远程”。覆盖现有两个扩散脚本，不重编译、未重启：
+  - `combat/melee_spread.lua` = 普通攻击（近战白字普攻，走 `SMSG_ATTACKERSTATEUPDATE` 出站包钩子）。
+  - `combat/spell_spread.lua` = 技能/法术（单体伤害技能、审判等）以及远程自动攻击（75 猎人自动射击、5019 魔杖射击、2764 投掷）。远程归类为独立通道 `ranged`，其余为 `spell`。
+  - 新增 `combat/aoe_attack_switch.lua`：`_G.AOEAttackSwitch` 模块，统一总开关 `enabled`（默认 **false/关**）和三个分类 `melee`/`spell`/`ranged`（默认 true，但总开关关时都不生效）。Eluna 每张地图是独立 Lua state，因此状态写入 `combat/aoe_attack_switch.state` 小文件，各 state 用 `os.time()` 每秒最多读一次；文件不存在/缺字段时总开关回退为false。写入用临时文件 + `os.rename` 原子替换。
+  - 两个攻击脚本在事件入口与延迟50ms回调都检查对应分类；关闭时直接 return，不执行扩散。`CFG.enabled=false` 也写明默认值。
+- 初始/最终 live state：`enabled=0`、`melee=1`、`spell=1`、`ranged=1`。`.reload eluna` 三张地图的 boot 日志均 `AoE switch boot: master=false melee=true spell=true ranged=true`；live 自检只切换了 `melee` 0→1（总开关全程 false），文件写入/恢复返回true、最终文件恢复默认，没有在验证中启用伤害扩散。
+- 操作入口：
+  1. 管理器对话窗口主菜单新增“AoE 攻击脚本：总开关 关（默认）| 已启用分类 3/3（点击管理）”；子页可分别点击总开关、普通攻击、技能、远程，显示每项开/关/是否实际生效。
+  2. 聊天快捷命令只回一条居中提示：`!aoe` 切换总开关；`!aoe on` / `!aoe off` / `!aoe status`。分类独立开关在窗口里。
+  3. 直接编辑 state 文件 0/1（样本 `configs/aoe_attack_switch.state`）。
+- 新 SQL `z20261224_03_mangos_aoe_spread_gossip_header.sql` 仅新增 `npc_text`/`locales_npc_text` 59111 的窗口标题；两表插入前备份到 `~/eluna-runtime/backups/aoe-spread-switch-20261224_132309/npc_text_before.sql.gz`（563,694 bytes，SHA-256 `947d5bc34eb3d6e67a620a9888a5502dcb404b22115feba45bd4619d4de4e5ca`），连续执行两次仍1条 history、1行标题。
+- live 新文件 SHA-256：`aoe_attack_switch.lua` `117b151825b14e7a14509b9262f18a76a03fcdf0f20d3cc3bbad4c75948b4d02`；`melee_spread.lua` `e13fe4f3cca14b9e4e36d0673fb913200715fddeee6e2bc34adc5c51c104f10c`；`spell_spread.lua` `5651722267b61811a0d9426fd5f019617c8a53868f5ac9e46b5a709b8293039b`；`playerbots_manager.lua` `f7195fa90cdbeda827370c35fcddfd4610290677b1575fef318b7d2a72fc68ad`。详见 `modules/mod-combat-spread/README.md`、`verification/aoe-spread-switch/README.md`。

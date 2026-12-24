@@ -87,3 +87,5 @@ Server uptime: 57 Second(s).
 ## 服务端 Lua / combat mod / RealHP / DBC SFTP
 
 [`server-mods/README.md`](server-mods/README.md) 记录本轮实际部署：17 个普通 Lua + 2 个 combat Lua 安装、Paladin SQL 依赖应用、live `mangosd` 替换为含 AoE + combat-spread + speed 容差的新二进制并重启、Eluna 加载 22 个脚本无报错、RealHP 的 `Visibility.FogOfWar.Health=2`、DBC 编辑器 SFTP 测试/拉取/隔离上传。详细过程见 [`docs/08-server-lua-and-realhp.md`](../docs/08-server-lua-and-realhp.md)、[`docs/09-combat-spread-mod.md`](../docs/09-combat-spread-mod.md)、[`docs/10-dbc-sftp-tool.md`](../docs/10-dbc-sftp-tool.md)。
+
+[`aoe-spread-switch/README.md`](aoe-spread-switch/README.md) 记录 2026-12-24 的后续更新：PlayerBots 从10升到50（运行时目标50..50、实际在线50）以及普通攻击/技能/远程 AoE 扩散统一开关默认关闭的部署、SQL 备份、自检日志与文件哈希。

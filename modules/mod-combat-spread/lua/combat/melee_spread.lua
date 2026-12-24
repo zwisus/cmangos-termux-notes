@@ -24,10 +24,30 @@
 --
 
 local CFG = {
+    enabled = false, -- default OFF; live runtime switch is AOEAttackSwitch/melee (also defaults OFF)
     range = 40,    -- 扩散半径（码）
     delay = 50,    -- 延迟补伤害（毫秒）
     debug = false, -- 调试日志开关
 }
+
+local function getSwitch()
+    local sw = rawget(_G, "AOEAttackSwitch")
+    if sw then return sw end
+    local path = "lua_scripts/combat/aoe_attack_switch.lua"
+    local f = io.open(path, "r")
+    if not f then return nil end
+    f:close()
+    local chunk = loadfile(path)
+    if not chunk then return nil end
+    local ok, mod = pcall(chunk)
+    if not ok then return nil end
+    return rawget(_G, "AOEAttackSwitch") or (type(mod) == "table" and mod or nil)
+end
+
+local SWITCH = getSwitch()
+local function meleeActive()
+    return SWITCH ~= nil and SWITCH.isChannelActive("melee") == true
+end
 
 local OPCODE_SMSG_ATTACKERSTATEUPDATE = 0x14A  -- 330
 local HIGHGUID_UNIT = 0xF130                   -- 生物 GUID 高位
@@ -93,6 +113,10 @@ local function parseAttackState(packet)
 end
 
 local function castOnOthers(player, damage, originalGuid)
+    -- Re-check after the delay: a toggle-off during the 50 ms window cancels spread.
+    if not meleeActive() then
+        return
+    end
     if not player:IsInWorld() or not player:IsAlive() then
         return
     end
@@ -151,7 +175,7 @@ RegisterPacketEvent(OPCODE_SMSG_ATTACKERSTATEUPDATE, EV_SEND, function(event, pa
 
     local ok, err = pcall(function()
         local guid = player:GetGUIDLow()
-        if busy[guid] then
+        if busy[guid] or not meleeActive() then
             return
         end
 
