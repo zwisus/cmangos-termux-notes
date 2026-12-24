@@ -33,7 +33,7 @@ AiPlayerbot.RandomBotMaps = 0,1
 [aoe-selftest] runtime target=50..50 max_allowed=50 random_online=51
 ```
 
-上游登录逻辑短暂多登1个。临时脚本调用 `RandomCommand("logout Grusotre")`（只下线，不删角色）：
+上游异步登录队列会超过目标。首次临时脚本调用 `RandomCommand("logout Grusotre")`（只下线，不删角色）从51降到50：
 
 ```text
 [pb-trim] before online=51
@@ -41,7 +41,23 @@ AiPlayerbot.RandomBotMaps = 0,1
 online_bots 50
 ```
 
-稳定检查：
+但没过多久登录队列继续把其他 RNDBOT 角色补到59，运行时读取 `random_online=59` 而 `target=50..50 max_allowed=50`。等队列不再增长后，第二个一次性脚本把 `GetRandomBots()` 列表中超出的9个逐个 `logout`（同一个 `RandomCommand`，仍只下线不删角色）：
+
+```text
+[pb-trim2] before online=59
+[pb-trim2] logout Nesterra -> logout: Nesterra - ok
+[pb-trim2] logout Itklu -> logout: Itklu - ok
+[pb-trim2] logout Kuluwa -> logout: Kuluwa - ok
+[pb-trim2] logout Clata -> logout: Clata - ok
+[pb-trim2] logout Sabineria -> logout: Sabineria - ok
+[pb-trim2] logout Nilaedya -> logout: Nilaedya - ok
+[pb-trim2] logout Ragnugs -> logout: Ragnugs - ok
+[pb-trim2] logout Munjusan -> logout: Munjusan - ok
+[pb-trim2] logout Bielah -> logout: Bielah - ok
+online_bots 50
+```
+
+再静置30秒仍为 `online_bots 50`。删除 `zz_trim_bots_to_50.lua`/marker 后 `.reload eluna` 最终加载24个脚本、三 state `master=false`，检查：
 
 ```text
 online_bots 50
@@ -50,7 +66,7 @@ ctl.sh status: players=51（50 bots + 1 真人）chars=91
 mangosd RSS ≈ 0.52 GB, available ≈ 7.6 GB / 15.5 GB, CPU avg ≈ 9.5%
 ```
 
-`ai_playerbot_random_bots` 的 `owner=0,event='bot_count'` 值为50；`characters WHERE online=1` 的 RNDBOT 角色50、真人1。临时 `zz_*.lua` 脚本和 marker 都已删除，最终 Eluna 加载24个脚本（原23 + 新增开关模块）。
+`ai_playerbot_random_bots` 的 `owner=0,event='bot_count'` 值为50；`characters WHERE online=1` 的 RNDBOT 角色50、真人1。上游没有按超额主动踢 bot 的逻辑，所以用 `logout` 修剪；上游登录队列在配置/重启后会短暂超登，本次是通过等待队列稳定后再修剪到50，并验证不再回涨。临时 `zz_*.lua` 脚本和 marker 都已删除，最终 Eluna 加载24个脚本（原23 + 新增开关模块）。
 
 ## 2. AoE 攻击开关：默认关闭、三类可独立控制
 

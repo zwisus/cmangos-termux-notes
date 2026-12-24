@@ -171,7 +171,7 @@ etc/ahbot.conf                              AhBot disabled
 ## 后续更新 1：50 个随机机器人（2026-12-24）
 
 - 用户要求在10个稳定基线上“加到50个”。live `etc/aiplayerbot.conf` 的 `AiPlayerbot.MinRandomBots` 与 `AiPlayerbot.MaxRandomBots` 都改为 `50`，保留 `RandomBotAccountCount=10`（已有10个 RNDBOT 账号、90个角色，容量足够）与 `RandomBotMaps=0,1`；备份旧配置到 `~/eluna-runtime/backups/aiplayerbot.conf.before-50-*`。同步更新仓库 `configs/aiplayerbot.termux.overrides.conf`。
-- 未重启或踢人：临时脚本在 world thread 调用 `PlayerBots.ReloadConfig()` 热读新配置。运行时自检打印 `runtime target=50..50 max_allowed=50`。上游登录逻辑短暂多登了1个（实际51）；用 `PlayerBots.RandomCommand("logout Grusotre")` 移除该额外随机 bot（只下线不删角色），之后稳定为目标值：数据库 `characters.online=1` 的 RNDBOT 角色 **50**、真实玩家1、`ctl.sh status` 的 `players=51`、`ai_playerbot_random_bots.event='bot_count' value=50`。
+- 未重启或踢人：临时脚本在 world thread 调用 `PlayerBots.ReloadConfig()` 热读新配置。运行时自检打印 `runtime target=50..50 max_allowed=50`。上游异步登录会超过目标：先多登1个（51），用 `PlayerBots.RandomCommand("logout Grusotre")` 移除（只下线不删角色）；之后登录队列继续补到59。等队列稳定后一次性下线9个超额随机 bot（脚本逐个 `logout`，都是只下线），回落到目标。再观察30秒、删除临时脚本并 `.reload eluna` 后仍为：数据库 `characters.online=1` 的 RNDBOT 角色 **50**、真实玩家1、`ctl.sh status` 的 `players=51`、`ai_playerbot_random_bots.event='bot_count' value=50`。后续若重启上游仍可能短暂超登，必要时用同一 `logout` 方法修剪，不要删角色。
 - 50 bots 运行观察：mangosd RSS 约 0.52 GB，设备 15.5 GB 总内存仍有约 7.6 GB available，CPU平均约9.5%，未见脚本错误/OOM。临时验证脚本已全部从 live 删除，Eluna 回到原24个脚本（新增开关模块后，从23增为24）。
 
 ## 后续更新 2：AoE 攻击脚本统一开关，默认关闭（2026-12-24）
