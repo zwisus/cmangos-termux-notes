@@ -24,7 +24,7 @@
 | DBC 编辑器 SFTP（本次） | `F:\wowtools\dbc` 新增 Termux SFTP：远程 DBC 目录、拉取全部 157 个 `.dbc`、测试连接、保存后上传带 `.bak` 与原子改名；公开脱敏源码在 `tools/spell-dbc-editor/`，真实配置和缓存未上传。 |
 | Termux 手动一键启动 | 家目录 `~/start-cmangos.sh`：由用户手动执行，一次启动 MariaDB + realmd + mangosd 并等 `World initialized`，flock 防重复。**不会随 Termux 启动**：`.bashrc` 自动启动已按要求移除，只保留 sshd 自启。 |
 | 背包容量/堆叠 SQL（新增） | 普通背包 `ContainerSlots +6`（83 个，4–30→10–36；排除箭袋/弹药/灵魂/草药/附魔包）；所有 `stackable>1` 改 200（2319 行）。已应用到 live DB 并验证重复执行幂等；详见 `docs/12-bag-capacity-and-stack-sql.md`。 |
-| PlayerBots + Lua 管理器（新增） | 源码启用 PlayerBots，Termux 低负载配置 10 个随机 bot 已上线；独立 `mod-playerbots-lua` 把 34 个管理函数和作弊位常量注册到 Lua 全局 `PlayerBots`；物品 `50000 机器人管理器`（炉石复制、换图标、无描述 Dummy Spell 18282）用 `!bots` 提供列表/选择/指令/装备/随机化/传送/复活/全局管理/作弊/诊断等菜单。另修了 bot 物品施法触发 Eluna SIGSEGV 和超长启动日志导致脚本误报超时。详见 `docs/13-playerbots-and-lua-manager.md`。 |
+| PlayerBots + Lua 管理器（新增） | 源码启用 PlayerBots，Termux 低负载配置 10 个随机 bot 已上线；独立 `mod-playerbots-lua` 把 34 个管理函数和作弊位常量注册到 Lua 全局 `PlayerBots`；物品 `50000 机器人管理器`（炉石复制、换图标、无描述 Dummy Spell 18282）通过 **原生 Item Gossip 对话窗口** 提供可点击多级菜单（列表翻页/选择、动作、指令、全局、13 个作弊开关、诊断、弹窗输入、结果页），点击物品不再往聊天栏刷一大堆文本。另修了 bot 物品施法触发 Eluna SIGSEGV 和超长启动日志导致脚本误报超时。详见 `docs/13-playerbots-and-lua-manager.md`。 |
 
 ## 目录
 

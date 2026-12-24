@@ -8,7 +8,7 @@
 - 已执行上游 PlayerBots 的 characters / world / classic SQL，配置 Termux 友好参数，实机 **10 个随机机器人上线**。
 - 新模块：[`modules/mod-playerbots-lua`](../modules/mod-playerbots-lua/README.md)。Lua 全局表 `PlayerBots` 有 34 个函数 + `PlayerBots.CHEAT` 位常量；每个 Eluna state 自动注册。
 - 新物品：`item_template.entry=50000`，名称 `机器人管理器`，复制自炉石 6948；图标显示 ID `15150`（Gnomish Universal Remote），使用已有无描述/无光环的 **Dummy Spell 18282（假人法术）**，`description` 空。
-- 用物品触发 Eluna `ITEM_EVENT_ON_USE`：取消 18282 施法并打开 `!bots` 聊天管理器；输入 `!bots` / `!pb` 再次打开。已通过控制台 GM 邮件把 1 个物品寄给角色 `大领主`（mail id 1，item instance 2087）。
+- 用物品触发 Eluna **Item Gossip**（`RegisterItemGossipEvent(50000, GOSSIP_EVENT_ON_HELLO/SELECT)`）：HELLO 返回 `false` 取消 18282 施法，并通过 `GossipMenuAddItem`/`GossipSendMenu(header,item)` 打开真正的游戏内对话窗口，不再是聊天栏文本菜单。已通过控制台 GM 邮件把 1 个物品寄给角色 `大领主`（mail id 1，item instance 2087）。
 - 旧版 `mangosd` 已在启用前备份；旧数据库完整备份见下。
 
 ## 启用 PlayerBots
@@ -66,7 +66,7 @@ AiPlayerbot.RandomBotArenaTeamCount = 0
 AiPlayerbot.RandomBotMaps = 0,1
 ```
 
-`RandomBotMaps` 必须只留经典两张大陆图，否则上游模板的 530/571 会是无地图数据的 TBC/WotLK ID。`AhBot.Enabled=0`，AuctionHouseBot seller/buyer 均 0，不启用拍卖机器人。默认配置是 1000 bots / 200 accounts，对 Termux 太重，所以首次只开 10；可在 `!bots population` 运行时小步加，或改配置后重启。
+`RandomBotMaps` 必须只留经典两张大陆图，否则上游模板的 530/571 会是无地图数据的 TBC/WotLK ID。`AhBot.Enabled=0`，AuctionHouseBot seller/buyer 均 0，不启用拍卖机器人。默认配置是 1000 bots / 200 accounts，对 Termux 太重，所以首次只开 10；可在对话窗口“全局管理 → 目标人口”运行时小步加，或改配置后重启。
 
 ### 首次启动与实际数据
 
@@ -80,18 +80,17 @@ AiPlayerbot.RandomBotMaps = 0,1
 路径：[`modules/mod-playerbots-lua`](../modules/mod-playerbots-lua/README.md)。组成部分：
 
 1. `src/mod-playerbots-lua.cpp`：`ModPlayerbotsLua::Register(Eluna*)` 在每个 Eluna state 创建全局 `PlayerBots` 表；调用 PlayerbotMgr / RandomPlayerbotMgr 公开方法、保留客户端权限检查；跨地图动作排队到 `sWorld.GetMessager()`。
-2. `lua/playerbots_manager.lua`：只使用 `PlayerBots` API 的物品 50000 菜单，以及 `!bots`/`!pb` 聊天事件。
+2. `lua/playerbots_manager.lua`：只使用 `PlayerBots` API 的物品 50000 **对话窗口**菜单（v2.0-gossip）：`RegisterItemGossipEvent` HELLO/SELECT 处理多级 gossip 页面；`!bots`/`!pb` 仅重新打开同一窗口，不输出文本菜单，点击物品/按钮不向聊天栏刷信息。
 3. 核心扩展点补丁 [`patches/eluna-cmangos/mod-playerbots-lua/0001-eluna-register-playerbots-table.patch`](../patches/eluna-cmangos/mod-playerbots-lua/0001-eluna-register-playerbots-table.patch)：`Eluna::OpenLua()` 中 `RegisterMethods(this)` 后调用模块注册函数；`#ifdef CMANGOS_MOD_PLAYERBOTS_LUA` 保护。
 
 核心钩子后的实机 reload 日志（每个活跃 map state 都输出一次）：
 
 ```text
-[playerbots-manager] loaded, item=50000 api=1.0.0 prefix=!bots (also !pb)
-[playerbots-manager] API boot check: enabled=true random_online=10 target=10..10 activity=50% bots_at_load=10 help=51 random_help=21
-[playerbots-manager] API bot check: name=Avataria info_ok=true player_ok=true cheat=0 diag_state=non-combat
+[playerbots-manager] loaded gossip-window ui=2.0-gossip api=1.0.0 item=50000 (npc_text=59100..59110)
+[playerbots-manager] API boot check: enabled=true random_online=10 bots_at_load=10
 ```
 
-证明 `GetStatus/GetRandomBots/GetHelp/GetRandomHelp/GetBotInfo/GetBot/GetBotCheat/GetBotDiagnostics` 在 live 上可用，Lua 事件注册无报错；reload 日志为 `Loaded and precompiled 23 scripts in 9 ms`，无 syntax error。所有 API 和经理菜单选项见模块 README。
+交互验证：live 玩家实际点击物品后，服务端日志出现 `gossip hello player=大领主 item=50000`，随后实际点击浏览器帮助/主菜单/随机列表页/下指令等选项的 `gossip select` action 9、1、2001、2002、4，全程无 `gossip select error`，聊天栏不再出现菜单文字。玩家窗口显示中文标题/选项；这同时验证了 `RegisterItemGossipEvent`、`GossipMenuAddItem`、`GossipSendMenu` 和自定义 `npc_text` 标题在 live 客户端协议上工作。所有 API 和窗口选项见模块 README。
 
 ## 机器人管理器物品
 
@@ -111,9 +110,18 @@ spellid_1=18282 spelltrigger_1=0 spellcooldown_1=-1 spellcategory_1=0 spellcateg
 description=''
 ```
 
-`spell_template.Id=18282` 已有英文 `Dummy Spell` / 中文 `假人法术`，`Effect1=3, Effect2=Effect3=0, CastingTimeIndex=1, ManaCost=0`。客户端 Spell.dbc 里没有 Description/ToolTip 文本（查 1.12 客户端 DBC），不是改炉石技能 8690，因此不会传送。`ITEM_EVENT_ON_USE` 返回 false 后该 dummy 不实际施放。
+`spell_template.Id=18282` 已有英文 `Dummy Spell` / 中文 `假人法术`，`Effect1=3, Effect2=Effect3=0, CastingTimeIndex=1, ManaCost=0`。客户端 Spell.dbc 里没有 Description/ToolTip 文本（查 1.12 客户端 DBC），不是改炉石技能 8690，因此不会传送。最终版的 `RegisterItemGossipEvent` HELLO 处理返回 false，Eluna 的 `OnUse` 因而取消该 dummy 施法并打开对话窗口。
 
 物品 SQL 连续执行两次验证幂等：仍 1 行、`custom_sql_patch_history` 1 条，字段未重复/未漂移。用服务器控制台 `.send items 大领主 "PlayerBots Manager" "Use this to manage PlayerBots. Type !bots for help." 50000:1` 寄出 1 个；`mail.id=1` 给角色 guid 2，`mail_items.item_template=50000`，`item_instance.guid=2087 itemEntry=50000 count=1`。角色可在邮箱领取。
+
+## 对话窗口改造（v2.0-gossip，2026-12-24 下午）
+
+第一版把菜单打印到聊天栏，不符合“机器人管理器是对话窗口”的预期。现改为原生 Item Gossip 对话：
+
+- 新 SQL [`z20261224_02_mangos_playerbot_manager_gossip_ui.sql`](../sql/mangos/z20261224_02_mangos_playerbot_manager_gossip_ui.sql)：`npc_text` IDs `59100..59110` + `locales_npc_text` zhCN `loc4` 标题；应用前确认两表无冲突并备份两张表到 `~/eluna-runtime/backups/playerbot-manager-gossip-ui-20261224_130311/npc_text_before.sql.gz`（562,664 bytes，SHA-256 `c1c6181abf972476b91788a547fc258577dd191ea39d30998846837407489eab`）。两张表是 MyISAM；SQL 连续执行两次仍各 11 行、history 1 条。
+- live `.reload npc_text` + `.reload eluna`，无需重启、未踢在线玩家。新脚本不再注册 `ITEM_EVENT_ON_USE`/`RegisterItemEvent` 菜单，改用 `RegisterItemGossipEvent`（GOSSIP_EVENT_ON_HELLO/SELECT），`GossipSendMenu(npc_text_id,item)` 用物品 guid 作来源。点击物品时 Eluna `OnItemGossip` 在 `OnUse` 内返回 false 阻止 18282 施放，并发送 `SMSG_GOSSIP_MESSAGE`。
+- 主菜单 → 我的/随机列表（8/页、翻页、点名字选中）→ 单机器人动作；下指令快捷与自定义输入；全局管理（人口/活动率/全体动作/重载/精确输入）；13 个作弊位逐位开关 + ALL/NONE；诊断；添加/创建/高级输入；帮助/API；关闭。带输入的条目用 gossip Coded 输入框；操作结果/长命令返回用“命令输出”窗口分页显示，最多20行；短反馈只用一条居中 `SendNotification`，不刷聊天。
+- 实机交互日志见上；live 文件 SHA-256 `d7c5e23c28c312540625bc6b6fb8895b4b28fd90bff2017c06a6c693e053772a`。用户仍在线（`players=11` = 10 bots + 1 真人），只做了热 reload。
 
 ## 踩坑：PlayerBots 施放物品技能导致 Eluna SIGSEGV
 

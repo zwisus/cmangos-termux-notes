@@ -1,6 +1,6 @@
 # mod-playerbots-lua
 
-独立 Eluna 桥接模块：把 CMaNGOS 的 **PlayerBots** 管理面开放成 Lua 全局表 `PlayerBots`，并附带一个由物品 **50000 机器人管理器**触发的聊天式菜单。
+独立 Eluna 桥接模块：把 CMaNGOS 的 **PlayerBots** 管理面开放成 Lua 全局表 `PlayerBots`，并附带一个由物品 **50000 机器人管理器**触发的**游戏内对话（gossip）窗口**。
 
 - 不修改 PlayerBots 本体；只依赖其公开的管理器、配置和 `PlayerbotAI` 接口。
 - 桥接是独立的 `modules/mod-playerbots-lua`，可单独启用 `-DBUILD_MOD_PLAYERBOTS_LUA=OFF`。
@@ -14,7 +14,7 @@
 | `CMakeLists.txt` | 把 C++ 桥接加入 `game` 目标，并在 enabled 时安装 Lua 文件 |
 | `include/mod-playerbots-lua.h` | 模块注册入口声明 |
 | `src/mod-playerbots-lua.cpp` | Lua C API 桥接；注册 `PlayerBots` 表和 `PlayerBots.CHEAT` 常量 |
-| `lua/playerbots_manager.lua` | 物品 50000 的 `ITEM_EVENT_ON_USE` 处理 + `!bots` / `!pb` 聊天菜单 |
+| `lua/playerbots_manager.lua` | 物品 50000 的 `RegisterItemGossipEvent` HELLO/SELECT 处理 + 多级 gossip 窗口菜单；不再向聊天栏输出菜单 |
 
 额外需要的补丁（与模块自身分离）：
 
@@ -110,26 +110,35 @@ SQL：[`sql/mangos/z20261224_01_mangos_playerbot_manager_item.sql`](../../sql/ma
 - 以 Hearthstone `entry=6948` 为模板复制为 `entry=50000`（live 实测未占用，原 `item_template` 最大 25818）。
 - 名称 `机器人管理器`；`displayid=15150`（Gnomish Universal Remote 图标，和炉石不同）。
 - `spellid_1=18282` = 客户端已有的 **Dummy Spell / 假人法术**：瞬发、0 法力、无光环/无描述/无 tooltip；不是炉石 8690，没有传送效果。`description` 置空。
-- 仍是 `class=15, subclass=0, InventoryType=0, Flags=64, stackable=1, maxcount=1, bonding=1`，所以可以像炉石一样点击使用；但 `ITEM_EVENT_ON_USE` 对 50000 返回 `false`，取消 18282 施法并打开聊天菜单。
-- 使用后：菜单输出到聊天；输入 `!bots` 或 `!pb` 再次打开。GM 可 `.additem 50000 1` 给自己。
+- 仍是 `class=15, subclass=0, InventoryType=0, Flags=64, stackable=1, maxcount=1, bonding=1`，所以可以像炉石一样点击使用。脚本注册的是 **Item Gossip**：`RegisterItemGossipEvent(50000, GOSSIP_EVENT_ON_HELLO/SELECT, ...)`。HELLO 返回 `false` 既取消 18282 施法，也让 Eluna 的 `OnItemGossip` 打开真正的 `SMSG_GOSSIP_MESSAGE` 窗口（选项用 `Player:GossipMenuAddItem`，`GossipSendMenu(headerId, item)` 用物品作为 source guid）。
+- **点击物品不再往聊天栏写一大堆信息**：菜单、状态、按钮都显示在游戏原生对话窗口中。成功/失败只有一条居中的短 `SendNotification`，不打印聊天菜单。
+- `!bots` / `!pb` 仍可键入，但现在只是重新打开同一个对话窗口（要求背包内有 50000），不输出文本菜单。GM 也可 `.additem 50000 1` 给自己。
+- 窗口标题来自 `npc_text` 59100..59110 与 `locales_npc_text` zhCN(loc4)，SQL 为 `z20261224_02_mangos_playerbot_manager_gossip_ui.sql`；`npc_text`/locales 为 MyISAM，插入前备份两张表。
 
-菜单包含：状态总览、我的/随机机器人列表与翻页、按编号/名字选择、`info`、加入/收回、`create/delete/remove`、单机器人 `revive/refresh/gear/randomize/teleport/strategy/summon`、延迟传送/换策略、`order` 与常用指令快捷、全局数量/活动率/全体操作/重载、全部 cheat 位开关/get、诊断 `diag/diagfull/remote`、`cmd/rnd/help/api` 原始命令与 API 清单，以及分类帮助。
+窗口菜单（主菜单点击进入子页，子页都有返回；列表 8 个/页，可翻页；点击机器人名即选中并进入操作页）：
 
-示例流程：
+1. **状态条**：随机在线/我的在线/目标人口/活动百分比，点击刷新。
+2. **我的机器人 / 随机机器人**：分页列表，显示 name、等级、种族职业、HP%、死亡/战斗/随机标记。点名字选中 → 单机器人操作页。
+3. **单机器人操作**：复活、刷新物品装备、重算最佳装备与法术、随机重生子菜单（完整/立即/初始）、随机传送、重随策略、召唤、延迟传送/换策略（弹文本输入框填秒数）、移除随机机器人（二次确认）、删除随机角色（GM二次确认）、作弊、诊断。
+4. **下指令**：follow/stay/assist/tank/heal/dps/passive/reset/attack/pull/release/flee/spread，另有“自定义指令”文本输入。返回内容异常时显示在窗口结果页。
+5. **全局管理（GM 等级≥2）**：人口 +5/-5、精确输入 min max、活动强度 ±10% 或输入0-100、全体复活/刷新/随机重生、重读 `aiplayerbot.conf`。
+6. **作弊/辅助开关**：对当前选中 bot 显示 mask 和中文状态；ALL、NONE，以及 TAXI/GOLD/HEALTH/MANA/POWER/ITEM/COOLDOWN/REPAIR/MOVESPEED/ATTACKSPEED/BREATH/GLYPH/QUEST 13 个逐位开关。
+7. **诊断**：状态/HP/位置/目标/战斗/最近动作/策略/旅行/预算都放进窗口选项标签，点击刷新。
+8. **添加 / 创建 / 高级**：通过弹窗输入名字来添加/收回/按名选择；GM 创建随机角色（`名字 种族 职业 等级`）；玩家机器人管理器原始命令；随机管理器原始命令。命令返回内容显示在窗口“命令输出”页，不刷聊天。
+9. **帮助 / Lua API**：版本、操作提示和 34 个 API 说明。
+
+实测（live 玩家点击日志）：
 
 ```text
-!bots my
-!bots select 1
-!bots gear
-!bots revive
-!bots diag
-!bots cheat GOLD,HEALTH,MANA
-!bots cheatnone
-!bots order follow
-!bots random
-!bots select 3
-!bots strategy
+[playerbots-manager] gossip hello player=大领主 item=50000
+[playerbots-manager] gossip select player=大领主 action=9 code=
+[playerbots-manager] gossip select player=大领主 action=1 code=
+[playerbots-manager] gossip select player=大领主 action=2001 code=
+[playerbots-manager] gossip select player=大领主 action=2002 code=
+[playerbots-manager] gossip select player=大领主 action=4 code=
 ```
+
+分别对应物品打开 → 帮助 → 主菜单 → 随机列表第1/2页 → 下指令页；无脚本错误，也无任何 `SendBroadcastMessage` 菜单输出。
 
 ## 启用与构建
 

@@ -1,10 +1,10 @@
 -- PlayerBots manager item for CMaNGOS Classic / Eluna.
--- Item entry 50000 uses a harmless dummy spell (18282); ITEM_EVENT_ON_USE
--- cancels that spell and opens this chat-driven manager instead.
+-- Item entry 50000 uses the harmless Dummy Spell 18282. Clicking it fires
+-- Eluna's ITEM gossip hooks, opens a real gossip dialog window, and returns
+-- false from GOSSIP_EVENT_ON_HELLO so the dummy spell never casts.
 --
--- The C++ half of mod-playerbots-lua registers the global table "PlayerBots".
--- This script is only a client of that public API and can be replaced/tuned
--- without rebuilding the server.
+-- Every operation is selected from the dialog. Nothing is written to chat
+-- when the item is used; only short on-screen notifications report errors.
 
 if not PlayerBots then
     print("[playerbots-manager] PlayerBots global API is missing; manager disabled")
@@ -12,653 +12,768 @@ if not PlayerBots then
 end
 
 local ITEM_ENTRY = 50000
-local PREFIX = "!bots"
+local SENDER = 50000
 local VERSION = PlayerBots.GetVersion()
+local UI_VERSION = "2.0-gossip"
+
+local ICON = {
+    CHAT = 0, BAG = 1, FLY = 2, BOOK = 3, WHEEL = 4, WHEEL2 = 5,
+    MONEY = 6, TALK = 7, TABARD = 8, SWORD = 9, DOT = 10
+}
+
+-- Custom npc_text IDs created by z20261224_02_mangos_playerbot_manager_gossip_ui.sql
+local HEADER = {
+    MAIN = 59100, MY = 59101, RANDOM = 59102, BOT = 59103, ORDER = 59104,
+    GLOBAL = 59105, CHEAT = 59106, DIAG = 59107, ADVANCED = 59108,
+    HELP = 59109, RESULT = 59110
+}
+
+-- Small direct actions are < 100. Ranges never overlap:
+--   MY_PAGE 1000+page, RANDOM_PAGE 2000+page, CHEAT_TOGGLE 3000+index,
+--   ORDER 4000+index, PICK_SLOT 10000+slot.
+local A = {
+    MAIN = 1, CLOSE = 2, ACTION = 3, ORDERS = 4, GLOBAL = 5, CHEAT = 6,
+    DIAG = 7, ADVANCED = 8, HELP = 9, RESULT = 10,
+    RANDOMIZE_SUB = 11, REMOVE_CONFIRM = 12, DELETE_CONFIRM = 13,
+    REMOVE_DO = 14, DELETE_DO = 15,
+    REVIVE = 20, REFRESH = 21, GEAR = 22, TELEPORT = 23, STRATEGY = 24, SUMMON = 25,
+    RANDOM_FULL = 30, RANDOM_INSTA = 31, RANDOM_FIRST = 32,
+    SCHED_TP_INPUT = 33, SCHED_STRAT_INPUT = 34,
+    POP_UP = 40, POP_DOWN = 41, POP_INPUT = 42, ACT_UP = 43, ACT_DOWN = 44, ACT_INPUT = 45,
+    MASS_REVIVE = 46, MASS_REFRESH = 47, MASS_RANDOMIZE = 48, RELOAD = 49,
+    CHEAT_ALL = 50, CHEAT_NONE = 51,
+    ADD_INPUT = 60, LOGOUT_INPUT = 61, PICK_NAME_INPUT = 62, CREATE_INPUT = 63,
+    CMD_INPUT = 64, RND_INPUT = 65, ORDER_INPUT = 66,
+    MY_PAGE = 1000, RANDOM_PAGE = 2000, CHEAT_TOGGLE = 3000,
+    ORDER = 4000, PICK_SLOT = 10000
+}
 
 local CLASS_NAMES = {
-    [1] = "Warrior", [2] = "Paladin", [3] = "Hunter", [4] = "Rogue",
-    [5] = "Priest", [6] = "Shaman", [7] = "Mage", [8] = "Warlock", [9] = "Druid"
+    [1] = "战士", [2] = "圣骑士", [3] = "猎人", [4] = "盗贼",
+    [5] = "牧师", [6] = "萨满", [7] = "法师", [8] = "术士", [9] = "德鲁伊"
 }
 local RACE_NAMES = {
+    [1] = "人类", [2] = "兽人", [3] = "矮人", [4] = "暗夜精灵",
+    [5] = "亡灵", [6] = "牛头人", [7] = "侏儒", [8] = "巨魔"
+}
+local RACE_EN = {
     [1] = "Human", [2] = "Orc", [3] = "Dwarf", [4] = "NightElf",
     [5] = "Undead", [6] = "Tauren", [7] = "Gnome", [8] = "Troll"
 }
-local ORDER_SHORTCUTS = {
-    follow = "follow", stay = "stay", assist = "assist", tank = "tank",
-    heal = "heal", dps = "dps", passive = "passive", reset = "reset",
-    attack = "attack", pull = "pull", release = "release", flee = "flee",
-    spread = "spread"
+local CLASS_EN = {
+    [1] = "Warrior", [2] = "Paladin", [3] = "Hunter", [4] = "Rogue",
+    [5] = "Priest", [6] = "Shaman", [7] = "Mage", [8] = "Warlock", [9] = "Druid"
+}
+
+local CHEAT_FLAGS = {
+    "TAXI", "GOLD", "HEALTH", "MANA", "POWER", "ITEM", "COOLDOWN",
+    "REPAIR", "MOVESPEED", "ATTACKSPEED", "BREATH", "GLYPH", "QUEST"
+}
+local CHEAT_DESC = {
+    TAXI = "飞行/出租", GOLD = "金币", HEALTH = "生命", MANA = "法力",
+    POWER = "能量/怒气", ITEM = "物品/材料", COOLDOWN = "冷却",
+    REPAIR = "修理", MOVESPEED = "移动速度", ATTACKSPEED = "攻击速度",
+    BREATH = "水下呼吸", GLYPH = "雕文", QUEST = "任务"
+}
+
+local ORDERS = {
+    { "follow", "跟随" }, { "stay", "原地待命" }, { "assist", "协助" },
+    { "tank", "坦克" }, { "heal", "治疗" }, { "dps", "输出" },
+    { "passive", "被动" }, { "reset", "重置策略" }, { "attack", "攻击" },
+    { "pull", "开怪" }, { "release", "释放/收宠" }, { "flee", "逃跑" },
+    { "spread", "分散" }
 }
 
 local sessions = {}
 
-local function session(player)
+local function stateFor(player)
     local guid = player:GetGUIDLow()
-    local state = sessions[guid]
-    if not state then
-        state = { selected = nil, lastList = {}, listKind = "my" }
-        sessions[guid] = state
+    local st = sessions[guid]
+    if not st then
+        st = { selected = nil, slots = {}, result = nil }
+        sessions[guid] = st
     end
-    return state
-end
-
-local function say(player, text)
-    player:SendBroadcastMessage(tostring(text or ""))
+    return st
 end
 
 local function clip(text, limit)
     text = tostring(text or "")
-    limit = limit or 235
-    if #text > limit then
-        return text:sub(1, limit - 3) .. "..."
+    limit = limit or 190
+    if #text <= limit then return text end
+    local cut = limit - 3
+    while cut > 1 do
+        local b = string.byte(text, cut + 1)
+        if not b or b < 128 or b >= 192 then break end
+        cut = cut - 1
     end
-    return text
+    return text:sub(1, cut) .. "..."
 end
 
-local function sayLines(player, lines, prefix)
-    prefix = prefix or ""
-    if type(lines) == "string" then
-        lines = { lines }
-    end
-    if not lines then
-        return
-    end
-    for _, line in ipairs(lines) do
-        for part in (tostring(line) .. "\n"):gmatch("(.-)\n") do
-            if part ~= "" then
-                say(player, prefix .. clip(part))
-            end
-        end
-    end
+local function oneLine(text)
+    return (tostring(text or ""):gsub("[%r%n]+", " "):gsub("%s+", " "))
 end
 
-local function sendResult(player, result, title)
-    if title then
-        say(player, title)
-    end
-    sayLines(player, result, "  ")
+local function notify(player, text)
+    player:SendNotification(clip(oneLine(text), 220))
 end
 
-local function statusTable(player)
+local function isAdmin(player)
+    return (tonumber(player:GetGMRank()) or 0) >= 2
+end
+
+local function statusOf(player)
     return PlayerBots.GetStatus(player) or {}
 end
 
-local function showStatus(player)
-    local s = statusTable(player)
-    local lines = {
-        "===== PlayerBots 状态 =====",
-        string.format("模块: %s | PlayerBots: %s | 随机: %s | 仅队伍机器人: %s",
-            s.api_version or "?", s.enabled and "ON" or "OFF",
-            s.random_bot_autologin and "ON" or "OFF", s.party_bot_only and "ON" or "OFF"),
-        string.format("在线: 随机 %d | 我的 %d | 活跃会话 %d",
-            s.random_bots_online or 0, s.my_bots_online or 0, s.active_sessions or 0),
-        string.format("目标数量: %d..%d | 账号池: %d | 最大允许: %d",
-            s.min_random_bots or 0, s.max_random_bots or 0,
-            s.random_bot_account_count or 0, s.max_allowed_bots or 0),
-        string.format("等级: %d..%d | 活动: %.0f%% | IterationsPerTick: %d",
-            s.random_bot_min_level or 0, s.random_bot_max_level or 0,
-            s.activity_percentage or 0, s.iterations_per_tick or 0),
-        string.format("自动创建: %s | 启动登录: %s | 公会: %d | 竞技场队: %d",
-            s.random_bot_auto_create and "ON" or "OFF",
-            s.random_bot_login_at_startup and "ON" or "OFF",
-            s.random_bot_guild_count or 0, s.random_bot_arena_team_count or 0),
-        string.format("LFG: %s | BG: %s | 自动BG: %s | 允许公会机器人: %s",
-            s.random_bot_join_lfg and "ON" or "OFF", s.random_bot_join_bg and "ON" or "OFF",
-            s.random_bot_auto_join_bg and "ON" or "OFF", s.allow_guild_bots and "ON" or "OFF"),
-        "随机地图: " .. tostring(s.random_bot_maps or "")
-    }
-    sayLines(player, lines)
+local function percent(hp, maxHp)
+    hp, maxHp = tonumber(hp) or 0, tonumber(maxHp) or 0
+    if maxHp <= 0 then return 0 end
+    return math.floor(hp * 100 / maxHp + 0.5)
 end
 
 local function shortBot(info)
-    if not info then
-        return "?"
-    end
-    return string.format("%s (guid=%d Lv%d %s%s%s)",
-        info.name or "?", info.guid or 0, info.level or 0,
-        RACE_NAMES[info.race] or tostring(info.race or "?"),
-        "/", CLASS_NAMES[info.class] or tostring(info.class or "?"))
-end
-
-local function botLine(index, info)
-    local flags = ""
-    if not info.is_alive then flags = flags .. " DEAD" end
-    if info.in_combat then flags = flags .. " COMBAT" end
-    if info.is_random then flags = flags .. " RND" else flags = flags .. " ALT" end
-    return string.format("[%d] %s Lv%d %s/%s guid=%d hp=%d/%d%s",
-        index, info.name or "?", info.level or 0,
+    if not info then return "未选择" end
+    return string.format("%s | Lv%d %s%s | HP %d%%",
+        info.name or "?", info.level or 0,
         RACE_NAMES[info.race] or tostring(info.race or "?"),
         CLASS_NAMES[info.class] or tostring(info.class or "?"),
-        info.guid or 0, info.health or 0, info.max_health or 0, flags)
+        percent(info.health, info.max_health))
 end
 
-local function showBot(player, info, title)
+local function selectedInfo(player)
+    local st = stateFor(player)
+    if not st.selected then return nil end
+    local info = PlayerBots.GetBotInfo(st.selected)
     if not info then
-        say(player, "找不到这个在线机器人。先用 !bots my 或 !bots random 查看名字。")
-        return
+        st.selected = nil
+        return nil
     end
-    local s = string.format("%s | guid=%d | Lv%d %s/%s | map=%d zone=%d inst=%d",
-        info.name or "?", info.guid or 0, info.level or 0,
-        RACE_NAMES[info.race] or tostring(info.race),
-        CLASS_NAMES[info.class] or tostring(info.class),
-        info.map_id or 0, info.zone_id or 0, info.instance_id or 0)
-    local s2 = string.format("HP %d/%d | Mana %d/%d | %s | %s%s | state=%s | master=%s | cheat=%d",
-        info.health or 0, info.max_health or 0, info.mana or 0, info.max_mana or 0,
-        info.is_alive and "alive" or "dead", info.in_combat and "combat" or "idle",
-        info.is_random and " random-bot" or (info.is_bot and " alt-bot" or " real-player"),
-        tostring(info.state or "?"), tostring(info.master or ""), info.cheat_mask or 0)
-    say(player, title or "[机器人]")
-    say(player, s)
-    say(player, s2)
-    say(player, string.format("坐标 %.1f %.1f %.1f", info.x or 0, info.y or 0, info.z or 0))
+    return info
 end
 
-local function listBots(player, kind, rest)
-    local state = session(player)
-    local bots
-    if kind == "my" then
-        bots = PlayerBots.GetMyBots(player)
+local function addOption(player, icon, label, action, coded, prompt)
+    if coded then
+        player:GossipMenuAddItem(icon, label, SENDER, action, true, prompt or "")
     else
-        bots = PlayerBots.GetRandomBots()
+        player:GossipMenuAddItem(icon, label, SENDER, action)
     end
-    bots = bots or {}
+end
+
+local function sendMenu(player, item, headerId)
+    player:GossipSendMenu(headerId, item)
+end
+
+local function cheatMaskName(mask)
+    mask = tonumber(mask) or 0
+    if mask <= 0 then return "无" end
     local names = {}
-    for _, info in ipairs(bots) do names[#names + 1] = info.name end
-    state.lastList = names
-    state.listKind = kind
-    local page = tonumber(rest) or 1
-    if page < 1 then page = 1 end
-    local perPage = 12
-    local pages = math.max(1, math.ceil(#bots / perPage))
-    if page > pages then page = pages end
-    say(player, string.format("===== %s机器人 (%d 个，页 %d/%d) =====",
-        kind == "my" and "我的" or "随机在线", #bots, page, pages))
-    if #bots == 0 then
-        say(player, kind == "my" and "你没有在线机器人。用 !bots add <名字> 添加。" or "当前没有在线随机机器人。")
-        return
+    for _, name in ipairs(CHEAT_FLAGS) do
+        local bit = tonumber(PlayerBots.CHEAT[name]) or 0
+        if bit > 0 and math.floor(mask / bit) % 2 == 1 then names[#names + 1] = name end
     end
-    for i = (page - 1) * perPage + 1, math.min(page * perPage, #bots) do
-        say(player, botLine(i, bots[i]))
-    end
-    if pages > 1 then
-        say(player, "翻页: !bots " .. kind .. " <页码>")
-    end
-    say(player, "选定: !bots select <编号|名字>  （编号按当前完整列表，不随翻页改变）")
+    if #names == 0 then return "未知" end
+    return table.concat(names, ",")
 end
 
-local function selectedName(player, explicit)
-    local state = session(player)
-    local name = explicit
-    if not name or name == "" then name = state.selected end
-    return name
-end
-
-local function showMain(player)
-    local s = statusTable(player)
-    local state = session(player)
-    sayLines(player, {
-        string.format("===== 机器人管理器 v%s =====", VERSION),
-        string.format("随机在线 %d | 我的在线 %d | 目标 %d..%d | 活动 %.0f%%",
-            s.random_bots_online or 0, s.my_bots_online or 0,
-            s.min_random_bots or 0, s.max_random_bots or 0,
-            s.activity_percentage or 0),
-        "当前选择: " .. (state.selected or "无（先 !bots select <名字|编号>）"),
-        "[1] 状态总览   [2] 我的机器人   [3] 随机机器人",
-        "[4] 单机器人动作   [5] 下指令   [6] 全局管理",
-        "[7] 作弊/辅助   [8] 诊断   [9] 原始命令/API",
-        "输入: !bots <数字|命令> [参数]   再次使用物品打开本页",
-        "首选: !bots my 或 !bots random → !bots select 3 → !bots revive",
-        "所有命令不区分大小写；机器人名字保持原样。"
-    })
-end
-
-local function showActionsHelp(player)
-    sayLines(player, {
-        "===== 单机器人动作（先 select）=====",
-        "revive [名字]        复活机器人",
-        "refresh [名字]       刷新装备/物品",
-        "gear [名字]          重算最佳装备与法术",
-        "randomize [名字] [full|insta|first]  随机重生/装备/外观",
-        "teleport [名字]      立刻随机传送到适合等级的地点",
-        "strategy [名字]      立刻重随策略",
-        "scheduleteleport [秒]  延迟传送当前选择",
-        "schedulechange [秒]    延迟换策略当前选择",
-        "summon [名字]        用正常召唤请求把机器人召到身边",
-        "remove [名字]        从随机机器人会话中移除（不删角色）",
-        "delete [名字]        删除随机机器人角色（GM，谨慎）",
-        "例: !bots select 2 ; !bots revive ; !bots gear"
-    })
-end
-
-local function showOrdersHelp(player)
-    sayLines(player, {
-        "===== 下指令（先 select）=====",
-        "order <任意文字>     原样发送为机器人聊天指令",
-        "快捷: follow stay assist tank heal dps passive reset attack pull release flee spread",
-        "例: !bots order follow ; !bots order stop ; !bots dps",
-        "Group/raid helpers: !bots cmd p <文字>（团队就绪）, !bots cmd g <文字>, !bots cmd rl",
-        "也可直接使用全部上游命令: !bots cmd <子命令> ...",
-        "注意: 不同策略能否执行取决于 bot 当前状态；可 !bots diag 看当前 action/strategy。"
-    })
-end
-
-local function showGlobalHelp(player)
-    sayLines(player, {
-        "===== 全局管理 (GM/SEC_GAMEMASTER+) =====",
-        "population <min> <max>   运行时改随机机器人目标数量 (也可 population <n>)",
-        "activity <0..100>        运行时改随机机器人活动强度",
-        "reviveall                全体随机机器人复活",
-        "refreshall               全体随机机器人刷新",
-        "randomizeall             全体随机机器人随机重生（可能较慢）",
-        "reload                   重新读取 aiplayerbot.conf（运行时改的值会被文件覆盖）",
-        "create <名字> <race> <class> <level>   创建随机机器人角色（随后 add <名字> 上线）",
-        "  race 1-8, class 1-9, level 1-60; 例: create Botty 1 2 60",
-        "delete <名字> / remove <名字>         删除/移除随机机器人",
-        "rnd <参数...>            直接调用随机管理器 HandlePlayerbotCommand",
-        "说明: population/activity 只改内存，重启回配置文件；确认 cpu/内存后再调高。"
-    })
-end
-
-local function showCheatHelp(player)
-    sayLines(player, {
-        "===== 作弊/辅助（对当前选择的机器人）=====",
-        "cheatall    = 打开全部 BotCheat 位（TAXI/GOLD/HEALTH/MANA/POWER/ITEM/COOLDOWN/REPAIR/MOVESPEED/ATTACKSPEED/BREATH/GLYPH/QUEST）",
-        "cheatnone   = 清除全部",
-        "cheatget    = 显示当前 mask",
-        "cheat <数字> 或 cheat <名字,名字,...>   例: !bots cheat GOLD,HEALTH,MANA",
-        "可在 API 中用 PlayerBots.CHEAT.<名字> 取得 bit 值。",
-        "注意: 作弊会改变游戏平衡/任务经济，只在自己的测试机器人上使用。"
-    })
-end
-
-local function showRawHelp(player)
-    sayLines(player, {
-        "===== 原始命令 / API =====",
-        "cmd <参数>     调用你的 PlayerbotMgr（等同 .bot <参数>）",
-        "  例: !bots cmd help ; !bots cmd list ; !bots cmd gear BotName",
-        "rnd <参数>     调用随机管理器（GM；等同相应 .rndbot 子命令）",
-        " 例: !bots rnd gear BotName ; !bots rnd help",
-        "help <命令>    显示上游玩家 bot 命令帮助",
-        "api            列出全局 Lua PlayerBots API",
-        "diag           当前选择的状态/坐标/目标/HP/战斗/action/travel",
-        "diagfull       再加 strategy/traveldetail/budget（可能多行）",
-        "remote <命令>  原样调用 PlayerbotAI HandleRemoteCommand",
-        "  state position tpos target hp combat strategy action values travel traveldetail budget",
-        "api 版本: " .. VERSION
-    })
-end
-
-local function choose(player, arg)
-    local state = session(player)
-    if arg and arg ~= "" and arg ~= "selected" then
-        local number = tonumber(arg)
-        if number and state.lastList[number] then
-            return state.lastList[number]
-        end
-        return arg
-    end
-    return state.selected
-end
-
-local function needSelection(player, arg)
-    local name = choose(player, arg)
-    if not name or name == "" then
-        say(player, "未选择机器人。先 !bots my / random，再 !bots select <编号|名字>。")
-        return nil
-    end
-    local info = PlayerBots.GetBotInfo(name)
-    if not info then
-        say(player, "机器人不在线: " .. name .. "。用 !bots my / random 重新选择。")
-        return nil
-    end
-    return name, info
-end
-
-local function selectCommand(player, arg)
-    if not arg or arg == "" then
-        say(player, "用法: !bots select <编号|名字>")
-        return
-    end
-    local state = session(player)
-    local name = arg
-    local number = tonumber(arg)
-    if number then
-        name = state.lastList[number]
-        if not name then
-            say(player, "编号无效；先 !bots my 或 !bots random 列出机器人。")
-            return
-        end
-    end
-    local info = PlayerBots.GetBotInfo(name)
-    if not info then
-        say(player, "找不到在线机器人: " .. arg)
-        return
-    end
-    state.selected = info.name
-    showBot(player, info, "[已选择机器人]")
-end
-
-local function printHelpFor(player, arg)
-    if not arg or arg == "" then
-        showMain(player)
-        return
-    end
-    local result = PlayerBots.Command(player, "help " .. arg)
-    sendResult(player, result)
-end
-
-local function parseMask(text)
-    local low = string.lower(text or "")
-    local cheat = PlayerBots.CHEAT
-    if low == "" then return nil end
-    if low == "none" or low == "0" then return 0 end
-    if low == "all" then return cheat.ALL end
-    local numeric = tonumber(text)
-    if numeric then return math.floor(numeric) end
-    local mask = 0
-    for name in low:gmatch("[^,+%s]+") do
-        local value = cheat[string.upper(name)]
-        if not value then return nil end
-        -- Lua 5.2 has bit32; keep a tiny fallback for builds with bit library removed.
-        if bit32 then
-            mask = bit32.bor(mask, value)
-        else
-            local a, b, bit, result = mask, value, 1, 0
-            for _ = 1, 16 do
-                if (a % 2) == 1 or (b % 2) == 1 then result = result + bit end
-                a = math.floor(a / 2)
-                b = math.floor(b / 2)
-                bit = bit * 2
+local function splitLines(value)
+    local out = {}
+    if type(value) == "table" then
+        for _, line in ipairs(value) do
+            for part in (tostring(line) .. "\n"):gmatch("(.-)\n") do
+                if part ~= "" then out[#out + 1] = oneLine(part) end
             end
-            mask = result
+        end
+    elseif value ~= nil then
+        for part in (tostring(value) .. "\n"):gmatch("(.-)\n") do
+            if part ~= "" then out[#out + 1] = oneLine(part) end
         end
     end
-    return mask
+    return out
 end
 
-local function maskName(mask)
-    local t = {}
-    for name, bit in pairs(PlayerBots.CHEAT) do
-        if name ~= "ALL" and name ~= "NONE" and bit > 0 and (math.floor(mask / bit) % 2) == 1 then
-            t[#t + 1] = name
-        end
+local function setResult(player, title, value, backAction)
+    local lines = splitLines(value)
+    if #lines == 0 then lines = { "（无返回内容）" } end
+    local kept = {}
+    for i = 1, math.min(#lines, 20) do kept[i] = lines[i] end
+    if #lines > 20 then
+        kept[#kept + 1] = string.format("... 还有 %d 行未显示", #lines - 20)
     end
-    table.sort(t)
-    if #t == 0 then return "NONE" end
-    return table.concat(t, ",")
-end
-
-local function showDiagnostics(player, name, full)
-    local info = PlayerBots.GetBotInfo(name)
-    if not info then say(player, "机器人不在线: " .. tostring(name)); return end
-    showBot(player, info, "[诊断]")
-    local diag = PlayerBots.GetBotDiagnostics(name)
-    if not diag then say(player, "无法读取 PlayerbotAI 诊断。"); return end
-    local keys = full and { "state", "position", "target", "hp", "combat", "action", "strategy", "travel", "traveldetail", "budget" }
-        or { "state", "position", "target", "hp", "combat", "action", "travel" }
-    for _, key in ipairs(keys) do
-        local value = tostring(diag[key] or "")
-        if value ~= "" then
-            sayLines(player, { "[" .. key .. "] " .. value }, "  ")
-        end
-    end
-end
-
-local function showApi(player)
-    local names = {
-        "IsEnabled GetVersion GetStatus GetBotInfo GetBot GetMyBots GetRandomBots",
-        "Command RandomCommand AddBot LogoutBot OrderBot GetHelp GetRandomHelp",
-        "GetBotCheat SetBotCheat ReviveBot RefreshBot UpdateGearBot",
-        "RandomizeBot TeleportBot ChangeStrategyBot ScheduleTeleportBot ScheduleStrategyBot",
-        "SummonBot RemoveRandomBot",
-        "MassRevive MassRefresh MassRandomize SetActivityPercentage SetBotPopulation",
-        "ReloadConfig RemoteCommand GetBotDiagnostics",
-        "常量: PlayerBots.CHEAT.<NONE|TAXI|GOLD|HEALTH|MANA|POWER|ITEM|COOLDOWN|REPAIR|MOVESPEED|ATTACKSPEED|BREATH|GLYPH|QUEST|ALL>"
+    stateFor(player).result = {
+        title = oneLine(title), lines = kept, back = backAction or A.ADVANCED
     }
-    say(player, "===== Lua API PlayerBots v" .. VERSION .. " =====")
-    sayLines(player, names, "  ")
-    say(player, "示例: local s=PlayerBots.GetStatus(player); PlayerBots.ReviveBot('BotName')")
 end
 
-local function handleGlobal(player, rest)
-    local command, arg = rest:match("^(%S+)%s*(.-)$")
-    command = string.lower(command or "")
-    arg = arg or ""
-    if command == "population" then
-        local a, b = arg:match("^(%d+)%s+(%d+)$")
-        if not a then a = arg:match("^(%d+)$"); b = a end
-        if not a then say(player, "用法: !bots population <min> <max> 或 !bots population <n>"); return end
-        local ok, value = PlayerBots.SetBotPopulation(tonumber(a), tonumber(b))
-        if ok then say(player, string.format("已设置运行时目标数量 %d..%d（重启回配置文件）。", tonumber(a), tonumber(b)))
-        else say(player, "设置失败: 需要 0 <= min <= max <= 1000") end
-        showStatus(player)
-    elseif command == "activity" then
-        local value = tonumber(arg)
-        if not value then say(player, "用法: !bots activity <0..100>"); return end
-        local actual = PlayerBots.SetActivityPercentage(value)
-        say(player, string.format("活动强度已设为 %.0f%%", actual))
-    elseif command == "reviveall" then
-        say(player, PlayerBots.MassRevive() and "已排队：全体随机机器人复活" or "PlayerBots 未启用")
-    elseif command == "refreshall" then
-        say(player, PlayerBots.MassRefresh() and "已排队：全体随机机器人刷新" or "PlayerBots 未启用")
-    elseif command == "randomizeall" then
-        say(player, PlayerBots.MassRandomize() and "已排队：全体随机机器人随机重生" or "PlayerBots 未启用")
-    elseif command == "reload" then
-        say(player, PlayerBots.ReloadConfig() and "已排队：重新读取 aiplayerbot.conf" or "重载失败")
-    elseif command == "create" then
-        local name, race, cls, level = arg:match("^(%S+)%s+(%d+)%s+(%d+)%s+(%d+)$")
-        if not name then say(player, "用法: !bots create <名字> <race 1-8> <class 1-9> <level 1-60>"); return end
+local function showMain(player, item)
+    local st = stateFor(player)
+    local s = statusOf(player)
+    local info = selectedInfo(player)
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, string.format(
+        "状态：随机在线 %d | 我的 %d | 目标 %d..%d | 活动 %.0f%%（点击刷新）",
+        tonumber(s.random_bots_online) or 0, tonumber(s.my_bots_online) or 0,
+        tonumber(s.min_random_bots) or 0, tonumber(s.max_random_bots) or 0,
+        tonumber(s.activity_percentage) or 0), A.MAIN)
+    if info then
+        addOption(player, ICON.CHAT, "当前机器人：" .. shortBot(info) .. " — 打开操作", A.ACTION)
+    else
+        addOption(player, ICON.CHAT, "当前未选择机器人 — 打开随机列表选择", A.RANDOM_PAGE + 1)
+    end
+    addOption(player, ICON.CHAT, string.format("我的机器人（%d）", tonumber(s.my_bots_online) or 0), A.MY_PAGE + 1)
+    addOption(player, ICON.BAG, string.format("随机机器人（%d）", tonumber(s.random_bots_online) or 0), A.RANDOM_PAGE + 1)
+    addOption(player, ICON.WHEEL, "单机器人操作：复活 / 装备 / 传送 / 策略 / 召唤", A.ACTION)
+    addOption(player, ICON.TALK, "下指令：跟随 / 战斗定位 / 自定义命令", A.ORDERS)
+    if isAdmin(player) then
+        addOption(player, ICON.TALK, "全局管理：人口 / 活动 / 全体动作 / 重载", A.GLOBAL)
+    else
+        addOption(player, ICON.TALK, "全局管理（需要 GM 等级 2）", A.GLOBAL)
+    end
+    addOption(player, ICON.DOT, "作弊 / 辅助开关", A.CHEAT)
+    addOption(player, ICON.BOOK, "诊断：状态 / 位置 / 目标 / 策略 / 动作", A.DIAG)
+    addOption(player, ICON.BOOK, "添加 / 创建 / 高级输入", A.ADVANCED)
+    addOption(player, ICON.CHAT, "帮助 / Lua API", A.HELP)
+    addOption(player, ICON.BOOK, "关闭窗口", A.CLOSE)
+    st.slots = {}
+    sendMenu(player, item, HEADER.MAIN)
+end
+
+local function showBotList(player, item, kind, page)
+    local st = stateFor(player)
+    local bots = kind == "my" and PlayerBots.GetMyBots(player) or PlayerBots.GetRandomBots()
+    bots = bots or {}
+    local perPage = 8
+    local pages = math.max(1, math.ceil(#bots / perPage))
+    page = math.max(1, math.min(pages, tonumber(page) or 1))
+    player:GossipClearMenu()
+    st.slots = {}
+    if #bots == 0 then
+        addOption(player, ICON.DOT, kind == "my"
+            and "没有在线的“我的机器人”。点击刷新；可在“添加/创建/高级”里添加。"
+            or "没有在线的随机机器人。点击刷新。", kind == "my" and (A.MY_PAGE + 1) or (A.RANDOM_PAGE + 1))
+    else
+        local first, last = (page - 1) * perPage + 1, math.min(page * perPage, #bots)
+        for i = first, last do
+            local info = bots[i]
+            local flags = info.is_alive and "" or " [死亡]"
+            if info.in_combat then flags = flags .. " [战斗]" end
+            if info.is_random then flags = flags .. " [随机]" else flags = flags .. " [我的]" end
+            local label = string.format("%s | Lv%d %s%s | HP %d%%%s",
+                info.name, info.level or 0,
+                RACE_NAMES[info.race] or tostring(info.race or "?"),
+                CLASS_NAMES[info.class] or tostring(info.class or "?"),
+                percent(info.health, info.max_health), flags)
+            local slot = #st.slots + 1
+            st.slots[slot] = info.name
+            addOption(player, ICON.CHAT, label, A.PICK_SLOT + slot)
+        end
+    end
+    local base = kind == "my" and A.MY_PAGE or A.RANDOM_PAGE
+    if page > 1 then
+        addOption(player, ICON.BOOK, "‹ 上一页", base + page - 1)
+    end
+    if page < pages then
+        addOption(player, ICON.BOOK, string.format("下一页 ›（第 %d / %d 页）", page, pages), base + page + 1)
+    else
+        addOption(player, ICON.DOT, string.format("第 %d / %d 页（点击刷新）", page, pages), base + page)
+    end
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, kind == "my" and HEADER.MY or HEADER.RANDOM)
+end
+
+local function requireBot(player, item, needAdmin)
+    if needAdmin and not isAdmin(player) then
+        notify(player, "需要 GM 权限等级 2 或以上")
+        showMain(player, item)
+        return nil
+    end
+    local info = selectedInfo(player)
+    if not info then
+        notify(player, "请先在“我的机器人”或“随机机器人”里选择一个机器人")
+        showBotList(player, item, "random", 1)
+        return nil
+    end
+    return info
+end
+
+local function showBotActions(player, item)
+    local info = requireBot(player, item, false)
+    if not info then return end
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, "当前目标：" .. shortBot(info) .. "（点击刷新）", A.ACTION)
+    addOption(player, ICON.TALK, "复活", A.REVIVE)
+    addOption(player, ICON.BOOK, "刷新物品与装备", A.REFRESH)
+    addOption(player, ICON.BAG, "重算最佳装备与法术", A.GEAR)
+    addOption(player, ICON.FLY, "随机重生：完整 / 立即 / 初始", A.RANDOMIZE_SUB)
+    addOption(player, ICON.FLY, "随机传送到适合等级的地点", A.TELEPORT)
+    addOption(player, ICON.BOOK, "重新随机策略", A.STRATEGY)
+    addOption(player, ICON.TALK, "召唤到身边", A.SUMMON)
+    addOption(player, ICON.BOOK, "延迟传送（输入秒数）", A.SCHED_TP_INPUT, true, "秒数 0-86400")
+    addOption(player, ICON.BOOK, "延迟换策略（输入秒数）", A.SCHED_STRAT_INPUT, true, "秒数 0-86400")
+    if info.is_random then
+        addOption(player, ICON.TALK, "移除随机机器人（不删角色）", A.REMOVE_CONFIRM)
+        if isAdmin(player) then
+            addOption(player, ICON.SWORD, "删除随机机器人角色（危险）", A.DELETE_CONFIRM)
+        end
+    end
+    addOption(player, ICON.DOT, "打开作弊 / 辅助开关", A.CHEAT)
+    addOption(player, ICON.BOOK, "查看实时诊断", A.DIAG)
+    addOption(player, ICON.CHAT, "下指令 / 快捷命令", A.ORDERS)
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.BOT)
+end
+
+local function showRandomizeSub(player, item)
+    local info = requireBot(player, item, false)
+    if not info then return end
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, "随机重生目标：" .. shortBot(info), A.RANDOMIZE_SUB)
+    addOption(player, ICON.FLY, "完整随机重生（Randomize）", A.RANDOM_FULL)
+    addOption(player, ICON.FLY, "立即随机重生（InstaRandomize）", A.RANDOM_INSTA)
+    addOption(player, ICON.FLY, "初始随机化（RandomizeFirst）", A.RANDOM_FIRST)
+    addOption(player, ICON.CHAT, "返回机器人操作", A.ACTION)
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.BOT)
+end
+
+local function showOrders(player, item)
+    local info = requireBot(player, item, false)
+    if not info then return end
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, "指令目标：" .. shortBot(info) .. "（点击刷新）", A.ORDERS)
+    for i, order in ipairs(ORDERS) do
+        addOption(player, (order[1] == "attack" or order[1] == "pull") and ICON.SWORD or ICON.TALK,
+            string.format("%s — %s", order[1], order[2]), A.ORDER + i - 1)
+    end
+    addOption(player, ICON.TALK, "自定义指令（点击后输入文字）", A.ORDER_INPUT, true, "机器人指令，例如 follow / stop")
+    addOption(player, ICON.CHAT, "返回机器人操作", A.ACTION)
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.ORDER)
+end
+
+local function showGlobal(player, item)
+    if not isAdmin(player) then
+        notify(player, "全局管理需要 GM 等级 2 或以上")
+        showMain(player, item)
+        return
+    end
+    local s = statusOf(player)
+    local minBots, maxBots = tonumber(s.min_random_bots) or 0, tonumber(s.max_random_bots) or 0
+    local activity = tonumber(s.activity_percentage) or 0
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, string.format(
+        "随机在线 %d | 目标 %d..%d | 活动 %.0f%% | 最大允许 %d（点击刷新）",
+        tonumber(s.random_bots_online) or 0, minBots, maxBots, activity,
+        tonumber(s.max_allowed_bots) or 0), A.GLOBAL)
+    addOption(player, ICON.TALK, string.format("目标人口 +5（当前 %d）", maxBots), A.POP_UP)
+    addOption(player, ICON.TALK, string.format("目标人口 -5（当前 %d）", maxBots), A.POP_DOWN)
+    addOption(player, ICON.BOOK, "输入精确人口（格式：最小值 最大值）", A.POP_INPUT, true, "例如 15 20；只填一个数字则 min=max")
+    addOption(player, ICON.TALK, string.format("活动强度 +10%%（当前 %.0f%%）", activity), A.ACT_UP)
+    addOption(player, ICON.TALK, string.format("活动强度 -10%%（当前 %.0f%%）", activity), A.ACT_DOWN)
+    addOption(player, ICON.BOOK, "输入活动强度（0-100）", A.ACT_INPUT, true, "0 到 100")
+    addOption(player, ICON.TALK, "全体随机机器人复活", A.MASS_REVIVE)
+    addOption(player, ICON.TALK, "全体随机机器人刷新", A.MASS_REFRESH)
+    addOption(player, ICON.TALK, "全体随机机器人随机重生（较慢）", A.MASS_RANDOMIZE)
+    addOption(player, ICON.BOOK, "重新读取 aiplayerbot.conf", A.RELOAD)
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.GLOBAL)
+end
+
+local function showCheat(player, item)
+    local info = requireBot(player, item, false)
+    if not info then return end
+    local mask = tonumber(PlayerBots.GetBotCheat(info.name)) or 0
+    if mask < 0 then mask = 0 end
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, string.format("目标：%s | mask=%d | %s（点击刷新）",
+        info.name, mask, cheatMaskName(mask)), A.CHEAT)
+    addOption(player, ICON.TALK, "打开全部作弊位（ALL）", A.CHEAT_ALL)
+    addOption(player, ICON.TALK, "关闭全部作弊位（NONE）", A.CHEAT_NONE)
+    for i, name in ipairs(CHEAT_FLAGS) do
+        local bit = tonumber(PlayerBots.CHEAT[name]) or 0
+        local on = bit > 0 and math.floor(mask / bit) % 2 == 1
+        addOption(player, on and ICON.DOT or ICON.CHAT,
+            string.format("[%s] %s — %s", on and "开" or "关", name, CHEAT_DESC[name] or ""),
+            A.CHEAT_TOGGLE + i - 1)
+    end
+    addOption(player, ICON.CHAT, "返回机器人操作", A.ACTION)
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.CHEAT)
+end
+
+local function showDiag(player, item)
+    local info = requireBot(player, item, false)
+    if not info then return end
+    local diag = PlayerBots.GetBotDiagnostics(info.name) or {}
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, "刷新诊断：" .. shortBot(info), A.DIAG)
+    addOption(player, ICON.DOT, "状态：" .. clip(oneLine(diag.state or "?"), 120)
+        .. " | HP：" .. clip(oneLine(diag.hp or "?"), 80), A.DIAG)
+    addOption(player, ICON.FLY, "位置：" .. clip(oneLine(diag.position or ""), 150), A.DIAG)
+    addOption(player, ICON.SWORD, "目标：" .. clip(oneLine(diag.target or "无"), 150), A.DIAG)
+    addOption(player, ICON.DOT, "战斗：" .. clip(oneLine(diag.combat or ""), 150), A.DIAG)
+    addOption(player, ICON.BOOK, "动作：" .. clip(oneLine(diag.action or ""), 150), A.DIAG)
+    addOption(player, ICON.BOOK, "策略：" .. clip(oneLine(diag.strategy or ""), 150), A.DIAG)
+    addOption(player, ICON.FLY, "旅行：" .. clip(oneLine(diag.travel or ""), 150), A.DIAG)
+    addOption(player, ICON.BAG, "预算：" .. clip(oneLine(diag.budget or ""), 150), A.DIAG)
+    addOption(player, ICON.CHAT, "返回机器人操作", A.ACTION)
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.DIAG)
+end
+
+local function showAdvanced(player, item)
+    player:GossipClearMenu()
+    addOption(player, ICON.TALK, "添加机器人到队伍 / 账户（点击输入名字）", A.ADD_INPUT, true, "机器人名字")
+    addOption(player, ICON.TALK, "收回我的机器人（点击输入名字）", A.LOGOUT_INPUT, true, "机器人名字")
+    addOption(player, ICON.BOOK, "按名字选择机器人（点击输入名字）", A.PICK_NAME_INPUT, true, "机器人名字")
+    if isAdmin(player) then
+        addOption(player, ICON.TALK, "创建随机机器人（输入：名字 种族 职业 等级）", A.CREATE_INPUT, true, "例如 Botty 1 2 60")
+    end
+    addOption(player, ICON.BOOK, "玩家机器人管理器命令（输入参数）", A.CMD_INPUT, true, "例如 help / list / gear BotName")
+    if isAdmin(player) then
+        addOption(player, ICON.BOOK, "随机管理器命令（GM，输入参数）", A.RND_INPUT, true, "例如 help / gear BotName")
+    end
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.ADVANCED)
+end
+
+local function showHelp(player, item)
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, "对话窗口 v" .. UI_VERSION .. " | Lua API v" .. VERSION, A.HELP)
+    addOption(player, ICON.CHAT, "使用：点击带图标的条目执行；带“输入”的条目会弹出文本输入框。", A.HELP)
+    addOption(player, ICON.CHAT, "选择机器人：进入“我的机器人”或“随机机器人”，点击名字即选中。", A.HELP)
+    addOption(player, ICON.CHAT, "页面：列表支持上一页/下一页；各子页都有返回；物品可随时再次点击。", A.HELP)
+    addOption(player, ICON.CHAT, "指令：常用 follow/stay/tank/heal/dps... 或自定义文字。", A.HELP)
+    addOption(player, ICON.CHAT, "全局/创建/删除/原始命令需要 GM 等级 2+；作弊开关仅用于自己的测试机器人。", A.HELP)
+    addOption(player, ICON.BOOK, "Lua API：全局 PlayerBots 表，34 个管理函数与 PlayerBots.CHEAT 常量。", A.HELP)
+    addOption(player, ICON.CHAT, "返回主菜单", A.MAIN)
+    sendMenu(player, item, HEADER.HELP)
+end
+
+local function showResult(player, item)
+    local st = stateFor(player)
+    local result = st.result or { title = "命令输出", lines = { "（空）" }, back = A.ADVANCED }
+    player:GossipClearMenu()
+    addOption(player, ICON.DOT, "结果：" .. clip(result.title, 170) .. "（点击刷新）", A.RESULT)
+    for _, line in ipairs(result.lines) do
+        addOption(player, ICON.CHAT, clip(line, 190), A.RESULT)
+    end
+    addOption(player, ICON.CHAT, "返回", result.back or A.ADVANCED)
+    sendMenu(player, item, HEADER.RESULT)
+end
+
+local function showRemoveConfirm(player, item)
+    local info = requireBot(player, item, false)
+    if not info then return end
+    player:GossipClearMenu()
+    addOption(player, ICON.SWORD, "确认移除随机机器人：" .. info.name .. "（不删除角色）", A.REMOVE_DO)
+    addOption(player, ICON.CHAT, "取消，返回机器人操作", A.ACTION)
+    sendMenu(player, item, HEADER.BOT)
+end
+
+local function showDeleteConfirm(player, item)
+    local info = requireBot(player, item, true)
+    if not info then return end
+    player:GossipClearMenu()
+    addOption(player, ICON.SWORD, "确认永久删除随机机器人角色：" .. info.name, A.DELETE_DO)
+    addOption(player, ICON.CHAT, "取消，返回机器人操作", A.ACTION)
+    sendMenu(player, item, HEADER.BOT)
+end
+
+local function firstMessage(result, fallback)
+    if type(result) == "table" and result[1] then return oneLine(result[1]) end
+    if result ~= nil then return oneLine(result) end
+    return fallback or ""
+end
+
+local function afterSimpleAction(player, item, ok, successText, failText, page)
+    if ok then notify(player, successText) else notify(player, failText or "操作失败") end
+    if page == "cheat" then showCheat(player, item)
+    elseif page == "orders" then showOrders(player, item)
+    elseif page == "randomize" then showRandomizeSub(player, item)
+    else showBotActions(player, item) end
+end
+
+local function setPopulation(player, item, minBots, maxBots)
+    local ok, value = PlayerBots.SetBotPopulation(minBots, maxBots)
+    if ok then
+        notify(player, string.format("目标人口已设为 %d..%d（运行时）", minBots, maxBots))
+    else
+        notify(player, value or "人口设置失败")
+    end
+    showGlobal(player, item)
+end
+
+local function handleSelect(player, item, action, code)
+    local st = stateFor(player)
+    code = code and tostring(code) or ""
+    if code ~= "" then code = code:gsub("^%s+", ""):gsub("%s+$", "") end
+    action = tonumber(action) or 0
+
+    if action == A.MAIN then showMain(player, item)
+    elseif action == A.CLOSE then player:GossipComplete()
+    elseif action == A.HELP then showHelp(player, item)
+    elseif action == A.RESULT then showResult(player, item)
+    elseif action == A.ADVANCED then showAdvanced(player, item)
+    elseif action == A.ORDER_INPUT then
+        local info = requireBot(player, item, false); if not info then return end
+        if code == "" then showOrders(player, item); return end
+        local result = PlayerBots.OrderBot(player, info.name, code)
+        notify(player, "已发送指令：" .. code)
+        setResult(player, "指令 → " .. info.name .. "：" .. code, result, A.ORDERS)
+        showResult(player, item)
+    elseif action == A.ADD_INPUT then
+        if code == "" then showAdvanced(player, item); return end
+        local result = PlayerBots.AddBot(player, code)
+        setResult(player, "添加机器人：" .. code, result, A.ADVANCED)
+        showResult(player, item)
+    elseif action == A.LOGOUT_INPUT then
+        if code == "" then showAdvanced(player, item); return end
+        local result = PlayerBots.LogoutBot(player, code)
+        setResult(player, "收回机器人：" .. code, result, A.ADVANCED)
+        showResult(player, item)
+    elseif action == A.PICK_NAME_INPUT then
+        local info = code ~= "" and PlayerBots.GetBotInfo(code) or nil
+        if not info then notify(player, "找不到在线机器人：" .. code); showAdvanced(player, item); return end
+        st.selected = info.name
+        showBotActions(player, item)
+    elseif action == A.CREATE_INPUT then
+        if not isAdmin(player) then notify(player, "创建随机机器人需要 GM 等级 2 或以上"); showAdvanced(player, item); return end
+        local name, race, cls, level = code:match("^(%S+)%s+(%d+)%s+(%d+)%s+(%d+)$")
         race, cls, level = tonumber(race), tonumber(cls), tonumber(level)
-        if race < 1 or race > 8 or cls < 1 or cls > 9 or level < 1 or level > 60 or #name > 12 then
-            say(player, "参数无效: race 1-8, class 1-9, level 1-60, 名字最长12字符。"); return
+        if not name or #name > 12 or not race or race < 1 or race > 8
+            or not cls or cls < 1 or cls > 9 or not level or level < 1 or level > 60 then
+            notify(player, "格式：名字 种族(1-8) 职业(1-9) 等级(1-60)，名字最长12字符")
+            showAdvanced(player, item); return
         end
         local result = PlayerBots.RandomCommand(string.format(
             "create name=%s race=%d class=%d level=%d", name, race, cls, level), player)
-        sendResult(player, result, "[创建随机机器人]")
-        say(player, "角色创建后可用: !bots add " .. name .. " 上线")
-    elseif command == "delete" then
-        local name = choose(player, arg)
-        local info = name and PlayerBots.GetBotInfo(name)
-        if not info then say(player, "找不到在线随机机器人。用法: !bots delete <名字|编号>"); return end
-        local result = PlayerBots.RandomCommand("delete " .. info.name, player)
-        sendResult(player, result, "[删除随机机器人]")
-    elseif command == "remove" then
-        local name = choose(player, arg)
-        local info = name and PlayerBots.GetBotInfo(name)
-        if not info then say(player, "找不到在线随机机器人。用法: !bots remove <名字|编号>"); return end
+        setResult(player, string.format("创建随机机器人 %s race=%d class=%d level=%d（随后用“添加机器人”上线）",
+            name, race, cls, level), result, A.ADVANCED)
+        showResult(player, item)
+    elseif action == A.CMD_INPUT then
+        if code == "" then showAdvanced(player, item); return end
+        local result = PlayerBots.Command(player, code)
+        setResult(player, "玩家机器人管理器命令：" .. code, result, A.ADVANCED)
+        showResult(player, item)
+    elseif action == A.RND_INPUT then
+        if not isAdmin(player) then notify(player, "随机管理器命令需要 GM 等级 2 或以上"); showAdvanced(player, item); return end
+        if code == "" then showAdvanced(player, item); return end
+        local result = PlayerBots.RandomCommand(code, player)
+        setResult(player, "随机管理器命令：" .. code, result, A.ADVANCED)
+        showResult(player, item)
+    elseif action == A.ORDERS then showOrders(player, item)
+    elseif action == A.CHEAT then showCheat(player, item)
+    elseif action == A.DIAG then showDiag(player, item)
+    elseif action == A.GLOBAL then showGlobal(player, item)
+    elseif action == A.ACTION then showBotActions(player, item)
+    elseif action == A.RANDOMIZE_SUB then showRandomizeSub(player, item)
+    elseif action == A.REMOVE_CONFIRM then showRemoveConfirm(player, item)
+    elseif action == A.DELETE_CONFIRM then showDeleteConfirm(player, item)
+    elseif action == A.REMOVE_DO then
+        local info = requireBot(player, item, false); if not info then return end
         local ok = PlayerBots.RemoveRandomBot(info.name)
-        say(player, ok and ("已排队移除随机机器人 " .. info.name .. "（不删角色）") or "只能移除随机机器人。")
+        if ok then st.selected = nil end
+        notify(player, ok and ("已排队移除 " .. info.name) or "只能移除在线的随机机器人")
+        if ok then showBotList(player, item, "random", 1) else showBotActions(player, item) end
+    elseif action == A.DELETE_DO then
+        local info = requireBot(player, item, true); if not info then return end
+        if not info.is_random then notify(player, "只能删除在线随机机器人"); showBotActions(player, item); return end
+        local result = PlayerBots.RandomCommand("delete " .. info.name, player)
+        st.selected = nil
+        setResult(player, "删除随机机器人：" .. info.name, result, A.RANDOM_PAGE + 1)
+        local lines = splitLines(result)
+        local ok = #lines > 0 and lines[1]:lower():find("ok", 1, true) ~= nil
+        st.result.back = A.RANDOM_PAGE + 1
+        if ok then showResult(player, item) else showResult(player, item) end
+    elseif action == A.REVIVE then
+        local info = requireBot(player, item, false); if not info then return end
+        afterSimpleAction(player, item, PlayerBots.ReviveBot(info.name),
+            "已排队复活 " .. info.name, "复活操作失败", "bot")
+    elseif action == A.REFRESH then
+        local info = requireBot(player, item, false); if not info then return end
+        afterSimpleAction(player, item, PlayerBots.RefreshBot(info.name),
+            "已排队刷新 " .. info.name, "刷新操作失败", "bot")
+    elseif action == A.GEAR then
+        local info = requireBot(player, item, false); if not info then return end
+        afterSimpleAction(player, item, PlayerBots.UpdateGearBot(info.name),
+            "已排队重算装备 " .. info.name, "装备操作失败", "bot")
+    elseif action == A.TELEPORT then
+        local info = requireBot(player, item, false); if not info then return end
+        afterSimpleAction(player, item, PlayerBots.TeleportBot(info.name),
+            "已排队随机传送 " .. info.name, "传送操作失败", "bot")
+    elseif action == A.STRATEGY then
+        local info = requireBot(player, item, false); if not info then return end
+        afterSimpleAction(player, item, PlayerBots.ChangeStrategyBot(info.name),
+            "已排队重随策略 " .. info.name, "换策略失败", "bot")
+    elseif action == A.SUMMON then
+        local info = requireBot(player, item, false); if not info then return end
+        local ok = PlayerBots.SummonBot(player, info.name)
+        notify(player, ok and ("已发送召唤请求给 " .. info.name) or "召唤失败：目标可能死亡/战斗中")
+        showBotActions(player, item)
+    elseif action == A.SCHED_TP_INPUT then
+        local info = requireBot(player, item, false); if not info then return end
+        local seconds = tonumber(code)
+        if not seconds or seconds < 0 or seconds > 86400 then notify(player, "请输入 0-86400 的秒数"); showBotActions(player, item); return end
+        seconds = math.floor(seconds)
+        notify(player, PlayerBots.ScheduleTeleportBot(info.name, seconds)
+            and string.format("已排队：%s 在 %d 秒后传送", info.name, seconds) or "排程传送失败")
+        showBotActions(player, item)
+    elseif action == A.SCHED_STRAT_INPUT then
+        local info = requireBot(player, item, false); if not info then return end
+        local seconds = tonumber(code)
+        if not seconds or seconds < 0 or seconds > 86400 then notify(player, "请输入 0-86400 的秒数"); showBotActions(player, item); return end
+        seconds = math.floor(seconds)
+        notify(player, PlayerBots.ScheduleStrategyBot(info.name, seconds)
+            and string.format("已排队：%s 在 %d 秒后换策略", info.name, seconds) or "排程换策略失败")
+        showBotActions(player, item)
+    elseif action == A.RANDOM_FULL or action == A.RANDOM_INSTA or action == A.RANDOM_FIRST then
+        local info = requireBot(player, item, false); if not info then return end
+        local mode = action == A.RANDOM_INSTA and "insta" or (action == A.RANDOM_FIRST and "first" or "full")
+        afterSimpleAction(player, item, PlayerBots.RandomizeBot(info.name, mode),
+            "已排队随机重生 " .. info.name .. "（" .. mode .. "）", "随机重生失败", "randomize")
+    elseif action == A.POP_UP or action == A.POP_DOWN then
+        if not isAdmin(player) then notify(player, "需要 GM 等级 2 或以上"); showMain(player, item); return end
+        local s = statusOf(player)
+        local current = tonumber(s.max_random_bots) or 0
+        local delta = action == A.POP_UP and 5 or -5
+        local target = math.max(0, math.min(1000, current + delta))
+        setPopulation(player, item, target, target)
+    elseif action == A.POP_INPUT then
+        if not isAdmin(player) then notify(player, "需要 GM 等级 2 或以上"); showMain(player, item); return end
+        local a, b = code:match("^(%d+)%s+(%d+)$")
+        if not a then a = code:match("^(%d+)$"); b = a end
+        local minBots, maxBots = tonumber(a), tonumber(b)
+        if not minBots or not maxBots then notify(player, "格式：最小值 最大值（例如 15 20）"); showGlobal(player, item); return end
+        setPopulation(player, item, minBots, maxBots)
+    elseif action == A.ACT_UP or action == A.ACT_DOWN then
+        if not isAdmin(player) then notify(player, "需要 GM 等级 2 或以上"); showMain(player, item); return end
+        local current = tonumber(statusOf(player).activity_percentage) or 0
+        local value = current + (action == A.ACT_UP and 10 or -10)
+        local actual = PlayerBots.SetActivityPercentage(value)
+        notify(player, string.format("活动强度已设为 %.0f%%", tonumber(actual) or 0))
+        showGlobal(player, item)
+    elseif action == A.ACT_INPUT then
+        if not isAdmin(player) then notify(player, "需要 GM 等级 2 或以上"); showMain(player, item); return end
+        local value = tonumber(code)
+        if not value or value < 0 or value > 100 then notify(player, "请输入 0-100 的数字"); showGlobal(player, item); return end
+        local actual = PlayerBots.SetActivityPercentage(value)
+        notify(player, string.format("活动强度已设为 %.0f%%", tonumber(actual) or 0))
+        showGlobal(player, item)
+    elseif action == A.MASS_REVIVE then
+        if not isAdmin(player) then notify(player, "需要 GM 等级 2 或以上"); showMain(player, item); return end
+        notify(player, PlayerBots.MassRevive() and "已排队：全体随机机器人复活" or "PlayerBots 未启用")
+        showGlobal(player, item)
+    elseif action == A.MASS_REFRESH then
+        if not isAdmin(player) then notify(player, "需要 GM 等级 2 或以上"); showMain(player, item); return end
+        notify(player, PlayerBots.MassRefresh() and "已排队：全体随机机器人刷新" or "PlayerBots 未启用")
+        showGlobal(player, item)
+    elseif action == A.MASS_RANDOMIZE then
+        if not isAdmin(player) then notify(player, "需要 GM 等级 2 或以上"); showMain(player, item); return end
+        notify(player, PlayerBots.MassRandomize() and "已排队：全体随机机器人随机重生" or "PlayerBots 未启用")
+        showGlobal(player, item)
+    elseif action == A.RELOAD then
+        if not isAdmin(player) then notify(player, "需要 GM 等级 2 或以上"); showMain(player, item); return end
+        notify(player, PlayerBots.ReloadConfig() and "已排队：重新读取 aiplayerbot.conf" or "重载失败")
+        showGlobal(player, item)
+    elseif action == A.CHEAT_ALL or action == A.CHEAT_NONE then
+        local info = requireBot(player, item, false); if not info then return end
+        local mask = action == A.CHEAT_ALL and PlayerBots.CHEAT.ALL or 0
+        notify(player, PlayerBots.SetBotCheat(info.name, mask)
+            and ("已设置 " .. info.name .. " 作弊位：" .. cheatMaskName(mask)) or "设置作弊位失败")
+        showCheat(player, item)
+    elseif action >= A.MY_PAGE and action < A.RANDOM_PAGE then
+        showBotList(player, item, "my", action - A.MY_PAGE)
+    elseif action >= A.RANDOM_PAGE and action < A.CHEAT_TOGGLE then
+        showBotList(player, item, "random", action - A.RANDOM_PAGE)
+    elseif action >= A.CHEAT_TOGGLE and action < A.ORDER then
+        local info = requireBot(player, item, false); if not info then return end
+        local idx = action - A.CHEAT_TOGGLE + 1
+        local name = CHEAT_FLAGS[idx]
+        if not name then notify(player, "未知作弊位"); showCheat(player, item); return end
+        local mask = tonumber(PlayerBots.GetBotCheat(info.name)) or 0
+        if mask < 0 then mask = 0 end
+        local bit = tonumber(PlayerBots.CHEAT[name]) or 0
+        if bit > 0 and math.floor(mask / bit) % 2 == 1 then mask = mask - bit else mask = mask + bit end
+        local ok = PlayerBots.SetBotCheat(info.name, mask)
+        notify(player, ok and (name .. " 作弊位已切换为 " .. cheatMaskName(mask)) or "切换作弊位失败")
+        showCheat(player, item)
+    elseif action >= A.ORDER and action < A.PICK_SLOT then
+        local info = requireBot(player, item, false); if not info then return end
+        local idx = action - A.ORDER + 1
+        local order = ORDERS[idx]
+        if not order then notify(player, "未知指令"); showOrders(player, item); return end
+        local result = PlayerBots.OrderBot(player, info.name, order[1])
+        notify(player, "已发送指令：" .. order[1] .. "（" .. order[2] .. "）")
+        local lines = splitLines(result)
+        if #lines > 0 and not oneLine(lines[1]):lower():find("ok", 1, true) then
+            setResult(player, "指令返回：" .. order[1], result, A.ORDERS)
+            showResult(player, item)
+        else
+            showOrders(player, item)
+        end
+    elseif action >= A.PICK_SLOT then
+        local slot = action - A.PICK_SLOT
+        local name = st.slots[slot]
+        local info = name and PlayerBots.GetBotInfo(name) or nil
+        if not info then notify(player, "机器人已不在线，请重新从列表选择"); showBotList(player, item, "random", 1); return end
+        st.selected = info.name
+        showBotActions(player, item)
     else
-        sayGlobalHelp(player)
+        showMain(player, item)
     end
 end
 
-local function handle(player, body)
-    body = (body or ""):gsub("^%s+", ""):gsub("%s+$", "")
-    if body == "" then showMain(player); return end
-
-    local numberToCommand = {
-        ["1"] = "status", ["2"] = "my", ["3"] = "random", ["4"] = "actionshelp",
-        ["5"] = "ordershelp", ["6"] = "globalhelp", ["7"] = "cheathelp",
-        ["8"] = "diag", ["9"] = "rawhelp", ["0"] = "menu"
-    }
-    local alias = numberToCommand[body]
-    if alias then body = alias end
-
-    local command, rest = body:match("^(%S+)%s*(.-)$")
-    command = string.lower(command or "")
-    rest = rest or ""
-    local state = session(player)
-
-    if command == "menu" or command == "help" then
-        if command == "help" and rest ~= "" then printHelpFor(player, rest) else showMain(player) end
-    elseif command == "status" then showStatus(player)
-    elseif command == "my" then listBots(player, "my", rest)
-    elseif command == "random" or command == "rndlist" then listBots(player, "random", rest)
-    elseif command == "select" then selectCommand(player, rest)
-    elseif command == "info" or command == "who" then
-        local name = choose(player, rest)
-        if not name then say(player, "先 select 或用 info <名字>.") else showBot(player, PlayerBots.GetBotInfo(name)) end
-    elseif command == "actionshelp" then showActionsHelp(player)
-    elseif command == "ordershelp" then showOrdersHelp(player)
-    elseif command == "globalhelp" then showGlobalHelp(player)
-    elseif command == "cheathelp" then showCheatHelp(player)
-    elseif command == "rawhelp" then showRawHelp(player)
-    elseif command == "api" then showApi(player)
-    elseif command == "add" then
-        if rest == "" then say(player, "用法: !bots add <随机机器人名字>"); return end
-        sendResult(player, PlayerBots.AddBot(player, rest), "[加入队伍/账户机器人]")
-    elseif command == "logout" then
-        local name = choose(player, rest)
-        if not name then say(player, "用法: !bots logout [名字|编号]"); return end
-        sendResult(player, PlayerBots.LogoutBot(player, name), "[收回机器人]")
-    elseif command == "order" then
-        local name = needSelection(player)
-        if not name then return end
-        if rest == "" then say(player, "用法: !bots order <follow|stay|tank|heal|dps|...|任意文字>"); return end
-        sendResult(player, PlayerBots.OrderBot(player, name, rest), "[指令 → " .. name .. "]")
-    elseif ORDER_SHORTCUTS[command] then
-        local name = needSelection(player)
-        if not name then return end
-        sendResult(player, PlayerBots.OrderBot(player, name, ORDER_SHORTCUTS[command]), "[指令 → " .. name .. "]")
-    elseif command == "revive" or command == "res" then
-        local name = needSelection(player, rest); if not name then return end
-        say(player, PlayerBots.ReviveBot(name) and ("已排队复活 " .. name) or ("操作失败: " .. name))
-    elseif command == "refresh" then
-        local name = needSelection(player, rest); if not name then return end
-        say(player, PlayerBots.RefreshBot(name) and ("已排队刷新 " .. name) or ("操作失败: " .. name))
-    elseif command == "gear" or command == "equip" then
-        local name = needSelection(player, rest); if not name then return end
-        say(player, PlayerBots.UpdateGearBot(name) and ("已排队重算装备 " .. name) or ("操作失败: " .. name))
-    elseif command == "randomize" then
-        local mode, explicit = rest:match("^(%S+)%s*(.*)$")
-        local name
-        if mode == "full" or mode == "insta" or mode == "first" then
-            name = needSelection(player, explicit)
-        else
-            mode = "full"
-            name = needSelection(player, rest)
-        end
-        if not name then return end
-        say(player, PlayerBots.RandomizeBot(name, mode) and ("已排队随机重生 " .. name .. " (" .. mode .. ")") or ("操作失败: " .. name))
-    elseif command == "teleport" or command == "tp" then
-        local name = needSelection(player, rest); if not name then return end
-        say(player, PlayerBots.TeleportBot(name) and ("已排队随机传送 " .. name) or ("操作失败: " .. name))
-    elseif command == "strategy" then
-        local name = needSelection(player, rest); if not name then return end
-        say(player, PlayerBots.ChangeStrategyBot(name) and ("已排队换策略 " .. name) or ("操作失败: " .. name))
-    elseif command == "scheduleteleport" then
-        local name = needSelection(player); if not name then return end
-        local delay = tonumber(rest) or 0
-        say(player, PlayerBots.ScheduleTeleportBot(name, delay) and string.format("已排队: %s 在 %d 秒后传送", name, delay) or "操作失败")
-    elseif command == "schedulechange" then
-        local name = needSelection(player); if not name then return end
-        local delay = tonumber(rest) or 0
-        say(player, PlayerBots.ScheduleStrategyBot(name, delay) and string.format("已排队: %s 在 %d 秒后换策略", name, delay) or "操作失败")
-    elseif command == "summon" then
-        local name = needSelection(player, rest); if not name then return end
-        say(player, PlayerBots.SummonBot(player, name) and ("已发送召唤请求给 " .. name) or "召唤失败（目标可能死亡/战斗/无会话，或未启用）")
-    elseif command == "cheat" then
-        local name = needSelection(player); if not name then return end
-        local mask = parseMask(rest)
-        if not mask then say(player, "无法解析 cheat 参数。用 none/all/数字/名字逗号列表，例 GOLD,HEALTH"); return end
-        say(player, PlayerBots.SetBotCheat(name, mask) and string.format("已排队设置 %s cheat mask=%d (%s)", name, mask, maskName(mask)) or "设置失败")
-    elseif command == "cheatall" then
-        local name = needSelection(player); if not name then return end
-        local mask = PlayerBots.CHEAT.ALL
-        say(player, PlayerBots.SetBotCheat(name, mask) and ("已排队打开 " .. name .. " 全部 cheat，mask=" .. mask) or "设置失败")
-    elseif command == "cheatnone" then
-        local name = needSelection(player); if not name then return end
-        say(player, PlayerBots.SetBotCheat(name, 0) and ("已排队关闭 " .. name .. " 的 cheat") or "设置失败")
-    elseif command == "cheatget" then
-        local name = needSelection(player); if not name then return end
-        local mask = PlayerBots.GetBotCheat(name)
-        say(player, string.format("%s cheat mask=%d (%s)", name, mask, mask >= 0 and maskName(mask) or "?"))
-    elseif command == "diag" then
-        local name = needSelection(player, rest); if not name then return end
-        showDiagnostics(player, name, false)
-    elseif command == "diagfull" then
-        local name = needSelection(player, rest); if not name then return end
-        showDiagnostics(player, name, true)
-    elseif command == "remote" then
-        local name = needSelection(player); if not name then return end
-        if rest == "" then say(player, "用法: !bots remote <state|position|tpos|target|hp|combat|strategy|action|values|travel|traveldetail|budget>"); return end
-        local value = PlayerBots.RemoteCommand(name, rest)
-        if value == nil then say(player, "机器人不在线: " .. name) else sayLines(player, value, "[remote " .. rest .. "] ") end
-    elseif command == "cmd" then
-        if rest == "" then sayRawHelp(player); return end
-        sendResult(player, PlayerBots.Command(player, rest), "[cmd]")
-    elseif command == "rnd" then
-        if rest == "" then sayRawHelp(player); return end
-        sendResult(player, PlayerBots.RandomCommand(rest, player), "[rnd]")
-    elseif command == "rndhelp" then
-        if rest == "" then
-            local help = PlayerBots.GetRandomHelp() or {}
-            local names = {}
-            for _, entry in ipairs(help) do names[#names + 1] = entry.name end
-            sendResult(player, { table.concat(names, ", ") }, "[随机管理器命令]")
-        else
-            local help = PlayerBots.GetRandomHelp() or {}
-            for _, entry in ipairs(help) do
-                if entry.name == rest then
-                    sendResult(player, { entry.help }, "[rnd help " .. rest .. "]")
-                    return
-                end
-            end
-            say(player, "随机管理器没有帮助项: " .. rest)
-        end
-    elseif command == "population" or command == "activity" or command == "reviveall"
-        or command == "refreshall" or command == "randomizeall" or command == "reload"
-        or command == "create" or command == "delete" or command == "remove" then
-        handleGlobal(player, body)
-    else
-        say(player, "未知命令: " .. command .. "。输入 !bots 查看菜单，或 !bots cmd help 查上游命令。")
-    end
-end
-
-local function onItemUse(event, player, item, target)
-    if not player or not item or item:GetEntry() ~= ITEM_ENTRY then
+local function onItemGossipHello(event, player, item)
+    if not player or not item then return true end
+    print(string.format("[playerbots-manager] gossip hello player=%s item=%s",
+        player:GetName(), tostring(item:GetEntry())))
+    local ok, err = pcall(showMain, player, item)
+    if not ok then
+        print("[playerbots-manager] error opening gossip: " .. tostring(err))
         return true
     end
-    showMain(player)
-    -- The item points at 18282 Dummy Spell (no description, no effect).
-    -- Returning false stops any spell cast; the item simply opens the menu.
+    -- Item gossip HELLO returning false also tells Eluna::OnUse to stop the dummy spell.
     return false
+end
+
+local function onItemGossipSelect(event, player, item, sender, action, code)
+    if not player or not item or tonumber(sender) ~= SENDER then return end
+    print(string.format("[playerbots-manager] gossip select player=%s action=%s code=%s",
+        player:GetName(), tostring(action), tostring(code or "")))
+    local ok, err = pcall(handleSelect, player, item, action, code)
+    if not ok then
+        print("[playerbots-manager] gossip select error: " .. tostring(err))
+        notify(player, "操作失败：" .. tostring(err))
+        local ok2 = pcall(showMain, player, item)
+        if not ok2 then player:GossipComplete() end
+    end
 end
 
 local function onChat(event, player, message, messageType, language)
     if not player or not message then return end
-    local rest = message:match("^%s*![Bb][Oo][Tt][Ss]%s*(.*)$")
-        or message:match("^%s*![Pp][Bb]%s*(.*)$")
-    if rest == nil then return end
-    local ok, err = pcall(handle, player, rest)
-    if not ok then
-        say(player, "[机器人管理器错误] " .. tostring(err))
-        print("[playerbots-manager] " .. tostring(err))
+    local matched = message:match("^%s*![Bb][Oo][Tt][Ss]%s*$") or message:match("^%s*![Pp][Bb]%s*$")
+    if not matched then return end
+    local item = player:GetItemByEntry(ITEM_ENTRY)
+    if item then
+        showMain(player, item)
+    else
+        notify(player, "背包里没有机器人管理器（物品 50000）")
     end
-    return false, ""
+    return false
 end
 
-local itemEvent = ITEM_EVENT_ON_USE or 2
-local chatEvent = PLAYER_EVENT_ON_CHAT or 18
-RegisterItemEvent(ITEM_ENTRY, itemEvent, onItemUse)
-RegisterPlayerEvent(chatEvent, onChat)
-print("[playerbots-manager] loaded, item=" .. ITEM_ENTRY .. " api=" .. VERSION
-    .. " prefix=" .. PREFIX .. " (also !pb)")
+local GOSSIP_HELLO = GOSSIP_EVENT_ON_HELLO or 1
+local GOSSIP_SELECT = GOSSIP_EVENT_ON_SELECT or 2
+local CHAT_EVENT = PLAYER_EVENT_ON_CHAT or 18
+
+RegisterItemGossipEvent(ITEM_ENTRY, GOSSIP_HELLO, onItemGossipHello)
+RegisterItemGossipEvent(ITEM_ENTRY, GOSSIP_SELECT, onItemGossipSelect)
+RegisterPlayerEvent(CHAT_EVENT, onChat)
+
+print(string.format("[playerbots-manager] loaded gossip-window ui=%s api=%s item=%d (npc_text=%d..%d)",
+    UI_VERSION, VERSION, ITEM_ENTRY, HEADER.MAIN, HEADER.RESULT))
+
 local boot = PlayerBots.GetStatus()
 local bootBots = PlayerBots.GetRandomBots() or {}
-local bootHelp = PlayerBots.GetHelp() or {}
-local bootRandomHelp = PlayerBots.GetRandomHelp() or {}
-print(string.format("[playerbots-manager] API boot check: enabled=%s random_online=%d target=%d..%d activity=%.0f%% bots_at_load=%d help=%d random_help=%d",
-    tostring(boot and boot.enabled or false), tonumber(boot and boot.random_bots_online) or 0,
-    tonumber(boot and boot.min_random_bots) or 0, tonumber(boot and boot.max_random_bots) or 0,
-    tonumber(boot and boot.activity_percentage) or 0, #bootBots, #bootHelp, #bootRandomHelp))
-if bootBots[1] then
-    local first = bootBots[1]
-    local info = PlayerBots.GetBotInfo(first.name)
-    local online = PlayerBots.GetBot(first.name)
-    local diag = PlayerBots.GetBotDiagnostics(first.name)
-    print(string.format("[playerbots-manager] API bot check: name=%s info_ok=%s player_ok=%s cheat=%d diag_state=%s",
-        tostring(first.name), tostring(info and info.name == first.name), tostring(online ~= nil),
-        PlayerBots.GetBotCheat(first.name), tostring(diag and diag.state or "nil")))
-end
+print(string.format("[playerbots-manager] API boot check: enabled=%s random_online=%d bots_at_load=%d",
+    tostring(boot and boot.enabled or false), tonumber(boot and boot.random_bots_online) or 0, #bootBots))

@@ -19,4 +19,6 @@
 
 ## 机器人管理器物品
 
-`z20261224_01_mangos_playerbot_manager_item.sql`：以炉石 `entry=6948` 为模板，新增 `item_template.entry=50000 机器人管理器`，displayid=`15150`，使用已有无描述 Dummy Spell `18282`（假人法术），description 置空；不改任何已有物品/法术。用 `custom_sql_patch_history` 做一次性插入，重复运行验证保持 1 行。应用前备份整表在设备 `~/eluna-runtime/backups/playerbot-manager-item-20261224_073158/`；物品行为由 `modules/mod-playerbots-lua/lua/playerbots_manager.lua` 的 `ITEM_EVENT_ON_USE` 提供。详见 [`../../docs/13-playerbots-and-lua-manager.md`](../../docs/13-playerbots-and-lua-manager.md)。
+`z20261224_01_mangos_playerbot_manager_item.sql`：以炉石 `entry=6948` 为模板，新增 `item_template.entry=50000 机器人管理器`，displayid=`15150`，使用已有无描述 Dummy Spell `18282`（假人法术），description 置空；不改任何已有物品/法术。用 `custom_sql_patch_history` 做一次性插入，重复运行验证保持 1 行。应用前备份整表在设备 `~/eluna-runtime/backups/playerbot-manager-item-20261224_073158/`；物品行为由 `modules/mod-playerbots-lua/lua/playerbots_manager.lua` 的 Item Gossip 事件提供。详见 [`../../docs/13-playerbots-and-lua-manager.md`](../../docs/13-playerbots-and-lua-manager.md)。
+
+`z20261224_02_mangos_playerbot_manager_gossip_ui.sql`：为管理器原生对话窗口新增 `npc_text` IDs `59100..59110` 与 `locales_npc_text` zhCN(loc4) 标题文本（两张表均为 MyISAM，插入前已备份并确认 ID 未占用）。SQL 连续执行两次仍各 11 行、history 1 条。物品行为现由 `RegisterItemGossipEvent` HELLO/SELECT 驱动（`GossipMenuAddItem` + `GossipSendMenu(header,item)`），不再向聊天栏打印文本菜单。详见 docs13 的“对话窗口改造”。

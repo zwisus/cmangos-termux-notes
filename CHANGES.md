@@ -138,7 +138,14 @@
 - 应用 PlayerBots 的上游 characters（6 文件）、world（3 文件）和 world/classic（5 文件）SQL；先停 mangosd/realmd 并完整备份 classicmangos/classiccharacters/classicrealmd 到 `~/eluna-runtime/backups/playerbots-enable-20261224_073246/`。
 - Termux 配置：Enabled=1、随机 bot=10、账号池=10、等级1–60、经典地图0,1、AhBot disabled。首次缓存构建约6分4秒，之后启动21秒；自动创建10个RNDBOT账号共90个离线bot角色，实际在线10个，RSS约1.1GB。日志见 `verification/playerbots/`。
 - 新模块 `modules/mod-playerbots-lua/`：C++ Eluna 桥在每个 Lua state 注册全局 `PlayerBots`，34 个函数覆盖状态/列表、`HandlePlayerbotCommand` 原生命令、玩家与随机 bot 的管理、复活/刷新/换装/随机化/传送/策略/移除/作弊/召唤/诊断、批量动作、运行时人口/活动率、远程命令与帮助；`PlayerBots.CHEAT` 为 BotCheatMask 常量。
-- 新物品 SQL `sql/mangos/z20261224_01_mangos_playerbot_manager_item.sql`：`item_template.entry=50000`（未占用），复制炉石 6948，名称 `机器人管理器`，displayid=15150（Gnomish Universal Remote），spellid_1=18282（已有 `Dummy Spell/假人法术`，无描述、无光环、不实际施放），description 空。Lua `ITEM_EVENT_ON_USE` 返回 false 并显示 `!bots` 菜单；SQL 幂等并已连续执行两次，GM 邮件送到角色 `大领主` 1 件（mail 1/item_instance 2087）。
+- 新物品 SQL `sql/mangos/z20261224_01_mangos_playerbot_manager_item.sql`：`item_template.entry=50000`（未占用），复制炉石 6948，名称 `机器人管理器`，displayid=15150（Gnomish Universal Remote），spellid_1=18282（已有 `Dummy Spell/假人法术`，无描述、无光环、不实际施放），description 空。初版 Lua 用 `ITEM_EVENT_ON_USE` 返回 false 并显示 `!bots` 文本菜单（**已由 13.1 的原生对话窗口替换**）；SQL 幂等并已连续执行两次，GM 邮件送到角色 `大领主` 1 件（mail 1/item_instance 2087）。
 - 修复实机崩溃：PlayerBots `BotUseItemSpell::ForceSpellStart` 的 SpellEvent 没赋回 `Spell::m_spellEvent`，Eluna `OnSpellCast` 推送 spell userdata 时空指针 SIGSEGV。补丁 `0003-playerbots-item-spell-event.patch` 补赋值；`0002-eluna-spell-weakptr-null-guard.patch` 给 `Spell::GetWeakPtr` / `GetWeakPtrFor` 加空保护。重编增量7步、部署新二进制并启动成功。
 - `~/start-cmangos.sh` 就绪检测改为日志字节偏移/300秒上限，避免 PlayerBots 超长日志把 `World initialized` 挤出 tail-500 导致误报。手动脚本仍不随 Termux 自启；已在新服务上验证幂等运行 READY。
 - 详见 [`docs/13-playerbots-and-lua-manager.md`](docs/13-playerbots-and-lua-manager.md)、[`modules/mod-playerbots-lua/README.md`](modules/mod-playerbots-lua/README.md)、[`verification/playerbots/README.md`](verification/playerbots/README.md)。
+
+### 13.1 管理器改为原生对话窗口（gossip，v2.0-gossip）
+
+- 第一版物品点击使用 `ITEM_EVENT_ON_USE` 向聊天栏打印文本菜单，用户实测反馈“不是对话窗口，聊天栏一大堆信息”。已重写 `modules/mod-playerbots-lua/lua/playerbots_manager.lua` 为 **Item Gossip**：`RegisterItemGossipEvent(50000, GOSSIP_EVENT_ON_HELLO/SELECT)`，HELLO 返回 false 取消 18282 施法并打开 `SMSG_GOSSIP_MESSAGE` 窗口；不再调用 `SendBroadcastMessage` 打菜单。
+- 新增 `sql/mangos/z20261224_02_mangos_playerbot_manager_gossip_ui.sql`：在 `npc_text` 59100..59110 和 `locales_npc_text` loc4(zhCN) 写入中文窗口标题，应用前备份两表并验证幂等。live 执行 `.reload npc_text` + `.reload eluna` 热更新，无踢人/重启。
+- 对话窗口主菜单和子页：状态、我的/随机机器人列表（8/页翻页，点名字选中）、单机器人动作、随机重生子菜单、延迟输入、二次确认移除/删除、下指令（13快捷+自定义输入）、全局管理（人口±5/精确输入、活动±10/输入、全体动作、重载）、13 个 cheat 独立开关+ALL/NONE、诊断、添加/收回/按名字选择/创建/原始命令的弹窗输入、结果输出页、帮助/API。短提示只用居中 `SendNotification`，长结果在窗口内显示最多20行。
+- live 客户端实测日志：`gossip hello player=大领主 item=50000`，随后 `gossip select action=9/1/2001/2002/4`（帮助/主菜单/随机列表页/下指令），没有脚本错误，也没有聊天菜单输出。文档/模块说明/验证已同步为窗口版。

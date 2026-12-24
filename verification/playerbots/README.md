@@ -86,9 +86,8 @@ ai_playerbot_item_info_cache      9,415
 ```text
 [Eluna]: Searching for scripts in `.../install-termux/bin/lua_scripts`
 [Eluna]: Loaded and precompiled 23 scripts in 9 ms
-[playerbots-manager] loaded, item=50000 api=1.0.0 prefix=!bots (also !pb)
-[playerbots-manager] API boot check: enabled=true random_online=10 target=10..10 activity=50% bots_at_load=10 help=51 random_help=21
-[playerbots-manager] API bot check: name=Avataria info_ok=true player_ok=true cheat=0 diag_state=non-combat
+[playerbots-manager] loaded gossip-window ui=2.0-gossip api=1.0.0 item=50000 (npc_text=59100..59110)
+[playerbots-manager] API boot check: enabled=true random_online=10 bots_at_load=10
 [Eluna]: Executed 23 Lua scripts in 76 ms for map: 0, instance: 0
 ```
 
@@ -115,7 +114,7 @@ description ''
 custom_sql_patch_history rows = 1
 ```
 
-既有 `spell_template.Id=18282`：`Dummy Spell` / `假人法术`，Effect1=3 Effect2=0 Effect3=0，CastingTimeIndex=1，ManaCost=0；客户端 Spell.dbc 里 Description/ToolTip 空，没有传送效果。Lua `ITEM_EVENT_ON_USE` 返回 false，18282 不施放。
+既有 `spell_template.Id=18282`：`Dummy Spell` / `假人法术`，Effect1=3 Effect2=0 Effect3=0，CastingTimeIndex=1，ManaCost=0；客户端 Spell.dbc 里 Description/ToolTip 空，没有传送效果。Lua `RegisterItemGossipEvent` 的 HELLO 返回 false，18282 不施放并打开对话窗口。
 
 GM 邮件发放并验证：
 
@@ -126,7 +125,58 @@ mail_items: mail_id=1, item_template=50000, receiver=2
 item_instance.guid=2087, itemEntry=50000, count=1
 ```
 
-角色登录后从邮箱领取即可测试点击/`!bots`。本次未用真实游戏客户端点击，物品使用/菜单显示需用户手动最终验证。
+角色登录后从邮箱领取并点击。第一次聊天栏文本版实测后，已按用户反馈重写为原生对话窗口；live 玩家点击日志见下节。
+
+## 对话窗口（v2.0-gossip）实测与修复
+
+用户反馈第一版点击物品后聊天栏出现大量信息，不是对话窗口。已删除聊天文本菜单实现，改为 Item Gossip：
+
+```text
+RegisterItemGossipEvent(50000, GOSSIP_EVENT_ON_HELLO, onItemGossipHello)
+RegisterItemGossipEvent(50000, GOSSIP_EVENT_ON_SELECT, onItemGossipSelect)
+player:GossipMenuAddItem(icon,label,SENDER,action[,true,prompt])
+player:GossipSendMenu(npcTextId,item)
+```
+
+新 SQL `z20261224_02_mangos_playerbot_manager_gossip_ui.sql` 已应用：
+
+```text
+backup ~/eluna-runtime/backups/playerbot-manager-gossip-ui-20261224_130311/npc_text_before.sql.gz
+backup bytes=562664
+backup sha256=c1c6181abf972476b91788a547fc258577dd191ea39d30998846837407489eab
+npc_text ids 59100..59110, locales_npc_text loc4 rows 11+11
+npc_text/locales_npc_text engines MyISAM; backup before insert
+run patch twice: each table 11 rows, history 1
+```
+
+live 执行 `.reload npc_text`（服务端显示 Re-Loading npc_text Table!）与 `.reload eluna`，未重启、未踢在线玩家。reload 输出：
+
+```text
+[Eluna]: Loaded and precompiled 23 scripts in 23 ms
+[playerbots-manager] loaded gossip-window ui=2.0-gossip api=1.0.0 item=50000 (npc_text=59100..59110)
+[playerbots-manager] API boot check: enabled=true random_online=10 bots_at_load=10
+```
+
+随后真实在线玩家 `大领主` 点击物品和窗口选项，服务端读到真实 Item Gossip 事件：
+
+```text
+253378:[playerbots-manager] gossip hello player=大领主 item=50000
+253383:[playerbots-manager] gossip select player=大领主 action=9 code=
+253389:[playerbots-manager] gossip select player=大领主 action=1 code=
+253390:[playerbots-manager] gossip select player=大领主 action=1 code=
+253393:[playerbots-manager] gossip select player=大领主 action=2001 code=
+253408:[playerbots-manager] gossip select player=大领主 action=2002 code=
+253411:[playerbots-manager] gossip select player=大领主 action=1 code=
+253412:[playerbots-manager] gossip select player=大领主 action=1001 code=
+253415:[playerbots-manager] gossip select player=大领主 action=1 code=
+253416:[playerbots-manager] gossip select player=大领主 action=2001 code=
+253420:[playerbots-manager] gossip select player=大领主 action=2002 code=
+253421:[playerbots-manager] gossip select player=大领主 action=1 code=
+253425:[playerbots-manager] gossip select player=大领主 action=4 code=
+253438:[playerbots-manager] gossip select player=大领主 action=2002 code=
+```
+
+action 9=帮助，1=主菜单，2001/2002=随机机器人第1/2页，1001=我的机器人第1页，4=下指令页。`grep` 所有 `playerbots-manager` 行无 `gossip select error`，新脚本源码完全没有 `SendBroadcastMessage`；打开物品不再打印任何聊天文本菜单。新 live Lua SHA-256：`d7c5e23c28c312540625bc6b6fb8895b4b28fd90bff2017c06a6c693e053772a`。在线仍为 `players=11`（10 bots + 1 真人），服务未重启。
 
 ## 发现的 SIGSEGV 与修复
 
